@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore how long visits to Scotland’s A&E departments have lasted, month by month.">
+<title>The Waiting Room · Scotland’s A&E</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="brand"><span class="cross" aria-hidden="true">✚</span> The Waiting Room</div><span class="region">SCOTLAND / A&amp;E</span></header>
+<main>
+<section class="intro"><div class="eyebrow">SCOTLAND’S A&amp;E · 2007–2026</div><h1>There is a person behind every visit.</h1><p>Take a seat in an A&amp;E waiting room in Scotland.</p><p><a href="ward.html">Follow one week at Glasgow Royal Infirmary</a></p></section>
+<section class="explorer" aria-label="A&E data explorer">
+<div class="toolbar"><div class="tabs"><button id="roomTab" aria-pressed="true">Waiting room</button><button id="mapTab" aria-pressed="false">Scotland map</button></div><label class="filter">Departments <select id="filter"><option value="all">All departments</option><option value="Type 1">Emergency departments</option><option value="Type 3">Minor injuries units</option></select></label></div>
+<div class="timeline"><div class="scrubber"><label for="month" id="date"></label><input id="month" type="range" min="0" step="1" aria-label="Month"><div class="ends"><span>Jul 2007</span><span>Jun 2026</span></div></div></div>
+<div id="mapView" class="map-layout" hidden>
+<div class="map-panel"><svg id="map" viewBox="0 0 600 540" role="group" aria-label="Map of Scotland’s A&E sites"><g id="land"></g><g id="markers"></g></svg>
+<div class="key"><strong>Visits over 4 hours</strong><div class="scale-labels"><span style="--chip:#78d7bf">Under 12.5%</span><span style="--chip:#e5ca90">12.5–&lt;25%</span><span style="--chip:#ef8b59">25–&lt;37.5%</span><span style="--chip:#ed6552">37.5% or more</span><span style="--chip:#aab8b6">Unavailable</span></div></div><span id="mapped" class="map-count"></span></div>
+<aside class="sidebar"><label for="hospital">Find a hospital</label><select id="hospital"></select><div id="summary" class="summary"></div><button class="primary" id="enter">Enter waiting room</button><div class="hospital-list"><h3>Highest share over 4 hours</h3><div id="ranking"></div></div></aside>
+</div>
+<div id="roomView">
+<div class="room-heading"><div><div class="eyebrow" id="board"></div><h2 id="roomName"></h2></div><label for="roomHospital">Hospital <select id="roomHospital"></select></label></div>
+<div class="room">
+<div class="fluorescent"></div><div class="door" aria-hidden="true"><span>TREATMENT</span><i></i></div>
+<div class="clock" aria-hidden="true"><span class="hour"></span><span class="minute"></span></div>
+<div class="led"><span id="roomDate"></span><strong id="roomShare"></strong><span id="roomTotal"></span></div>
+<div class="floor"></div><div class="seats" id="seats" aria-hidden="true"></div>
+</div>
+<div class="room-caption"><ul id="seatLegend" aria-label="Jumper colours by time in A&amp;E"></ul><p id="seatCaption"></p></div>
+<details class="room-data"><summary>See the data behind this room</summary><p id="demographicCaption"></p>
+<dl class="room-metrics">
+<div><dt>Estimated average age</dt><dd id="averageAge">Unavailable</dd><dd class="metric-scope">Health board · by department type</dd></div>
+<div><dt>Female share</dt><dd id="femaleShare">Unavailable</dd><dd class="metric-scope">Health board · by department type</dd></div>
+<div><dt>Estimated average time in A&amp;E</dt><dd id="averageTime">Unavailable</dd><dd class="metric-scope">This hospital · detailed attendances</dd></div>
+</dl>
+<div id="distribution"></div>
+<p class="estimate-note">Age and time estimates weight each band by its attendance count. The age estimates use band midpoints and assume an average of 82 years for ages 75+. Time estimates use 2, 6, 10 and 14 hours for the four bands. The last band covers all visits over 12 hours, so its true average is unknown. The female share uses attendances with recorded age and sex.</p>
+</details>
+</div>
+</section>
+<footer><p>Time in A&amp;E runs from arrival to admission, transfer or discharge. Figures are monthly attendances. Returns without a named site are excluded from the map.</p><p><a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a> · <a href="https://github.com/martinjc/UK-GeoJSON">Map boundaries</a> · <a href="https://postcodes.io/">Postcode coordinates</a></p></footer>
+</main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

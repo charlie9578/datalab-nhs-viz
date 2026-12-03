@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One week in A&amp;E · Glasgow Royal Infirmary</title>
+<meta name="description" content="Follow fictional visits through an A&E department, shaped by one real week at Glasgow Royal Infirmary.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ward.css">
+<script defer src="ward-data.js"></script>
+<script defer src="ward.js"></script>
+</head>
+<body>
+<header class="mast"><a class="ward-back" href="index.html"><span class="cross" aria-hidden="true">✚</span> The Waiting Room</a><span class="region">GLASGOW ROYAL INFIRMARY</span></header>
+<main class="ward-page">
+<section class="ward-intro">
+<p class="eyebrow">1–7 JUNE 2026</p>
+<h1>One week in A&amp;E</h1>
+<p><strong>1,722 visits.</strong> Fifteen lasted more than 12 hours.</p>
+<p class="ward-note">An illustrated department with fictional encounters. The visit counts and duration bands come from the recorded week.</p>
+</section>
+<section class="ward-experience" aria-label="A&E simulation">
+  <div class="ward-controls">
+    <div class="ward-time"><time id="clockTime"></time><span id="clockDate"></span></div>
+    <div class="play-controls">
+      <button id="wardPlay" class="primary ward-play" type="button">Play</button>
+      <button id="wardRestart" type="button">Restart</button>
+      <label for="wardSpeed">Speed</label>
+      <select id="wardSpeed"><option value="1">1×</option><option value="3">3×</option><option value="8">8×</option></select>
+    </div>
+    <div class="ward-scrub">
+      <label class="visually-hidden" for="wardSlider">Simulation time</label>
+      <input type="range" id="wardSlider" min="0" step="1">
+      <div class="ends"><span>Mon 1 Jun</span><span>Sun 7 Jun</span><span>Final departures</span></div>
+    </div>
+  </div>
+  <div class="ward-layout">
+    <div class="ward-floor" aria-label="Department stages">
+      <section class="ward-zone arrival-zone" aria-labelledby="arrivalTitle"><header><h2 id="arrivalTitle">Reception</h2><span id="arrivalCount"></span></header><div class="zone-people" id="arrivalZone"></div><p class="zone-empty" id="arrivalEmpty">Reception is quiet</p></section>
+      <section class="ward-zone wait-zone" aria-labelledby="waitTitle"><header><h2 id="waitTitle">Waiting room</h2><span id="waitCount"></span></header><div class="zone-people" id="waitZone"></div><p class="zone-empty" id="waitEmpty">No one waiting</p></section>
+      <section class="ward-zone treatment-zone" aria-labelledby="treatmentTitle"><header><h2 id="treatmentTitle">In care</h2><span id="treatmentCount"></span></header><div class="zone-people" id="treatmentZone"></div><p class="zone-empty" id="treatmentEmpty">No one in care</p></section>
+      <section class="ward-zone exit-zone" aria-labelledby="exitTitle"><header><h2 id="exitTitle">Leaving A&amp;E</h2><span id="exitCount"></span></header><div class="zone-people" id="exitZone"></div><p class="zone-empty" id="exitEmpty">No departures in the last hour</p></section>
+    </div>
+    <aside class="ward-person" aria-labelledby="visitTitle">
+      <h2 id="visitTitle">Follow a visit</h2>
+      <p id="visitPrompt">Select a person in the department to follow their visit as time passes.</p>
+      <div id="visitDetails" hidden>
+        <p id="visitStage" class="visit-stage"></p>
+        <dl id="visitFacts"></dl>
+        <ol id="visitPath" class="visit-path"></ol>
+      </div>
+    </aside>
+  </div>
+  <div class="ward-totals"><span><strong id="visitsSoFar">0</strong> arrived</span><span><strong id="visitsDeparted">0</strong> left A&amp;E</span><span id="cohortStatus"></span></div>
+</section>
+<section class="ward-results" aria-labelledby="resultsTitle">
+  <header class="results-heading">
+    <div><h2 id="resultsTitle">The visits so far</h2><p id="resultsScope">Statistics appear as people leave A&amp;E.</p></div>
+    <div class="results-number"><strong id="resultsCount">0</strong><span> completed visits</span></div>
+  </header>
+  <div class="results-body">
+    <div><h3>Time in A&amp;E</h3><div id="durationBands"></div></div>
+    <dl class="results-measures">
+      <div><dt>Median time in A&amp;E</dt><dd id="medianStay">—</dd></div>
+      <div><dt>Median time in the waiting room</dt><dd id="medianWaiting">—</dd></div>
+    </dl>
+  </div>
+  <details class="results-breakdown">
+    <summary>See who came and where they went</summary>
+    <p>Age, sex, area deprivation, referral and destination describe the fictional visits completed so far. Deprivation is an area measure, from 1 (most deprived) to 5 (least deprived).</p>
+    <div id="completedBreakdowns"></div>
+  </details>
+</section>
+<details class="ward-source">
+  <summary>About this simulation</summary>
+  <p>All 1,722 encounters are fictional. Their total time in A&amp;E matches the week’s four published duration bands. Arrival timing, age, referral and discharge use June profiles. Sex and area deprivation use the board’s joint June distribution by age. Individual times and both medians are from the simulation. Waiting-room time runs from the end of reception to the start of the illustrated care phase. Visits already underway before 1 June are outside this replay. People who arrived during the week can still leave after Sunday.</p>
+  <p><a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland weekly activity</a> · <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland monthly profiles</a></p>
+</details>
+</main>
+</body>
+</html>

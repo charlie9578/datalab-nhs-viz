@@ -1,0 +1,33 @@
+Month,Country,HBT,TreatmentLocation,DepartmentType,Age,AgeQF,Discharge,DischargeQF,NumberOfAttendances
+202606,S92000003,S08000031,G107H,Type 1,18-24,,Admission to same Hospital,,97
+202606,S92000003,S08000031,G107H,Type 1,18-24,,Discharged Home or to usual Place of Residence,,680
+202606,S92000003,S08000031,G107H,Type 1,18-24,,Transferred to Other Hospital/Service,,23
+202606,S92000003,S08000031,G107H,Type 1,18-24,,,:,152
+202606,S92000003,S08000031,G107H,Type 1,25-39,,Admission to same Hospital,,374
+202606,S92000003,S08000031,G107H,Type 1,25-39,,Other,,1
+202606,S92000003,S08000031,G107H,Type 1,25-39,,Discharged Home or to usual Place of Residence,,1413
+202606,S92000003,S08000031,G107H,Type 1,25-39,,Transferred to Other Hospital/Service,,28
+202606,S92000003,S08000031,G107H,Type 1,25-39,,,:,300
+202606,S92000003,S08000031,G107H,Type 1,40-64,,Admission to same Hospital,,651
+202606,S92000003,S08000031,G107H,Type 1,40-64,,Other,,2
+202606,S92000003,S08000031,G107H,Type 1,40-64,,Discharged Home or to usual Place of Residence,,1421
+202606,S92000003,S08000031,G107H,Type 1,40-64,,Transferred to Other Hospital/Service,,31
+202606,S92000003,S08000031,G107H,Type 1,40-64,,,:,238
+202606,S92000003,S08000031,G107H,Type 1,65-74,,Admission to same Hospital,,327
+202606,S92000003,S08000031,G107H,Type 1,65-74,,Other,,3
+202606,S92000003,S08000031,G107H,Type 1,65-74,,Discharged Home or to usual Place of Residence,,329
+202606,S92000003,S08000031,G107H,Type 1,65-74,,Transferred to Other Hospital/Service,,9
+202606,S92000003,S08000031,G107H,Type 1,65-74,,,:,34
+202606,S92000003,S08000031,G107H,Type 1,75 plus,,Admission to same Hospital,,462
+202606,S92000003,S08000031,G107H,Type 1,75 plus,,Other,,4
+202606,S92000003,S08000031,G107H,Type 1,75 plus,,Discharged Home or to usual Place of Residence,,306
+202606,S92000003,S08000031,G107H,Type 1,75 plus,,Transferred to Other Hospital/Service,,5
+202606,S92000003,S08000031,G107H,Type 1,75 plus,,,:,16
+202606,S92000003,S08000031,G107H,Type 1,Under 18,,Admission to same Hospital,,11
+202606,S92000003,S08000031,G107H,Type 1,Under 18,,Discharged Home or to usual Place of Residence,,344
+202606,S92000003,S08000031,G107H,Type 1,Under 18,,Transferred to Other Hospital/Service,,24
+202606,S92000003,S08000031,G107H,Type 1,Under 18,,,:,44
+202606,S92000003,S08000031,G107H,Type 1,,:,Admission to same Hospital,,29
+202606,S92000003,S08000031,G107H,Type 1,,:,Discharged Home or to usual Place of Residence,,38
+202606,S92000003,S08000031,G107H,Type 1,,:,Transferred to Other Hospital/Service,,1
+202606,S92000003,S08000031,G107H,Type 1,,:,,:,10

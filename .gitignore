@@ -1,0 +1,8 @@
+__pycache__/
+/data-viz-2026/data/
+/data-viz-2026/reference_data/
+/waiting-room/analysis/*.png
+/waiting-room/scotland.json
+/waiting-room/ae_costs.csv
+/waiting-room/analysis/*.csv
+/waiting-room/dist/data.js
