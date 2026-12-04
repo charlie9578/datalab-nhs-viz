@@ -1,6 +1,7 @@
 "use strict";
 
-const { visits, weekMinutes } = window.wardData;
+const { visits, bands: publishedBands, weekMinutes } = window.wardData;
+const bandNames = ["4 hours or less", "Over 4 to 8 hours", "Over 8 to 12 hours", "Over 12 hours"];
 const el = id => document.getElementById(id);
 const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const number = new Intl.NumberFormat("en-GB");
@@ -189,35 +190,30 @@ function openStoryConclusion() {
   const story = selected && stories[selected.id];
   if (!story || phase(selected, minute) !== 3) return;
   pause();
-  const dayStart = Math.floor(selected.arrival / 1440) * 1440;
-  const dayVisits = visits.filter(visit => visit.arrival >= dayStart && visit.arrival < dayStart + 1440);
-  const waits = dayVisits.map(visit => visit.treated - visit.registered);
-  const stays = dayVisits.map(visit => visit.departure - visit.arrival);
-  const longStays = stays.filter(stay => stay > 240).length;
-  const agePeers = dayVisits.filter(visit => visit.age === selected.age).length;
-  const ageGroup = selected.age === "75 plus" ? "75 or older" : selected.age.replace("-", "–");
-  const patientWait = selected.treated - selected.registered;
-  const patientStay = selected.departure - selected.arrival;
-  const shorterWaits = waits.filter(wait => wait < patientWait).length;
-  const day = timestamp(dayStart);
   const firstName = story.name.split(" ")[0];
+  const patientStay = duration(selected.departure - selected.arrival);
+  const total = publishedBands.reduce((sum, count) => sum + count, 0);
   el("storyConclusionTitle").textContent = "After leaving A&E · " + firstName;
   el("storyAfter").textContent = story.after;
-  el("storyDayTitle").textContent = day.day + " " + day.date + " June in the replay";
-  el("storyDayStats").textContent =
-    firstName + " was one of " + number.format(dayVisits.length) + " people who arrived that day, " +
-    "including " + number.format(agePeers) + " aged " + ageGroup + ".";
-  el("storyPatientColumn").textContent = firstName;
-  el("storyPatientWait").textContent = duration(patientWait);
-  el("storyPatientStay").textContent = duration(patientStay);
-  el("storyMedianWait").textContent = median(waits);
-  el("storyMedianStay").textContent = median(stays);
-  const waitPlacement = firstName + " waited longer to go into care than " +
-    number.format(shorterWaits) + " of the " + number.format(dayVisits.length - 1) + " other arrivals. ";
-  const stayPlacement = patientStay > 240
-    ? firstName + " was among the " + number.format(longStays) + " who spent more than four hours in A&E."
-    : firstName + " left within four hours. " + number.format(longStays) + " arrivals spent longer than four hours in A&E.";
-  el("storyPlacement").textContent = waitPlacement + stayPlacement;
+  el("storyPlacement").textContent = firstName + " spent " + patientStay + " in A&E in the story. " +
+    "In the published figures, " + number.format(publishedBands[selected.band]) + " of " +
+    number.format(total) + " visits that week fell in the same duration band.";
+  el("storyPublishedBands").replaceChildren(...publishedBands.map((count, index) => {
+    const row = document.createElement("tr");
+    const label = document.createElement("th");
+    const visitsCell = document.createElement("td");
+    const share = document.createElement("td");
+    label.scope = "row";
+    label.textContent = bandNames[index];
+    if (index === selected.band) {
+      row.className = "story-current-band";
+      label.textContent += " · " + firstName + "’s band";
+    }
+    visitsCell.textContent = number.format(count);
+    share.textContent = percent.format(count / total);
+    row.append(label, visitsCell, share);
+    return row;
+  }));
   el("storyConclusion").showModal();
 }
 
@@ -306,7 +302,6 @@ function renderResults(completed) {
 
   const bandCounts = [0, 0, 0, 0];
   completed.forEach(visit => bandCounts[visit.band]++);
-  const bandNames = ["4 hours or less", "Over 4 to 8 hours", "Over 8 to 12 hours", "Over 12 hours"];
   el("durationBands").replaceChildren(...bandCounts.map((count, index) => {
     const row = document.createElement("div");
     const label = document.createElement("span");

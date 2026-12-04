@@ -37,11 +37,11 @@
 .story-dialog-header{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:16px}
 .story-dialog-header h2{margin:0;font:normal clamp(1.45rem,4vw,2rem)/1.12 Georgia,serif}
 .story-dialog-action{background:var(--teal);border-color:transparent;color:#122521;font-weight:750}
-.story-day{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
-.story-day h3{margin:0;font-size:1rem}
+.story-week{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.story-week h3{margin:0;font-size:1rem}
 .story-comparison{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
 .story-comparison th,.story-comparison td{border-bottom:1px solid var(--line);text-align:left;padding:7px 6px}
-.story-comparison td:nth-child(2){color:var(--teal);font-weight:700}
+.story-comparison .story-current-band{color:var(--teal);background:#223835;font-weight:700}
 .story-source-note{color:var(--muted);font-size:.85rem}
 #visitStory{margin-bottom:16px}
 .ward-person .story-elapsed{margin:8px 0 0;font-size:.85rem;font-variant-numeric:tabular-nums}

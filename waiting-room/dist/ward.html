@@ -129,20 +129,16 @@
     <form method="dialog"><button type="submit">Close</button></form>
   </header>
   <p id="storyAfter" class="story-scenes"></p>
-  <section class="story-day" aria-labelledby="storyDayTitle">
-    <h3 id="storyDayTitle"></h3>
-    <p id="storyDayStats"></p>
-    <table class="story-comparison">
-      <thead><tr><th scope="col">Measure</th><th scope="col" id="storyPatientColumn"></th><th scope="col">Day’s median</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Waiting room</th><td id="storyPatientWait"></td><td id="storyMedianWait"></td></tr>
-        <tr><th scope="row">Total in A&amp;E</th><td id="storyPatientStay"></td><td id="storyMedianStay"></td></tr>
-      </tbody>
-    </table>
+  <section class="story-week" aria-labelledby="storyWeekTitle">
+    <h3 id="storyWeekTitle">Glasgow Royal Infirmary · 1–7 June 2026</h3>
     <p id="storyPlacement"></p>
+    <table class="story-comparison">
+      <thead><tr><th scope="col">Total time in A&amp;E</th><th scope="col">Recorded visits</th><th scope="col">Share</th></tr></thead>
+      <tbody id="storyPublishedBands"></tbody>
+    </table>
   </section>
-  <p class="story-source-note">These figures describe simulated visits, grouped by the day people arrived. The individual visits and stories are fictional. The published figures describe the week as a whole. A waiting time records how long someone waited, and leaves out what happened to them or to the people waiting with them.</p>
-  <p><strong>No one is just a number.</strong></p>
+  <p class="story-source-note">The story and individual timings are fictional. The table uses published weekly figures for total time from arrival to admission, transfer or discharge. <a href="https://www.opendata.nhs.scot/dataset/0d57311a-db66-4eaa-bd6d-cc622b6cbdfa/resource/a5f7ca94-c810-41b5-a7c9-25c18d43e5a4/download/weekly_ae_activity_20261122.csv">Public Health Scotland weekly data (CSV)</a>.</p>
+  <p><strong>Each number is a person.</strong></p>
 </dialog>
 </body>
 </html>
