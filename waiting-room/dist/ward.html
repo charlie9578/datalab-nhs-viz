@@ -61,14 +61,12 @@
         <p id="visitStage" class="visit-stage"></p>
         <p id="visitGlimpse" class="story-scenes" hidden></p>
         <div id="visitStory" hidden>
-          <img id="storySceneImage" class="story-image" width="959" height="540" decoding="async" hidden>
-          <div id="storyScenes" class="story-scenes" aria-live="polite"></div>
           <div class="story-actions">
-            <button id="storyPrevious" type="button">Previous scene</button>
-            <button id="storyNext" type="button">Next scene</button>
+            <button id="storyNext" class="story-dialog-action" type="button">Next scene</button>
             <button id="storyFinish" class="story-dialog-action" type="button" aria-haspopup="dialog" hidden>After leaving A&amp;E</button>
           </div>
           <p id="storyElapsed" class="story-elapsed" hidden></p>
+          <div id="storySceneLinks" class="story-actions story-scene-links" aria-label="Completed scenes" role="group"></div>
         </div>
         <dl id="visitFacts"></dl>
         <ol id="visitPath" class="visit-path"></ol>
@@ -122,6 +120,15 @@
   <img id="storyOpeningImage" class="story-image" width="959" height="540" decoding="async" hidden>
   <p id="storyOpeningText" class="story-scenes"></p>
   <button id="storyBegin" class="story-dialog-action" type="button">Continue to A&amp;E</button>
+</dialog>
+<dialog id="storyScene" class="story-dialog" aria-labelledby="storySceneTitle">
+  <header class="story-dialog-header">
+    <h2 id="storySceneTitle" tabindex="-1" autofocus></h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </header>
+  <img id="storySceneImage" class="story-image" width="959" height="540" decoding="async" hidden>
+  <p id="storyScenes" class="story-scenes"></p>
+  <button id="storyContinue" class="story-dialog-action" type="button"></button>
 </dialog>
 <dialog id="storyConclusion" class="story-dialog" aria-labelledby="storyConclusionTitle">
   <header class="story-dialog-header">

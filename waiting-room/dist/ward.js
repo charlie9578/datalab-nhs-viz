@@ -11,6 +11,8 @@ const flowDayCount = weekMinutes / 1440;
 const recentExitMinutes = 60;
 const zoneIds = ["arrival", "wait", "treatment", "exit"];
 const labels = ["At reception", "In the waiting room", "In care", "Left A&E"];
+const storyStages = ["Reception", "Waiting room", "In care", "Leaving A&E"];
+const storyActions = ["Continue through reception", "Continue through the wait", "Continue through care", "Leaving A&E", "After leaving A&E"];
 const shortDischarge = {
   "Admission to same Hospital": "Admitted to the hospital",
   "Discharged Home or to usual Place of Residence": "Discharged home or to usual residence",
@@ -147,6 +149,10 @@ function visitTimes(visit) {
   return [visit.arrival, visit.registered, visit.treated, visit.departure];
 }
 
+function storySceneTime(visit, index) {
+  return visitTimes(visit)[Math.min(index + 1, 3)];
+}
+
 function figure(visit) {
   if (buttons.has(visit.id)) return buttons.get(visit.id);
   const button = document.createElement("button");
@@ -218,13 +224,29 @@ function openStoryConclusion() {
   el("storyConclusion").showModal();
 }
 
+function openStoryScene(index) {
+  const story = stories[selected.id];
+  pause();
+  el("storySceneTitle").textContent = storyStages[index] + " · " + story.name.split(" ")[0];
+  el("storyScenes").textContent = story.scenes[index];
+  renderStoryImage("storySceneImage", story.sceneImages?.[index]);
+  const next = el("storyContinue");
+  next.textContent = storyActions[index + 1];
+  next.onclick = () => {
+    el("storyScene").close();
+    if (index === storyStages.length - 1) {
+      openStoryConclusion();
+    } else {
+      playStoryScene(index + 1);
+    }
+  };
+  el("storyScene").showModal();
+  el("storyScene").scrollTop = 0;
+}
+
 function renderStory(story, step) {
   el("visitStory").hidden = !story;
   if (!story) return;
-  renderStoryImage("storySceneImage", story.sceneImages?.[step]);
-  const passage = step < 0 ? "Their story begins when they arrive." : story.scenes[step];
-  if (el("storyScenes").textContent !== passage) el("storyScenes").textContent = passage;
-  el("storyPrevious").disabled = step <= 0;
   const next = el("storyNext");
   const finish = el("storyFinish");
   const atEnd = step === story.scenes.length - 1;
@@ -232,8 +254,11 @@ function renderStory(story, step) {
   next.hidden = atEnd;
   finish.hidden = !atEnd;
   if (moveFocus) (atEnd ? finish : next).focus({ preventScroll: true });
-  el("storyNext").textContent = storyTransition ? "Skip to next scene" :
-    step < 0 ? "Go to arrival" : "Next scene";
+  next.textContent = storyTransition ? "Skip to next scene" :
+    step < 0 ? "Go to arrival" : storyActions[step];
+  for (const [index, link] of Array.from(el("storySceneLinks").children).entries()) {
+    link.hidden = minute < storySceneTime(selected, index);
+  }
   el("storyElapsed").hidden = !storyTransition;
   if (storyTransition) {
     const elapsed = minute - storyTransition.start;
@@ -413,6 +438,7 @@ function advance(now) {
   const rate = storyTransition?.rate ?? speed;
   simulatedSeconds = Math.min(end * 60, simulatedSeconds + elapsedSeconds * rate);
   const nextMinute = Math.floor(simulatedSeconds / 60);
+  const finishedScene = nextMinute === end ? storyTransition?.scene : undefined;
   if (nextMinute === end) pause();
   if (nextMinute !== minute) {
     minute = nextMinute;
@@ -420,6 +446,7 @@ function advance(now) {
   } else {
     renderClock();
   }
+  if (finishedScene !== undefined) openStoryScene(finishedScene);
 }
 
 function seek(nextMinute) {
@@ -427,6 +454,18 @@ function seek(nextMinute) {
   simulatedSeconds = minute * 60;
   render();
 }
+
+storyStages.forEach((stage, index) => {
+  const link = document.createElement("button");
+  link.type = "button";
+  link.setAttribute("aria-haspopup", "dialog");
+  link.textContent = stage;
+  link.onclick = () => {
+    openStoryScene(index);
+    renderVisit();
+  };
+  el("storySceneLinks").append(link);
+});
 
 for (const visit of visits) {
   const story = stories[visit.id];
@@ -454,7 +493,7 @@ el("storyBegin").onclick = () => {
   openingVisit = null;
   el("storyOpening").close();
   seek(selected.arrival);
-  el("visitTitle").focus();
+  playStoryScene(0);
 };
 
 el("storyOpening").addEventListener("close", () => {
@@ -462,28 +501,32 @@ el("storyOpening").addEventListener("close", () => {
 });
 el("storyFinish").onclick = openStoryConclusion;
 
-el("storyPrevious").onclick = () => {
-  const previous = visitTimes(selected)[phase(selected, minute) - 1];
-  if (previous === undefined) return;
-  pause();
-  seek(previous);
-};
-
-el("storyNext").onclick = () => {
-  const target = storyTransition?.target ?? visitTimes(selected)[phase(selected, minute) + 1];
-  if (target === undefined) return;
-  if (storyTransition) {
-    pause();
-    seek(target);
+function playStoryScene(scene) {
+  const target = storySceneTime(selected, scene);
+  if (target <= minute) {
+    openStoryScene(scene);
     return;
   }
   pause();
   simulatedSeconds = minute * 60;
   const interval = target - minute;
   const playbackSeconds = Math.min(22, 4 + Math.sqrt(interval) * 0.7);
-  storyTransition = { start: minute, target, rate: interval * 60 / playbackSeconds };
+  storyTransition = { start: minute, target, scene, rate: interval * 60 / playbackSeconds };
   startPlayback();
   renderVisit();
+  el("storyNext").focus();
+}
+
+el("storyNext").onclick = () => {
+  if (storyTransition) {
+    const { target, scene } = storyTransition;
+    pause();
+    seek(target);
+    openStoryScene(scene);
+    return;
+  }
+  if (minute < selected.arrival) seek(selected.arrival);
+  playStoryScene(phase(selected, minute));
 };
 
 el("wardSlider").max = lastDeparture;

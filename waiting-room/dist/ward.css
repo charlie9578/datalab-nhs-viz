@@ -30,6 +30,8 @@
 .story-actions{display:flex;flex-wrap:wrap;gap:8px}
 .story-actions button[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
 .story-actions button:disabled{opacity:.55;cursor:default}
+.story-scene-links{margin-top:8px}
+.story-scene-links button{font-size:.85rem}
 .story-scenes{margin:12px 0;padding:2px 0 2px 12px;border-left:2px solid var(--teal);font:1.05rem/1.55 Georgia,serif}
 .story-image{width:100%;height:auto;vertical-align:middle;border-radius:8px}
 .story-dialog{width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px);padding:clamp(16px,4vw,28px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);overflow:auto}
