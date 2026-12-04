@@ -22,6 +22,14 @@ window.wardStories = {
   },
   850: {
     name: "Aisha Khan",
+    openingImage: { file: "aisha-home.webp", alt: "Aisha photographs her son’s dinosaur drawing as he points to one of its legs." },
+    sceneImages: [
+      { file: "aisha-reception.webp", alt: "Aisha smiles at the receptionist, with a tea towel around her hand and icing on her sleeve." },
+      { file: "aisha-waiting.webp", alt: "In the waiting room, Aisha looks at a photo of her son in his party hat." },
+      { file: "aisha-care.webp", alt: "Aisha watches the blue curtain while a nurse supports her wrist." },
+      { file: "aisha-departure.webp", alt: "In the car outside A&E, Aisha watches the birthday video with her son, who is holding a piece of cake." },
+    ],
+    endingImage: { file: "aisha-after.webp", alt: "Aisha’s son holds up one hand and points to the piece of dinosaur cake he wants saved for her." },
     before: "My son wants a dinosaur cake, and he’s drawn me a plan with six legs. I send my sister Sana a photo of the drawing. She sends back a picture of the six-legged dinosaur I made out of clay at school. She still has it. I tell her to bring it to the party so he can see that his mum has always been this good at dinosaurs.",
     after: "While I was in A&E, Sana had to find the candles, get everyone singing and hold the phone steady for me. Later she tells me my son asked her to save my slice before anyone cut the cake. By the time we’re home, the nurse who talked me through what she was doing has already called somebody else through the curtain. I wish I’d remembered to ask her name.",
     scenes: [
