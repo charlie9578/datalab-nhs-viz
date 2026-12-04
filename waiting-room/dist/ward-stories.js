@@ -33,6 +33,14 @@ window.wardStories = {
   },
   320: {
     name: "Davie Ross",
+    openingImage: { file: "davie-van.webp", alt: "Davie photographs his sandwich in his parked van, with the keys on the dashboard." },
+    sceneImages: [
+      { file: "davie-reception.webp", alt: "Davie grips his van keys and holds his belly at the reception desk, with a paramedic beside him." },
+      { file: "davie-waiting.webp", alt: "Davie watches another visitor follow a staff member while his keys rest on his knee." },
+      { file: "davie-care.webp", alt: "Davie rests his head against Al’s shoulder. The crossword is open and Davie’s phone is charging." },
+      { file: "davie-departure.webp", alt: "Davie lowers the van keys into Al’s open hand as they head towards the ward." },
+    ],
+    endingImage: { file: "davie-after.webp", alt: "Al’s photo of his cheese-and-pickle sandwich, on a plate beside a rainbow-striped mug." },
     before: "At the first stop on my route, I take a photo of my sandwich and send it to Al. Cheese and pickle. He gives it four out of ten and says he deducted a point for the angle. I’ve been sending him these photos since he switched shifts and we stopped getting lunch together. When I forget, he sends me a photo of an empty plate.",
     after: "Al tells me later that he packed the charger as soon as I called and then spent ten minutes looking for it. It was already in his pocket. While we waited for a bed, the nurse kept coming back between other patients. The next day Al sends me a photo from our kitchen. He’s made himself cheese and pickle. I give it six out of ten.",
     scenes: [

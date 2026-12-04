@@ -195,6 +195,7 @@ function openStoryConclusion() {
   const total = publishedBands.reduce((sum, count) => sum + count, 0);
   el("storyConclusionTitle").textContent = "After leaving A&E · " + firstName;
   el("storyAfter").textContent = story.after;
+  renderStoryImage("storyEndingImage", story.endingImage);
   el("storyPlacement").textContent = firstName + " spent " + patientStay + " in A&E in the story. " +
     "In the published figures, " + number.format(publishedBands[selected.band]) + " of " +
     number.format(total) + " visits that week fell in the same duration band.";
