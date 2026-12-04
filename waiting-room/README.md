@@ -39,4 +39,6 @@ Each story ends with an account of what happened after A&E and a comparison with
 
 Gold dots mark about one in five other visitors. Select one to see a fictional first name, an age within their simulated age band and an individually written glimpse of everyday life. The 344 profiles in `dist/ward-glimpses.js` are keyed by visit ID and stay consistent when replaying the week.
 
+Most profiles with an estimated birth year from 1974 onwards draw on [National Records of Scotland baby-name registrations](https://www.nrscotland.gov.uk/publications/babies-first-names-2025/). The source counts are Scotland-wide. The selection uses the two possible birth years for a given age in 2026 where available, using the recorded sex category in the simulation. Counts are softened and names already used are downweighted to give the fictional cast more variety. For earlier birth years, names were chosen from editorial lists for the period. A few existing character names were retained. The names are illustrative and do not estimate the name distribution of Glasgow residents or A&E visitors.
+
 The ward timeline shows arrivals by hour as each person enters. The cohort is generated using the 168-cell June weekday-by-hour profile, scaled and rounded to the actual week's total.
