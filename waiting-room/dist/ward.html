@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="ward.css">
 <script defer src="ward-data.js"></script>
 <script defer src="ward-stories.js"></script>
+<script defer src="ward-glimpses.js"></script>
 <script defer src="ward.js"></script>
 </head>
 <body>
@@ -65,9 +66,10 @@
     </div>
     <aside class="ward-person" aria-labelledby="visitTitle">
       <h2 id="visitTitle" tabindex="-1">Follow a visit</h2>
-      <p id="visitPrompt">Select a person in the department to follow their visit as time passes.</p>
+      <p id="visitPrompt">Select a person in the department to follow their visit. Figures with a gold dot share a glimpse of life outside A&amp;E.</p>
       <div id="visitDetails" hidden>
         <p id="visitStage" class="visit-stage"></p>
+        <p id="visitGlimpse" class="story-scenes" hidden></p>
         <div id="visitStory" hidden>
           <img id="storySceneImage" class="story-image" width="959" height="540" decoding="async" hidden>
           <div id="storyScenes" class="story-scenes" aria-live="polite"></div>
