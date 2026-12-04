@@ -4,6 +4,7 @@
 window.wardStories = {
   49: {
     name: "Jean McBride",
+    endingImage: { file: "jean-after.webp", alt: "Morag talks on the phone in Jean’s kitchen, with toast and keys on the counter and the cat eating behind her." },
     openingImage: { file: "jean-home.webp", alt: "Jean sits by the kitchen window with a crossword, a mug and family photos." },
     sceneImages: [
       { file: "jean-reception.webp", alt: "Jean speaks to the receptionist from a trolley, with Morag standing beside her." },
