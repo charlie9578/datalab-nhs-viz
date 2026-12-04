@@ -19,7 +19,7 @@ const shirts = ["#80bfaf", "#e4bb80", "#cf917b", "#8eacd3", "#b49cd2", "#e0a9bd"
 const skinTones = ["#d39a78", "#aa755b", "#845541", "#eab89a", "#604133", "#bf8969"];
 const buttons = new Map();
 const stories = window.wardStories;
-const glimpses = window.buildWardGlimpses(visits, stories);
+const glimpses = window.wardGlimpses;
 let minute = 8 * 60;
 let simulatedSeconds = minute * 60;
 let speed = 1;
@@ -138,7 +138,7 @@ function phase(visit, at) {
 }
 
 function visitName(visit) {
-  const glimpse = glimpses.get(visit.id);
+  const glimpse = glimpses[visit.id];
   return glimpse ? glimpse.name + ", " + glimpse.age : stories[visit.id]?.name ?? "Visit " + visit.id;
 }
 
@@ -154,14 +154,15 @@ function figure(visit) {
   const older = visit.age === "65-74" || visit.age === "75 plus";
   button.type = "button";
   button.className = "ward-figure" + (visit.age === "Under 18" ? " child" : "");
-  if (glimpses.has(visit.id)) button.classList.add("has-glimpse");
+  const hasGlimpse = Boolean(glimpses[visit.id]);
+  if (hasGlimpse) button.classList.add("has-glimpse");
   button.style.setProperty("--shirt", shirts[(visit.id * 13 + Math.floor(visit.id / 7)) % shirts.length]);
   button.style.setProperty("--skin", skinTones[(visit.id * 17 + Math.floor(visit.id / 5)) % skinTones.length]);
   button.style.setProperty("--hair", older ? "#bfb6a5" : ["#2b2926", "#634739", "#866039"][visit.id % 3]);
   body.className = "figure-body";
   face.className = "figure-face";
   button.append(body, face);
-  button.setAttribute("aria-label", "Follow " + visitName(visit) + (glimpses.has(visit.id) ? " and read a glimpse of their life" : ""));
+  button.setAttribute("aria-label", "Follow " + visitName(visit) + (hasGlimpse ? " and read a glimpse of their life" : ""));
   button.title = visitName(visit);
   button.onclick = () => {
     if (storyTransition && selected !== visit) pause();
@@ -243,7 +244,7 @@ function renderVisit() {
   if (!selected) return;
   const step = phase(selected, minute);
   el("visitStage").textContent = step < 0 ? "Has yet to arrive" : labels[step];
-  const glimpse = glimpses.get(selected.id);
+  const glimpse = glimpses[selected.id];
   const glimpseText = el("visitGlimpse");
   glimpseText.hidden = !glimpse;
   glimpseText.textContent = glimpse?.text ?? "";

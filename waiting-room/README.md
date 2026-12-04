@@ -37,6 +37,6 @@ The ward tally counts encounters as they end. At the final departure, the time b
 
 Each story ends with an account of what happened after A&E and a comparison with visits that began on the same day. The comparison uses the full simulated arrival cohort for that day, including people whose visits ended after midnight.
 
-Gold dots mark about one in five other visitors. Select one to see a fictional first name, an age within their simulated age band and a glimpse of everyday life. These details stay consistent when replaying the week.
+Gold dots mark about one in five other visitors. Select one to see a fictional first name, an age within their simulated age band and an individually written glimpse of everyday life. The 344 profiles in `dist/ward-glimpses.js` are keyed by visit ID and stay consistent when replaying the week.
 
 The ward timeline shows arrivals by hour as each person enters. The cohort is generated using the 168-cell June weekday-by-hour profile, scaled and rounded to the actual week's total.
