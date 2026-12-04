@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ward.css">
 <script defer src="ward-data.js"></script>
+<script defer src="ward-stories.js"></script>
 <script defer src="ward.js"></script>
 </head>
 <body>
@@ -20,13 +21,34 @@
 <p class="ward-note">An illustrated department with fictional encounters. The visit counts and duration bands come from the recorded week.</p>
 </section>
 <section class="ward-experience" aria-label="A&E simulation">
+  <section class="ward-stories" aria-labelledby="storiesTitle">
+    <h2 id="storiesTitle">Before A&amp;E</h2>
+    <p>Meet three fictional people going about their day.</p>
+    <div id="storyChoices" class="story-actions"></div>
+    <div id="storyOpening" class="story-opening" hidden>
+      <h3 id="storyOpeningTitle" tabindex="-1"></h3>
+      <div class="story-opening-content">
+        <img id="storyOpeningImage" class="story-image" width="959" height="540" decoding="async" hidden>
+        <div>
+          <div id="storyOpeningText" class="story-scenes"></div>
+          <button id="storyBegin" type="button">Continue to A&amp;E</button>
+        </div>
+      </div>
+    </div>
+  </section>
   <div class="ward-controls">
     <div class="ward-time"><time id="clockTime"></time><span id="clockDate"></span></div>
     <div class="play-controls">
       <button id="wardPlay" class="primary ward-play" type="button">Play</button>
       <button id="wardRestart" type="button">Restart</button>
       <label for="wardSpeed">Speed</label>
-      <select id="wardSpeed"><option value="1">1×</option><option value="3">3×</option><option value="8">8×</option></select>
+      <select id="wardSpeed">
+        <option value="1">1× · 1 s real = 1 s in A&amp;E</option>
+        <option value="60">60× · 1 s real = 1 min in A&amp;E</option>
+        <option value="300">300× · 1 s real = 5 min in A&amp;E</option>
+        <option value="900">900× · 1 s real = 15 min in A&amp;E</option>
+        <option value="3600">3,600× · 1 s real = 1 h in A&amp;E</option>
+      </select>
     </div>
     <div class="ward-scrub">
       <label class="visually-hidden" for="wardSlider">Simulation time</label>
@@ -42,10 +64,27 @@
       <section class="ward-zone exit-zone" aria-labelledby="exitTitle"><header><h2 id="exitTitle">Leaving A&amp;E</h2><span id="exitCount"></span></header><div class="zone-people" id="exitZone"></div><p class="zone-empty" id="exitEmpty">No departures in the last hour</p></section>
     </div>
     <aside class="ward-person" aria-labelledby="visitTitle">
-      <h2 id="visitTitle">Follow a visit</h2>
+      <h2 id="visitTitle" tabindex="-1">Follow a visit</h2>
       <p id="visitPrompt">Select a person in the department to follow their visit as time passes.</p>
       <div id="visitDetails" hidden>
         <p id="visitStage" class="visit-stage"></p>
+        <div id="visitStory" hidden>
+          <img id="storySceneImage" class="story-image" width="959" height="540" decoding="async" hidden>
+          <div id="storyScenes" class="story-scenes" aria-live="polite"></div>
+          <div class="story-actions">
+            <button id="storyPrevious" type="button">Previous scene</button>
+            <button id="storyNext" type="button">Next scene</button>
+          </div>
+          <p id="storyElapsed" class="story-elapsed" hidden></p>
+          <details id="storyConclusion" class="story-conclusion" hidden>
+            <summary>After leaving A&amp;E</summary>
+            <div id="storyAfter" class="story-scenes"></div>
+            <h3 id="storyDayTitle"></h3>
+            <p id="storyDayStats"></p>
+            <p>These figures describe simulated visits, grouped by the day people arrived. The individual visits and stories are fictional. The published figures describe the week as a whole. A waiting time records how long someone waited, and leaves out what happened to them or to the people waiting with them.</p>
+            <p><strong>No one is just a number.</strong></p>
+          </details>
+        </div>
         <dl id="visitFacts"></dl>
         <ol id="visitPath" class="visit-path"></ol>
       </div>
@@ -65,6 +104,19 @@
       <div><dt>Median time in the waiting room</dt><dd id="medianWaiting">—</dd></div>
     </dl>
   </div>
+  <section class="ward-flow" aria-labelledby="flowTitle">
+    <h3 id="flowTitle">Arrivals by hour</h3>
+    <p>Each bar grows as people arrive.</p>
+    <div id="flowChart" aria-hidden="true"></div>
+    <p id="flowTotals"></p>
+    <details class="flow-daily">
+      <summary>Daily totals</summary>
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">Arrivals</th></tr></thead>
+        <tbody id="flowDailyRows"></tbody>
+      </table>
+    </details>
+  </section>
   <details class="results-breakdown">
     <summary>See who came and where they went</summary>
     <p>Age, sex, area deprivation, referral and destination describe the fictional visits completed so far. Deprivation is an area measure, from 1 (most deprived) to 5 (least deprived).</p>

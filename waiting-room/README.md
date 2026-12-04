@@ -29,6 +29,12 @@ The room shows the estimated average age and recorded female share for the board
 
 Open `dist/ward.html` and press Play. Pause or scrub by minute, use faster playback, or select a figure to follow their fictional visit. The initial view is Monday at 08:00, and Restart starts at midnight. The final departures may extend beyond Sunday.
 
+Choose Meet Jean, Meet Aisha or Meet Davie for a first-person scene from their life before A&E. Continue to A&E opens their arrival in the replay. Next scene runs the clock to the next stage at an accelerated pace, with longer waits taking longer to play, up to 22 seconds. Click Skip to next scene during playback to go straight there, or Previous scene to go back. The stories in `dist/ward-stories.js` use visit IDs from the seeded replay.
+
 Run `python prepare_ward.py` to generate the bundled fictional visits from the Glasgow source extracts. The seeded generation allocates the exact weekly cohort and duration-band counts, and rounds the June weekday-hour profile and age-specific distributions to a cohort of that size. Dwell times within the published bands are illustrative, with the over-12-hour band sampled up to 24 hours. The individual reception and care timings are illustrative too. See the [Glasgow source notes](simulation-data/glasgow-royal-infirmary-2026-06-01/README.md) for provenance.
 
 The ward tally counts encounters as they end. At the final departure, the time bands reconcile to the published week. Median times use the fictional event timestamps. The detailed tally also includes area deprivation sampled with sex conditional on age from the board-level profile.
+
+Each story ends with an account of what happened after A&E and a comparison with visits that began on the same day. The comparison uses the full simulated arrival cohort for that day, including people whose visits ended after midnight.
+
+The ward timeline shows arrivals by hour as each person enters. The cohort is generated using the 168-cell June weekday-by-hour profile, scaled and rounded to the actual week's total.

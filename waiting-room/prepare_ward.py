@@ -95,6 +95,7 @@ def build():
     assert [Counter(visit["band"] for visit in visits)[i] for i in range(4)] == expected
     assert all(0 <= v["arrival"] < WEEK_MINUTES and v["arrival"] < v["registered"]
                < v["treated"] < v["departure"] for v in visits)
+    assert Counter(visit["arrival"] // 60 for visit in visits) == Counter(slots)
     payload = dict(visits=visits, bands=expected, weekMinutes=WEEK_MINUTES)
     (ROOT / "dist/ward-data.js").write_text(
         "window.wardData = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",

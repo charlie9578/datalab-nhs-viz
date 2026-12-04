@@ -6,6 +6,7 @@ const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satur
 const number = new Intl.NumberFormat("en-GB");
 const percent = new Intl.NumberFormat("en-GB", { style: "percent", maximumFractionDigits: 1 });
 const lastDeparture = Math.max(...visits.map(visit => visit.departure));
+const flowDayCount = weekMinutes / 1440;
 const recentExitMinutes = 60;
 const zoneIds = ["arrival", "wait", "treatment", "exit"];
 const labels = ["At reception", "In the waiting room", "In care", "Left A&E"];
@@ -17,10 +18,17 @@ const shortDischarge = {
 const shirts = ["#80bfaf", "#e4bb80", "#cf917b", "#8eacd3", "#b49cd2", "#e0a9bd"];
 const skinTones = ["#d39a78", "#aa755b", "#845541", "#eab89a", "#604133", "#bf8969"];
 const buttons = new Map();
+const stories = window.wardStories;
 let minute = 8 * 60;
+let simulatedSeconds = minute * 60;
+let speed = 1;
+let lastTick = 0;
 let timer = null;
+let storyTransition = null;
 let selected = null;
+let openingVisit = null;
 let renderedTotal = -1;
+let renderedArrivals = -1;
 
 function timestamp(value) {
   return {
@@ -35,9 +43,89 @@ function timeLabel(value) {
   return time.day.slice(0, 3) + " " + time.date + " Jun, " + time.clock;
 }
 
+function renderClock() {
+  const time = timestamp(minute);
+  const seconds = String(Math.floor(simulatedSeconds) % 60).padStart(2, "0");
+  el("clockTime").textContent = time.clock + ":" + seconds;
+  el("clockDate").textContent = time.day + " " + time.date + " June";
+}
+
 function duration(value) {
   const hours = Math.floor(value / 60);
   return (hours ? hours + " h " : "") + value % 60 + " min";
+}
+
+function setupFlow() {
+  const hourlyTotals = Array(flowDayCount * 24).fill(0);
+  visits.forEach(visit => hourlyTotals[Math.floor(visit.arrival / 60)]++);
+  const scale = Math.max(1, ...hourlyTotals);
+  const chart = el("flowChart");
+  const graphic = document.createElement("div");
+  const axis = document.createElement("div");
+  const maximum = document.createElement("span");
+  const minimum = document.createElement("span");
+  axis.className = "flow-axis";
+  maximum.textContent = number.format(scale);
+  minimum.textContent = "0";
+  axis.append(maximum, minimum);
+  graphic.className = "flow-graphic";
+  graphic.style.setProperty("--flow-days", flowDayCount);
+  graphic.append(axis);
+  chart.append(graphic);
+
+  const cells = [];
+  const daily = [];
+  for (let day = 0; day < flowDayCount; day++) {
+    const column = document.createElement("div");
+    const bars = document.createElement("div");
+    const caption = document.createElement("span");
+    const time = timestamp(day * 1440);
+    const date = time.day.slice(0, 3) + " " + time.date;
+    column.className = "flow-day";
+    bars.className = "flow-hours";
+    caption.textContent = date;
+    column.append(bars, caption);
+    graphic.append(column);
+
+    const row = document.createElement("tr");
+    const dayLabel = document.createElement("th");
+    const arrivals = document.createElement("td");
+    dayLabel.scope = "row";
+    dayLabel.textContent = date + " June";
+    row.append(dayLabel, arrivals);
+    el("flowDailyRows").append(row);
+    daily.push(arrivals);
+
+    for (let hour = 0; hour < 24; hour++) {
+      const bin = document.createElement("span");
+      const arrival = document.createElement("i");
+      bin.className = "flow-hour";
+      arrival.className = "flow-arrival";
+      bin.append(arrival);
+      bars.append(bin);
+      cells.push({ bin, arrival });
+    }
+  }
+  return { cells, daily, scale };
+}
+
+function renderFlow(arrived) {
+  if (arrived === renderedArrivals) return;
+  renderedArrivals = arrived;
+  const arrivals = Array(flow.cells.length).fill(0);
+  for (let index = 0; index < arrived; index++) {
+    arrivals[Math.floor(visits[index].arrival / 60)]++;
+  }
+  const dailyArrivals = Array(flowDayCount).fill(0);
+  flow.cells.forEach(({ bin, arrival }, hour) => {
+    arrival.style.height = 100 * arrivals[hour] / flow.scale + "%";
+    bin.title = timeLabel(hour * 60) + " · Arrivals so far " + number.format(arrivals[hour]);
+    dailyArrivals[Math.floor(hour / 24)] += arrivals[hour];
+  });
+  flow.daily.forEach((cell, day) => {
+    cell.textContent = number.format(dailyArrivals[day]);
+  });
+  el("flowTotals").textContent = number.format(arrived) + " arrivals so far";
 }
 
 function phase(visit, at) {
@@ -46,6 +134,14 @@ function phase(visit, at) {
   if (at < visit.treated) return 1;
   if (at < visit.departure) return 2;
   return 3;
+}
+
+function visitName(visit) {
+  return stories[visit.id]?.name ?? "Visit " + visit.id;
+}
+
+function visitTimes(visit) {
+  return [visit.arrival, visit.registered, visit.treated, visit.departure];
 }
 
 function figure(visit) {
@@ -62,9 +158,11 @@ function figure(visit) {
   body.className = "figure-body";
   face.className = "figure-face";
   button.append(body, face);
-  button.setAttribute("aria-label", "Follow visit " + visit.id);
-  button.title = "Visit " + visit.id;
+  button.setAttribute("aria-label", "Follow " + visitName(visit));
+  button.title = visitName(visit);
   button.onclick = () => {
+    if (storyTransition && selected !== visit) pause();
+    openingVisit = null;
     selected = visit;
     render();
   };
@@ -72,13 +170,77 @@ function figure(visit) {
   return button;
 }
 
+function renderStoryImage(id, image) {
+  const picture = el(id);
+  picture.hidden = !image;
+  if (!image) return;
+  const src = "story-images/" + image.file;
+  if (picture.getAttribute("src") !== src) {
+    picture.alt = image.alt;
+    picture.setAttribute("src", src);
+  }
+}
+
+function renderStoryConclusion(story, step) {
+  const conclusion = el("storyConclusion");
+  conclusion.hidden = step !== 3;
+  if (conclusion.hidden) {
+    conclusion.open = false;
+    return;
+  }
+  if (conclusion.dataset.visitId === String(selected.id)) return;
+  conclusion.open = false;
+  conclusion.dataset.visitId = selected.id;
+  const dayStart = Math.floor(selected.arrival / 1440) * 1440;
+  const dayVisits = visits.filter(visit => visit.arrival >= dayStart && visit.arrival < dayStart + 1440);
+  const waits = dayVisits.map(visit => visit.treated - visit.registered);
+  const longStays = dayVisits.filter(visit => visit.departure - visit.arrival > 240).length;
+  const agePeers = dayVisits.filter(visit => visit.age === selected.age).length;
+  const ageGroup = selected.age === "75 plus" ? "75 or older" : selected.age.replace("-", "–");
+  const patientWait = duration(selected.treated - selected.registered);
+  const day = timestamp(dayStart);
+  el("storyAfter").textContent = story.after;
+  el("storyDayTitle").textContent = day.day + " " + day.date + " June in the replay";
+  el("storyDayStats").textContent =
+    number.format(dayVisits.length) + " people arrived, including " + number.format(agePeers) +
+    " aged " + ageGroup + ". " + number.format(longStays) + " spent more than four hours in A&E. " +
+    "The median time in the waiting room was " + median(waits) + ". " +
+    story.name.split(" ")[0] + " waited " + patientWait + " before going into care.";
+}
+
+function renderStory(story, step) {
+  el("visitStory").hidden = !story;
+  if (!story) return;
+  renderStoryConclusion(story, step);
+  renderStoryImage("storySceneImage", story.sceneImages?.[step]);
+  const passage = step < 0 ? "Their story begins when they arrive." : story.scenes[step];
+  if (el("storyScenes").textContent !== passage) el("storyScenes").textContent = passage;
+  el("storyPrevious").disabled = step <= 0;
+  el("storyNext").disabled = step === story.scenes.length - 1;
+  el("storyNext").textContent = storyTransition ? "Skip to next scene" :
+    step < 0 ? "Go to arrival" : "Next scene";
+  el("storyElapsed").hidden = !storyTransition;
+  if (storyTransition) {
+    const elapsed = minute - storyTransition.start;
+    const total = storyTransition.target - storyTransition.start;
+    el("storyElapsed").textContent = duration(elapsed) + " of " + duration(total) +
+      " passed before the next scene";
+  }
+}
+
 function renderVisit() {
+  const story = selected && stories[selected.id];
+  el("storyOpening").hidden = !openingVisit;
+  for (const choice of el("storyChoices").children) {
+    choice.setAttribute("aria-pressed", Number(choice.dataset.visitId) === (openingVisit ?? selected)?.id);
+  }
   el("visitDetails").hidden = !selected;
   el("visitPrompt").hidden = Boolean(selected);
-  el("visitTitle").textContent = selected ? "Visit " + selected.id : "Follow a visit";
+  el("visitTitle").textContent = selected ? visitName(selected) : "Follow a visit";
   if (!selected) return;
   const step = phase(selected, minute);
   el("visitStage").textContent = step < 0 ? "Has yet to arrive" : labels[step];
+  renderStory(story, step);
   const facts = [
     ["Age group", selected.age],
     ["Sex", selected.sex],
@@ -94,7 +256,7 @@ function renderVisit() {
     detail.textContent = value;
     return [term, detail];
   }));
-  const times = [selected.arrival, selected.registered, selected.treated, selected.departure];
+  const times = visitTimes(selected);
   el("visitPath").replaceChildren(...times.map((time, index) => {
     const item = document.createElement("li");
     item.textContent = labels[index] + (time <= minute ? " · " + timeLabel(time) : "");
@@ -208,9 +370,7 @@ function render() {
     focused.focus({ preventScroll: true });
   }
 
-  const time = timestamp(minute);
-  el("clockTime").textContent = time.clock;
-  el("clockDate").textContent = time.day + " " + time.date + " June";
+  renderClock();
   el("wardSlider").value = minute;
   el("wardSlider").setAttribute("aria-valuetext", timeLabel(minute));
   el("visitsSoFar").textContent = number.format(arrived);
@@ -219,44 +379,129 @@ function render() {
     minute >= weekMinutes ? "Final departures from the week of 1–7 June." : "";
   renderVisit();
   renderResults(completed);
+  renderFlow(arrived);
 }
 
 function pause() {
   clearInterval(timer);
   timer = null;
+  storyTransition = null;
   el("wardPlay").textContent = "Play";
 }
+
+function advance(now) {
+  const elapsedSeconds = (now - lastTick) / 1000;
+  lastTick = now;
+  const end = storyTransition?.target ?? lastDeparture;
+  const rate = storyTransition?.rate ?? speed;
+  simulatedSeconds = Math.min(end * 60, simulatedSeconds + elapsedSeconds * rate);
+  const nextMinute = Math.floor(simulatedSeconds / 60);
+  if (nextMinute === end) pause();
+  if (nextMinute !== minute) {
+    minute = nextMinute;
+    render();
+  } else {
+    renderClock();
+  }
+}
+
+function seek(nextMinute) {
+  minute = nextMinute;
+  simulatedSeconds = minute * 60;
+  render();
+}
+
+for (const visit of visits) {
+  const story = stories[visit.id];
+  if (!story) continue;
+  const choice = document.createElement("button");
+  choice.type = "button";
+  choice.dataset.visitId = visit.id;
+  choice.textContent = "Meet " + story.name.split(" ")[0];
+  choice.onclick = () => {
+    pause();
+    selected = null;
+    openingVisit = visit;
+    el("storyOpeningTitle").textContent = story.name;
+    el("storyOpeningText").textContent = story.before;
+    renderStoryImage("storyOpeningImage", story.openingImage);
+    render();
+    el("storyOpeningTitle").focus();
+  };
+  el("storyChoices").append(choice);
+}
+
+el("storyBegin").onclick = () => {
+  if (!openingVisit) return;
+  pause();
+  selected = openingVisit;
+  openingVisit = null;
+  seek(selected.arrival);
+  el("visitTitle").focus();
+};
+
+el("storyPrevious").onclick = () => {
+  const previous = visitTimes(selected)[phase(selected, minute) - 1];
+  if (previous === undefined) return;
+  pause();
+  seek(previous);
+};
+
+el("storyNext").onclick = () => {
+  const target = storyTransition?.target ?? visitTimes(selected)[phase(selected, minute) + 1];
+  if (target === undefined) return;
+  if (storyTransition) {
+    pause();
+    seek(target);
+    return;
+  }
+  pause();
+  simulatedSeconds = minute * 60;
+  const interval = target - minute;
+  const playbackSeconds = Math.min(22, 4 + Math.sqrt(interval) * 0.7);
+  storyTransition = { start: minute, target, rate: interval * 60 / playbackSeconds };
+  startPlayback();
+  renderVisit();
+};
 
 el("wardSlider").max = lastDeparture;
 el("wardSlider").oninput = () => {
   pause();
-  minute = Number(el("wardSlider").value);
-  render();
+  seek(Number(el("wardSlider").value));
 };
 
 el("wardRestart").onclick = () => {
   pause();
-  minute = 0;
   selected = null;
-  render();
+  openingVisit = null;
+  seek(0);
 };
+
+el("wardSpeed").onchange = () => {
+  if (timer !== null) advance(performance.now());
+  speed = Number(el("wardSpeed").value);
+};
+
+function startPlayback() {
+  lastTick = performance.now();
+  el("wardPlay").textContent = "Pause";
+  timer = setInterval(() => advance(performance.now()), 100);
+}
 
 el("wardPlay").onclick = () => {
   if (timer !== null) {
+    advance(performance.now());
     pause();
+    renderVisit();
     return;
   }
   if (minute >= lastDeparture) {
-    minute = 0;
     selected = null;
-    render();
+    seek(0);
   }
-  el("wardPlay").textContent = "Pause";
-  timer = setInterval(() => {
-    minute = Math.min(lastDeparture, minute + 5 * Number(el("wardSpeed").value));
-    render();
-    if (minute === lastDeparture) pause();
-  }, 260);
+  speed = Number(el("wardSpeed").value);
+  startPlayback();
 };
 
+const flow = setupFlow();
 render();

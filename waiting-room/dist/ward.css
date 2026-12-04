@@ -23,6 +23,24 @@
 .wait-zone .ward-figure{box-shadow:inset 0 -3px #172221}.treatment-zone .ward-figure{box-shadow:inset 0 -3px #819ba75c}
 .ward-person{min-height:360px;padding:16px;border-left:1px solid var(--line)}.ward-person h2{font:normal 1.65rem/1.1 Georgia,serif;margin:0 0 10px}
 .ward-person p{color:var(--muted);margin:0 0 9px}.ward-person .visit-stage{color:var(--teal);font-weight:650}
+.ward-stories{padding:16px;border-bottom:1px solid var(--line)}
+.ward-stories h2{font:normal 1.4rem/1.2 Georgia,serif;margin:0 0 6px}
+.ward-stories p{color:var(--muted);margin:0 0 12px}
+.story-actions{display:flex;flex-wrap:wrap;gap:8px}
+.story-actions button[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+.story-actions button:disabled{opacity:.55;cursor:default}
+.story-scenes{margin:12px 0;padding:2px 0 2px 12px;border-left:2px solid var(--teal);font:1.05rem/1.55 Georgia,serif}
+.story-opening{margin-top:16px}
+.story-opening h3{font:normal 1.3rem/1.2 Georgia,serif;margin:0}
+.story-opening-content{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:10px}
+.story-opening-content>div{flex:1 1 260px;max-width:65ch}
+.story-image{width:100%;height:auto;vertical-align:middle;border-radius:8px}
+.story-opening-content>.story-image{width:min(100%,460px)}
+#visitStory{margin-bottom:16px}
+.story-conclusion{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.story-conclusion summary{cursor:pointer;font-weight:650}
+.story-conclusion h3{margin:12px 0 6px;font-size:1rem}
+.ward-person .story-elapsed{margin:8px 0 0;font-size:.85rem;font-variant-numeric:tabular-nums}
 #visitFacts{margin:0 0 12px;font-size:.88rem}#visitFacts dt{color:var(--muted);margin-top:6px}#visitFacts dd{margin:0}
 .visit-path{padding:0 0 0 1.15rem;margin:0;color:var(--muted);font-size:.83rem}.visit-path li{padding:3px 0}.visit-path .current-step{color:var(--amber);font-weight:650}
 .ward-totals{display:flex;flex-wrap:wrap;gap:12px 23px;border-top:1px solid var(--line);padding:12px 18px;color:var(--muted);font-size:.9rem}
@@ -45,3 +63,18 @@
 #completedBreakdowns dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;font-size:.8rem;color:var(--muted)}
 #completedBreakdowns dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.results-body{flex-direction:column}.results-measures{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.results-heading{flex-wrap:wrap}.result-band{grid-template-columns:minmax(105px,auto) minmax(22px,1fr) 78px}}
+.ward-flow{padding:14px 18px;border-bottom:1px solid var(--line)}
+.ward-flow h3{margin:0 0 4px;font-size:1rem}
+.ward-flow p{margin:0 0 9px;color:var(--muted);font-size:.85rem}
+#flowChart{overflow-x:auto;margin-bottom:6px}
+.flow-graphic{display:grid;grid-template-columns:2ch repeat(var(--flow-days),minmax(0,1fr));gap:4px;min-width:660px}
+.flow-axis{display:flex;flex-direction:column;justify-content:space-between;text-align:right;color:var(--muted);font-size:.7rem;height:78px}
+.flow-day>span{display:block;color:var(--muted);font-size:.74rem;margin-top:3px;text-align:center;white-space:nowrap}
+.flow-hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:1px;height:78px;border-bottom:1px solid var(--line);background:#111c1e}
+.flow-hour{display:block;position:relative}
+.flow-arrival{position:absolute;inset:auto 0 0;background:var(--teal)}
+.flow-daily{padding:1px 0 0;font-size:.85rem}.flow-daily table{border-collapse:collapse;font-size:.8rem;margin:8px 0 0}
+.flow-daily th,.flow-daily td{padding:4px 10px 4px 0;text-align:right;border-bottom:1px solid var(--line)}
+.flow-daily th:first-child{text-align:left}
+.ward-time time{font-variant-numeric:tabular-nums}
+.play-controls select{max-width:100%}
