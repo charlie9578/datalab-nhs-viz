@@ -26,16 +26,6 @@
     <h2 id="storiesTitle">Before A&amp;E</h2>
     <p>Meet three fictional people going about their day.</p>
     <div id="storyChoices" class="story-actions"></div>
-    <div id="storyOpening" class="story-opening" hidden>
-      <h3 id="storyOpeningTitle" tabindex="-1"></h3>
-      <div class="story-opening-content">
-        <img id="storyOpeningImage" class="story-image" width="959" height="540" decoding="async" hidden>
-        <div>
-          <div id="storyOpeningText" class="story-scenes"></div>
-          <button id="storyBegin" type="button">Continue to A&amp;E</button>
-        </div>
-      </div>
-    </div>
   </section>
   <div class="ward-controls">
     <div class="ward-time"><time id="clockTime"></time><span id="clockDate"></span></div>
@@ -76,16 +66,9 @@
           <div class="story-actions">
             <button id="storyPrevious" type="button">Previous scene</button>
             <button id="storyNext" type="button">Next scene</button>
+            <button id="storyFinish" class="story-dialog-action" type="button" aria-haspopup="dialog" hidden>After leaving A&amp;E</button>
           </div>
           <p id="storyElapsed" class="story-elapsed" hidden></p>
-          <details id="storyConclusion" class="story-conclusion" hidden>
-            <summary>After leaving A&amp;E</summary>
-            <div id="storyAfter" class="story-scenes"></div>
-            <h3 id="storyDayTitle"></h3>
-            <p id="storyDayStats"></p>
-            <p>These figures describe simulated visits, grouped by the day people arrived. The individual visits and stories are fictional. The published figures describe the week as a whole. A waiting time records how long someone waited, and leaves out what happened to them or to the people waiting with them.</p>
-            <p><strong>No one is just a number.</strong></p>
-          </details>
         </div>
         <dl id="visitFacts"></dl>
         <ol id="visitPath" class="visit-path"></ol>
@@ -131,5 +114,35 @@
   <p><a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland weekly activity</a> · <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland monthly profiles</a></p>
 </details>
 </main>
+<dialog id="storyOpening" class="story-dialog" aria-labelledby="storyOpeningTitle">
+  <header class="story-dialog-header">
+    <h2 id="storyOpeningTitle" tabindex="-1" autofocus></h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </header>
+  <img id="storyOpeningImage" class="story-image" width="959" height="540" decoding="async" hidden>
+  <p id="storyOpeningText" class="story-scenes"></p>
+  <button id="storyBegin" class="story-dialog-action" type="button">Continue to A&amp;E</button>
+</dialog>
+<dialog id="storyConclusion" class="story-dialog" aria-labelledby="storyConclusionTitle">
+  <header class="story-dialog-header">
+    <h2 id="storyConclusionTitle" tabindex="-1" autofocus></h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </header>
+  <p id="storyAfter" class="story-scenes"></p>
+  <section class="story-day" aria-labelledby="storyDayTitle">
+    <h3 id="storyDayTitle"></h3>
+    <p id="storyDayStats"></p>
+    <table class="story-comparison">
+      <thead><tr><th scope="col">Measure</th><th scope="col" id="storyPatientColumn"></th><th scope="col">Day’s median</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Waiting room</th><td id="storyPatientWait"></td><td id="storyMedianWait"></td></tr>
+        <tr><th scope="row">Total in A&amp;E</th><td id="storyPatientStay"></td><td id="storyMedianStay"></td></tr>
+      </tbody>
+    </table>
+    <p id="storyPlacement"></p>
+  </section>
+  <p class="story-source-note">These figures describe simulated visits, grouped by the day people arrived. The individual visits and stories are fictional. The published figures describe the week as a whole. A waiting time records how long someone waited, and leaves out what happened to them or to the people waiting with them.</p>
+  <p><strong>No one is just a number.</strong></p>
+</dialog>
 </body>
 </html>

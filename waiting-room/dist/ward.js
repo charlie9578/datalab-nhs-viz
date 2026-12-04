@@ -185,42 +185,56 @@ function renderStoryImage(id, image) {
   }
 }
 
-function renderStoryConclusion(story, step) {
-  const conclusion = el("storyConclusion");
-  conclusion.hidden = step !== 3;
-  if (conclusion.hidden) {
-    conclusion.open = false;
-    return;
-  }
-  if (conclusion.dataset.visitId === String(selected.id)) return;
-  conclusion.open = false;
-  conclusion.dataset.visitId = selected.id;
+function openStoryConclusion() {
+  const story = selected && stories[selected.id];
+  if (!story || phase(selected, minute) !== 3) return;
+  pause();
   const dayStart = Math.floor(selected.arrival / 1440) * 1440;
   const dayVisits = visits.filter(visit => visit.arrival >= dayStart && visit.arrival < dayStart + 1440);
   const waits = dayVisits.map(visit => visit.treated - visit.registered);
-  const longStays = dayVisits.filter(visit => visit.departure - visit.arrival > 240).length;
+  const stays = dayVisits.map(visit => visit.departure - visit.arrival);
+  const longStays = stays.filter(stay => stay > 240).length;
   const agePeers = dayVisits.filter(visit => visit.age === selected.age).length;
   const ageGroup = selected.age === "75 plus" ? "75 or older" : selected.age.replace("-", "–");
-  const patientWait = duration(selected.treated - selected.registered);
+  const patientWait = selected.treated - selected.registered;
+  const patientStay = selected.departure - selected.arrival;
+  const shorterWaits = waits.filter(wait => wait < patientWait).length;
   const day = timestamp(dayStart);
+  const firstName = story.name.split(" ")[0];
+  el("storyConclusionTitle").textContent = "After leaving A&E · " + firstName;
   el("storyAfter").textContent = story.after;
   el("storyDayTitle").textContent = day.day + " " + day.date + " June in the replay";
   el("storyDayStats").textContent =
-    number.format(dayVisits.length) + " people arrived, including " + number.format(agePeers) +
-    " aged " + ageGroup + ". " + number.format(longStays) + " spent more than four hours in A&E. " +
-    "The median time in the waiting room was " + median(waits) + ". " +
-    story.name.split(" ")[0] + " waited " + patientWait + " before going into care.";
+    firstName + " was one of " + number.format(dayVisits.length) + " people who arrived that day, " +
+    "including " + number.format(agePeers) + " aged " + ageGroup + ".";
+  el("storyPatientColumn").textContent = firstName;
+  el("storyPatientWait").textContent = duration(patientWait);
+  el("storyPatientStay").textContent = duration(patientStay);
+  el("storyMedianWait").textContent = median(waits);
+  el("storyMedianStay").textContent = median(stays);
+  const waitPlacement = firstName + " waited longer to go into care than " +
+    number.format(shorterWaits) + " of the " + number.format(dayVisits.length - 1) + " other arrivals. ";
+  const stayPlacement = patientStay > 240
+    ? firstName + " was among the " + number.format(longStays) + " who spent more than four hours in A&E."
+    : firstName + " left within four hours. " + number.format(longStays) + " arrivals spent longer than four hours in A&E.";
+  el("storyPlacement").textContent = waitPlacement + stayPlacement;
+  el("storyConclusion").showModal();
 }
 
 function renderStory(story, step) {
   el("visitStory").hidden = !story;
   if (!story) return;
-  renderStoryConclusion(story, step);
   renderStoryImage("storySceneImage", story.sceneImages?.[step]);
   const passage = step < 0 ? "Their story begins when they arrive." : story.scenes[step];
   if (el("storyScenes").textContent !== passage) el("storyScenes").textContent = passage;
   el("storyPrevious").disabled = step <= 0;
-  el("storyNext").disabled = step === story.scenes.length - 1;
+  const next = el("storyNext");
+  const finish = el("storyFinish");
+  const atEnd = step === story.scenes.length - 1;
+  const moveFocus = document.activeElement === (atEnd ? next : finish);
+  next.hidden = atEnd;
+  finish.hidden = !atEnd;
+  if (moveFocus) (atEnd ? finish : next).focus({ preventScroll: true });
   el("storyNext").textContent = storyTransition ? "Skip to next scene" :
     step < 0 ? "Go to arrival" : "Next scene";
   el("storyElapsed").hidden = !storyTransition;
@@ -234,9 +248,8 @@ function renderStory(story, step) {
 
 function renderVisit() {
   const story = selected && stories[selected.id];
-  el("storyOpening").hidden = !openingVisit;
   for (const choice of el("storyChoices").children) {
-    choice.setAttribute("aria-pressed", Number(choice.dataset.visitId) === (openingVisit ?? selected)?.id);
+    choice.setAttribute("aria-pressed", Number(choice.dataset.visitId) === selected?.id);
   }
   el("visitDetails").hidden = !selected;
   el("visitPrompt").hidden = Boolean(selected);
@@ -424,29 +437,34 @@ for (const visit of visits) {
   if (!story) continue;
   const choice = document.createElement("button");
   choice.type = "button";
+  choice.setAttribute("aria-haspopup", "dialog");
   choice.dataset.visitId = visit.id;
   choice.textContent = "Meet " + story.name.split(" ")[0];
   choice.onclick = () => {
     pause();
-    selected = null;
     openingVisit = visit;
     el("storyOpeningTitle").textContent = story.name;
     el("storyOpeningText").textContent = story.before;
     renderStoryImage("storyOpeningImage", story.openingImage);
-    render();
-    el("storyOpeningTitle").focus();
+    renderVisit();
+    el("storyOpening").showModal();
   };
   el("storyChoices").append(choice);
 }
 
 el("storyBegin").onclick = () => {
-  if (!openingVisit) return;
-  pause();
+  if (!openingVisit || !el("storyOpening").open) return;
   selected = openingVisit;
   openingVisit = null;
+  el("storyOpening").close();
   seek(selected.arrival);
   el("visitTitle").focus();
 };
+
+el("storyOpening").addEventListener("close", () => {
+  if (!el("storyOpening").open) openingVisit = null;
+});
+el("storyFinish").onclick = openStoryConclusion;
 
 el("storyPrevious").onclick = () => {
   const previous = visitTimes(selected)[phase(selected, minute) - 1];

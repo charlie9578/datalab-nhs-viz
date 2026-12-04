@@ -35,7 +35,7 @@ Run `python prepare_ward.py` to generate the bundled fictional visits from the G
 
 The ward tally counts encounters as they end. At the final departure, the time bands reconcile to the published week. Median times use the fictional event timestamps. The detailed tally also includes area deprivation sampled with sex conditional on age from the board-level profile.
 
-Each story ends with an account of what happened after A&E and a comparison with visits that began on the same day. The comparison uses the full simulated arrival cohort for that day, including people whose visits ended after midnight.
+The Meet buttons open the introductions in a dialog. At the end of each story, After leaving A&E opens an account of what happened next and places the individual’s wait and total stay beside the day’s medians. The comparison uses the full simulated arrival cohort for that day, including people whose visits ended after midnight.
 
 Gold dots mark about one in five other visitors. Select one to see a fictional first name, an age within their simulated age band and an individually written glimpse of everyday life. The 344 profiles in `dist/ward-glimpses.js` are keyed by visit ID and stay consistent when replaying the week.
 
