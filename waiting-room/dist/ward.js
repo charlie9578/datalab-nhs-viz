@@ -12,7 +12,7 @@ const recentExitMinutes = 60;
 const zoneIds = ["arrival", "wait", "treatment", "exit"];
 const labels = ["At reception", "In the waiting room", "In care", "Left A&E"];
 const storyStages = ["Reception", "Waiting room", "In care", "Leaving A&E"];
-const storyActions = ["Continue through reception", "Continue through the wait", "Continue through care", "Leaving A&E", "After leaving A&E"];
+const storyActions = ["Continue through reception", "Continue to the waiting-room scene", "Continue to the care scene", "Continue to leaving A&E", "Continue to the follow-up"];
 const shortDischarge = {
   "Admission to same Hospital": "Admitted to the hospital",
   "Discharged Home or to usual Place of Residence": "Discharged home or to usual residence",
@@ -150,7 +150,16 @@ function visitTimes(visit) {
 }
 
 function storySceneTime(visit, index) {
-  return visitTimes(visit)[Math.min(index + 1, 3)];
+  const times = [...visitTimes(visit), visit.departure + recentExitMinutes];
+  if (index === storyStages.length) return times[index];
+  return Math.floor((times[index] + times[index + 1]) / 2);
+}
+
+function nextStoryScene() {
+  for (let index = 0; index <= storyStages.length; index++) {
+    if (storySceneTime(selected, index) > minute) return index;
+  }
+  return storyStages.length;
 }
 
 function figure(visit) {
@@ -194,7 +203,7 @@ function renderStoryImage(id, image) {
 
 function openStoryConclusion() {
   const story = selected && stories[selected.id];
-  if (!story || phase(selected, minute) !== 3) return;
+  if (!story || minute < storySceneTime(selected, storyStages.length)) return;
   pause();
   const firstName = story.name.split(" ")[0];
   const patientStay = duration(selected.departure - selected.arrival);
@@ -225,6 +234,10 @@ function openStoryConclusion() {
 }
 
 function openStoryScene(index) {
+  if (index === storyStages.length) {
+    openStoryConclusion();
+    return;
+  }
   const story = stories[selected.id];
   pause();
   el("storySceneTitle").textContent = storyStages[index] + " · " + story.name.split(" ")[0];
@@ -234,11 +247,7 @@ function openStoryScene(index) {
   next.textContent = storyActions[index + 1];
   next.onclick = () => {
     el("storyScene").close();
-    if (index === storyStages.length - 1) {
-      openStoryConclusion();
-    } else {
-      playStoryScene(index + 1);
-    }
+    playStoryScene(index + 1);
   };
   el("storyScene").showModal();
   el("storyScene").scrollTop = 0;
@@ -249,13 +258,13 @@ function renderStory(story, step) {
   if (!story) return;
   const next = el("storyNext");
   const finish = el("storyFinish");
-  const atEnd = step === story.scenes.length - 1;
+  const atEnd = minute >= storySceneTime(selected, storyStages.length);
   const moveFocus = document.activeElement === (atEnd ? next : finish);
   next.hidden = atEnd;
   finish.hidden = !atEnd;
   if (moveFocus) (atEnd ? finish : next).focus({ preventScroll: true });
   next.textContent = storyTransition ? "Skip to next scene" :
-    step < 0 ? "Go to arrival" : storyActions[step];
+    step < 0 ? "Go to arrival" : storyActions[nextStoryScene()];
   for (const [index, link] of Array.from(el("storySceneLinks").children).entries()) {
     link.hidden = minute < storySceneTime(selected, index);
   }
@@ -278,7 +287,8 @@ function renderVisit() {
   el("visitTitle").textContent = selected ? visitName(selected) : "Follow a visit";
   if (!selected) return;
   const step = phase(selected, minute);
-  el("visitStage").textContent = step < 0 ? "Has yet to arrive" : labels[step];
+  const leaving = story && step === 3 && minute < storySceneTime(selected, storyStages.length);
+  el("visitStage").textContent = step < 0 ? "Has yet to arrive" : leaving ? storyStages[step] : labels[step];
   const glimpse = glimpses[selected.id];
   const glimpseText = el("visitGlimpse");
   glimpseText.hidden = !glimpse;
@@ -525,8 +535,12 @@ el("storyNext").onclick = () => {
     openStoryScene(scene);
     return;
   }
-  if (minute < selected.arrival) seek(selected.arrival);
-  playStoryScene(phase(selected, minute));
+  if (minute < selected.arrival) {
+    seek(selected.arrival);
+    playStoryScene(0);
+  } else {
+    playStoryScene(nextStoryScene());
+  }
 };
 
 el("wardSlider").max = lastDeparture;
