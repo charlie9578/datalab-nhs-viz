@@ -7,45 +7,76 @@
 <title>The Waiting Room · Scotland’s A&E</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="article.css">
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
 </head>
-<body>
-<a class="skip-link" href="#explore">Skip to data explorer</a>
-<header class="mast site-mast">
-  <a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✚</span> The Waiting Room</a>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="index.html" aria-current="page">Scotland’s A&amp;E</a>
-    <a href="ward.html">One week in Glasgow</a>
-    <a href="#about">About the data</a>
-  </nav>
+<body class="article-page">
+<a class="skip-link" href="#article-start">Skip to article</a>
+<header class="publication-mast">
+  <a class="publication-brand" href="https://caltonworks.com">Calton Works<span> / Analysis</span></a>
+  <a href="#explore" class="publication-nav">Explore the data ↘</a>
 </header>
-<main>
-<section class="editorial-hero" aria-labelledby="hero-title">
-  <div>
-    <div class="chapter-label">A portrait of Scotland’s A&amp;E</div>
-    <h1 id="hero-title">There is a <em>person</em> behind every visit.</h1>
-    <p>A hospital visit is a number in a dataset. It is also time in someone’s life. Explore Scotland’s A&amp;E statistics, then step inside a real week, reimagined through fictional people and their stories.</p>
-    <div class="hero-actions">
-      <a class="cta cta-main" href="ward.html">Meet the people <span aria-hidden="true">↗</span></a>
-      <a class="cta-text" href="#explore">Explore the statistics <span aria-hidden="true">↓</span></a>
-    </div>
-  </div>
-  <figure class="hero-art">
-    <img src="story-images/jean-home.webp" alt="Illustration of Jean at home by the kitchen window, with a crossword, a mug and family photographs" width="959" height="540" fetchpriority="high">
-    <figcaption><span><strong>Meet Jean</strong>A crossword. A phone call. An ordinary morning.</span><a href="ward.html">Her story →</a></figcaption>
+<main class="feature">
+<article id="article-start">
+  <header class="feature-heading">
+    <p class="feature-kicker">Data &amp; society <span>·</span> Scotland’s health</p>
+    <h1>The waiting room</h1>
+    <p class="feature-deck">What happens when we turn nearly two decades of Scotland’s A&amp;E statistics back into people?</p>
+    <p class="feature-byline">An interactive study by Calton Works <span>·</span> December 2026</p>
+  </header>
+  <figure class="feature-image feature-cover">
+    <img src="story-images/jean-home.webp" alt="Illustration of Jean sitting by her kitchen window, with a crossword and family photographs" width="959" height="540" fetchpriority="high">
+    <figcaption>Jean is a fictional character. The numbers behind her A&amp;E visit are based on published NHS statistics.</figcaption>
   </figure>
-</section>
-<div class="editorial-strip" aria-label="Scope of the project">
-  <div><strong>2007–2026</strong><span>Scotland’s A&amp;E data</span></div>
-  <div><strong>1,722</strong><span>Visits in one Glasgow week</span></div>
-  <div><strong>3 stories</strong><span>Fictional lives, real statistics</span></div>
-</div>
-<section class="section-lead" id="explore" aria-labelledby="explore-title">
-  <div><div class="chapter-label">01 / The national picture</div><h2 id="explore-title">Take a seat.</h2></div>
-  <p>Choose a hospital and month to see how long visits lasted. The people in the room represent the recorded distribution of time in A&amp;E.</p>
-</section>
-<section class="explorer" aria-label="A&E data explorer">
+  <div class="article-copy">
+    <p class="lead-paragraph">Jean does the crossword in pen. Her daughter calls on the way to work, usually with a clue she has already solved. Jean gives her the wrong answer on purpose.</p>
+    <p>It is an ordinary morning. Later, a fall will take Jean to A&amp;E. She will hand her daughter the house keys, worry about her cat, and wonder whether she will still be able to live independently.</p>
+    <p>In the statistics, Jean is a visit. A row in an aggregate count of attendances. A duration in one of four time bands.</p>
+    <p>But the statistic tells us nothing about the crossword, the house keys, or the conversation she has with her daughter. Improving the statistic matters because of the life it represents.</p>
+  </div>
+  <blockquote class="article-pull">A four-hour visit is a data point.<br> It is also four hours of someone’s life.</blockquote>
+  <section class="article-copy">
+    <p class="feature-kicker">01 / One real week</p>
+    <h2>1,722 visits. 1,722 interruptions.</h2>
+    <p>Between Monday 1 June and Sunday 7 June 2026, Glasgow Royal Infirmary recorded 1,722 A&amp;E attendances. More than two in five lasted over four hours, from arrival until admission, transfer or discharge.</p>
+  </section>
+  <figure class="article-chart" aria-labelledby="weekly-chart-title">
+    <h3 id="weekly-chart-title">How long did visits last?</h3>
+    <p class="chart-subtitle">Glasgow Royal Infirmary · week ending 7 June 2026</p>
+    <div class="chart-stacked" aria-hidden="true"><span style="flex:959;background:#47776b"></span><span style="flex:559;background:#b7a36c"></span><span style="flex:189;background:#bd755e"></span><span style="flex:15;background:#735a89"></span></div>
+    <div class="chart-rows">
+      <div><i style="background:#47776b"></i><span>4 hours or less</span><strong>959</strong><span>55.7%</span></div>
+      <div><i style="background:#b7a36c"></i><span>Over 4–8 hours</span><strong>559</strong><span>32.5%</span></div>
+      <div><i style="background:#bd755e"></i><span>Over 8–12 hours</span><strong>189</strong><span>11.0%</span></div>
+      <div><i style="background:#735a89"></i><span>Over 12 hours</span><strong>15</strong><span>0.9%</span></div>
+    </div>
+    <figcaption>Source: <a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a>. Percentages rounded independently. These are total visit durations, not waits to first treatment.</figcaption>
+  </figure>
+  <div class="article-copy">
+    <p>What if, instead of stopping at that chart, we tried to reconstruct the experiences it represents? We can build fictional visits whose combined durations match the observed numbers, using other open data to inform the age mix, arrival patterns and destinations.</p>
+    <p>We cannot know the lives of the actual people from these aggregate data. But we can build a plausible synthetic population, and then tell stories within it.</p>
+  </div>
+  <section class="article-stories" aria-labelledby="meet-heading">
+    <div class="article-copy"><p class="feature-kicker">02 / The people</p><h2 id="meet-heading">Before they became a statistic.</h2><p>Choose a person to follow through the simulated department. Their lives are fictional; the week they inhabit is based on real recorded activity.</p></div>
+    <div class="article-story-grid">
+      <a href="ward.html#storiesTitle"><img src="story-images/jean-home.webp" alt="Jean with her crossword" width="959" height="540" loading="lazy"><span><strong>Jean McBride</strong><small>Will she still be able to live on her own?</small></span></a>
+      <a href="ward.html#storiesTitle"><img src="story-images/aisha-home.webp" alt="Aisha and her son with a dinosaur drawing" width="959" height="540" loading="lazy"><span><strong>Aisha Khan</strong><small>A birthday party taking place without her.</small></span></a>
+      <a href="ward.html#storiesTitle"><img src="story-images/davie-van.webp" alt="Davie photographing his lunch in his van" width="959" height="540" loading="lazy"><span><strong>Davie Ross</strong><small>A working day that ends very differently.</small></span></a>
+    </div>
+    <div class="article-copy"><a class="article-button" href="ward.html">Experience the week in A&amp;E <span aria-hidden="true">→</span></a></div>
+  </section>
+  <section class="article-copy" id="explore">
+    <p class="feature-kicker">03 / The national picture</p>
+    <h2>Beyond a single week.</h2>
+    <p>Explore nearly nineteen years of Scottish A&amp;E activity, from July 2007 to June 2026. Choose a hospital and month to see how its visit durations are distributed. Each room contains twenty representative figures; their jumper colours reflect the recorded proportions.</p>
+    <p>Move through the months or switch to the map to compare hospitals. The visualisation represents the mix of visits over a month, not a snapshot of the number of people waiting at any one time.</p>
+  </section>
+  <details class="article-explore" open>
+    <summary>Explore Scotland’s A&amp;E data</summary>
+    <p id="nationalStatus" class="national-status" role="status">Loading the national dataset…</p>
+    <noscript><p>The interactive explorer requires JavaScript. The Glasgow article figures above remain available.</p></noscript>
+<section class="explorer" id="nationalExplorer" aria-label="A&E data explorer" hidden>
 <div class="toolbar"><div class="tabs"><button id="roomTab" aria-pressed="true">Waiting room</button><button id="mapTab" aria-pressed="false">Scotland map</button></div><label class="filter">Departments <select id="filter"><option value="all">All departments</option><option value="Type 1">Emergency departments</option><option value="Type 3">Minor injuries units</option></select></label></div>
 <div class="timeline"><div class="scrubber"><label for="month" id="date"></label><input id="month" type="range" min="0" step="1" aria-label="Month"><div class="ends"><span>Jul 2007</span><span>Jun 2026</span></div></div></div>
 <div id="mapView" class="map-layout" hidden>
@@ -73,19 +104,22 @@
 </details>
 </div>
 </section>
-<section class="site-next" aria-labelledby="next-title">
-  <img src="story-images/aisha-home.webp" alt="Illustration of Aisha and her son looking at his dinosaur drawing" width="959" height="540" loading="lazy">
-  <div class="site-next-copy">
-    <div class="chapter-label">02 / A closer look</div>
-    <h2 id="next-title">One week. A thousand different lives.</h2>
-    <p>Follow the 1,722 simulated visits to Glasgow Royal Infirmary from 1–7 June 2026. Meet Jean, Aisha and Davie, and watch how their individual journeys become the published statistics.</p>
-    <a class="cta cta-main" href="ward.html">Enter the department <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-<footer class="site-footer" id="about">
-  <div><strong>About this project</strong><p>Time in A&amp;E runs from arrival to admission, transfer or discharge. Figures are monthly attendances. Returns without a named site are excluded from the map. Individual stories are fictional.</p><p>Created for <a href="https://thedatalab.com/data-visualisation-competition/">The Data Lab’s data visualisation competition</a>.</p></div>
-  <div><strong>Sources &amp; methodology</strong><p><a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a> · <a href="https://github.com/martinjc/UK-GeoJSON">Map boundaries</a> · <a href="https://postcodes.io/">Postcode coordinates</a></p><p><a href="https://github.com/charlie9578/datalab-nhs-viz">Project documentation &amp; source code →</a></p></div>
-</footer>
+  </details>
+  <section class="article-copy">
+    <p class="feature-kicker">04 / Why it matters</p>
+    <h2>Better numbers should mean better lives.</h2>
+    <p>For those of us working with data, the act of aggregation can distance us from the people we are trying to understand. This project is an experiment in bringing that perspective back into our analysis.</p>
+    <p>The same principles apply beyond healthcare: careful use of open data, transparent assumptions, and a focus on what the results mean in the real world.</p>
+    <p>That is what we want to demonstrate at Calton Works, whether we are working with renewable energy data or exploring a completely different subject.</p>
+  </section>
+  <section class="article-copy article-method" id="about">
+    <h2>About the analysis</h2>
+    <p>Created for <a href="https://thedatalab.com/data-visualisation-competition/">The Data Lab’s data visualisation competition</a>. The Glasgow simulation matches published weekly visit totals and duration bands exactly. Other characteristics are informed by available aggregate distributions; individual timings, personal details and stories are fictional. Matching the totals is calibration, not proof that individual pathways are representative.</p>
+    <p><a href="https://github.com/charlie9578/datalab-nhs-viz">Read the methodology and source code</a> · <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland monthly data</a> · <a href="https://github.com/martinjc/UK-GeoJSON">Map boundaries</a> · <a href="https://postcodes.io/">Postcode coordinates</a></p>
+    <p>Contains Ordnance Survey, Office for National Statistics and National Records of Scotland data © Crown copyright and database right 2016, licensed under the Open Government Licence.</p>
+  </section>
+</article>
+<footer class="publication-footer"><a class="publication-brand" href="https://caltonworks.com">Calton Works</a><span>Data, software and technology.</span></footer>
 </main>
 </body>
 </html>
