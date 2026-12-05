@@ -1,0 +1,42 @@
+name: Build national A&E data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'waiting-room/publish_national.py'
+      - '.github/workflows/build-national.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: national-ae-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python waiting-room/publish_national.py
+      - name: Check generated data
+        run: |
+          node -e 'global.window={}; require("./waiting-room/dist/data.js"); const d=window.aeData; if(d.months.length<200 || d.sites.length<30 || !d.polygons.length) process.exit(1)'
+      - name: Commit public data bundle
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f waiting-room/dist/data.js
+          if git diff --cached --quiet; then
+            echo "Bundle unchanged."
+          else
+            git commit -m "Publish national A&E data bundle"
+            git push origin HEAD:main
+          fi
+      - name: Request branch-based Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "::warning::Pages rebuild not requested; rebuild through repository settings or a normal push."
