@@ -21,7 +21,9 @@ const svg = "http://www.w3.org/2000/svg";
 const range = el("month");
 const selectors = [el("hospital"), el("roomHospital")];
 let monthIndex = months.length - 1;
-let selected = sites.findIndex(site => site.name === "University Hospital Crosshouse");
+let selected = sites.findIndex(site => site.name === "Glasgow Royal Infirmary" && site.data[months[monthIndex]]);
+if (selected < 0) selected = sites.findIndex(site => site.data[months[monthIndex]]);
+if (selected < 0) selected = 0;
 let view = "room";
 
 function dateLabel(month) {
@@ -37,11 +39,10 @@ boundary.setAttribute("d", polygons.map(ring => "M" + ring.map(coordinate =>
   point(coordinate).map(value => value.toFixed(1)).join(",")).join("L") + "Z").join(""));
 el("land").append(boundary);
 
-const seatCount = 20;
+const seatCount = 100;
 const seats = Array.from({ length: seatCount }, () => {
   const seat = document.createElement("div");
   seat.className = "seat";
-  seat.innerHTML = '<div class="chair"></div><div class="person"><div class="head"><i class="hair"></i><i class="glasses"></i></div><div class="body"></div><div class="legs"></div></div>';
   el("seats").append(seat);
   return seat;
 });
@@ -57,10 +58,10 @@ function percentage(value) {
 
 function markerColor(value) {
   if (value === null) return "#aab8b6";
-  if (value < .125) return "#78d7bf";
-  if (value < .25) return "#e5ca90";
-  if (value < .375) return "#ef8b59";
-  return "#ed6552";
+  if (value < .125) return "#90b5a7";
+  if (value < .25) return "#c5b77d";
+  if (value < .375) return "#c48667";
+  return "#9e4e3e";
 }
 
 function setView(next, focus = true) {
@@ -146,63 +147,6 @@ function episodeDistribution(row) {
   return { total, bands: detailedBands.map((band, index) => ({ ...band, count: counts[index] })) };
 }
 
-function randomSequence(seed) {
-  let state = 2166136261;
-  for (const character of seed) {
-    state = Math.imul(state ^ character.charCodeAt(0), 16777619);
-  }
-
-  return () => {
-    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-}
-
-function shuffle(items, random) {
-  for (let index = items.length - 1; index > 0; index--) {
-    const swap = Math.floor(random() * (index + 1));
-    [items[index], items[swap]] = [items[swap], items[index]];
-  }
-  return items;
-}
-
-function sampleProfiles(profiles, random) {
-  if (!profiles?.length) return Array(seatCount).fill([]);
-  const total = profiles.reduce((sum, [, , count]) => sum + count, 0);
-  const offset = random();
-  let index = 0;
-  let cumulative = profiles[index][2];
-  const sample = Array.from({ length: seatCount }, (_, figure) => {
-    const point = (figure + offset) * total / seatCount;
-    while (point >= cumulative && index + 1 < profiles.length) {
-      index++;
-      cumulative += profiles[index][2];
-    }
-    return profiles[index];
-  });
-  return shuffle(sample, random);
-}
-
-function styleCharacter(person, profile, random) {
-  const [age, sex] = profile;
-  const ageClass = { "Under 18": "young", "18-24": "young-adult", "25-39": "adult",
-    "40-64": "middle-age", "65-74": "older", "75 plus": "oldest" };
-  const ages = Object.keys(ageClass);
-  const group = ageClass[age ?? ages[Math.floor(random() * ages.length)]];
-  const older = group === "older" || group === "oldest";
-  const roll = random();
-  const longHairChance = sex === "Female" ? .55 : sex === "Male" ? .2 : .35;
-  const hair = roll < longHairChance ? "long-hair" : roll < .88 ? "short-hair" : "cropped-hair";
-  const glasses = random() < (older ? .48 : .23) ? " glasses-on" : "";
-  person.className = "person " + group + " " + hair + glasses;
-  const skin = ["#a66f55", "#d09a77", "#805343", "#bb8766", "#ebbb9b", "#604235"];
-  const darkHair = ["#272725", "#483327", "#72523c", "#a07246", "#402a28"];
-  const greyHair = ["#b2aca1", "#8f8b84", "#c9c3b6"];
-  const hairPalette = older && random() < .8 ? greyHair : darkHair;
-  person.style.setProperty("--skin", skin[Math.floor(random() * skin.length)]);
-  person.style.setProperty("--hair", hairPalette[Math.floor(random() * hairPalette.length)]);
-}
-
 function renderSeats(episode, row, value, site, profiles) {
   const distribution = episode ?? (value === null ? null : {
     total: row[0],
@@ -214,26 +158,15 @@ function renderSeats(episode, row, value, site, profiles) {
     const quota = count * seatCount;
     return { index, seats: Math.floor(quota / total), remainder: quota % total };
   });
-
   if (distribution) {
     const unassigned = seatCount - allocation.reduce((sum, band) => sum + band.seats, 0);
-    const ranked = [...allocation].sort((a, b) => b.remainder - a.remainder || b.index - a.index);
-    ranked.slice(0, unassigned).forEach(band => band.seats++);
+    [...allocation].sort((a, b) => b.remainder - a.remainder || b.index - a.index)
+      .slice(0, unassigned).forEach(band => band.seats++);
   }
-
-  const seed = [site.name, site.board, site.kind].join("|");
-  const seatStyles = shuffle(allocation.flatMap(({ index, seats }) => Array(seats).fill(bands[index].style)),
-                             randomSequence(seed + "|wait"));
-
-  const characters = randomSequence(seed + "|characters");
-  const sample = sampleProfiles(profiles, characters);
+  const styles = allocation.flatMap(({ index, seats }) => Array(seats).fill(bands[index].style));
   seats.forEach((seat, index) => {
-    seat.className = "seat " + (seatStyles[index] ?? "neutral");
-    const person = seat.querySelector(".person");
-    person.hidden = !distribution;
-    if (distribution) styleCharacter(person, sample[index], randomSequence(seed + "|face|" + index));
+    seat.className = "seat " + (styles[index] ?? "neutral");
   });
-
   el("seatLegend").replaceChildren(...bands.map(({ style, label, count }) => {
     const item = document.createElement("li");
     const swatch = document.createElement("i");
@@ -244,14 +177,53 @@ function renderSeats(episode, row, value, site, profiles) {
     item.append(swatch, label, amount);
     return item;
   }));
-
-  el("seatCaption").textContent = !distribution ? "Waiting-time shares unavailable for this month." :
-    (episode ? "Figures show the mix across " + format.format(total) + " visits with detailed reporting." :
-      "Figures show the four-hour split. Longer time bands are unavailable.") +
-    " Shares are rounded to fit 20 figures.";
+  el("seatCaption").textContent = !distribution ? "Visit-duration shares are unavailable for this month." :
+    (episode ? "Based on " + format.format(total) + " visits with detailed episode reporting." :
+      "Longer duration bands are unavailable; the four-hour split is shown.") +
+    " Each dot represents approximately 1% of visits. Labels show the actual reported shares.";
   el("demographicCaption").textContent = !distribution ? "" : profiles?.length
-    ? "Age and sex reflect the health board’s mix for this department type. Jumper colour is assigned independently."
-    : "Illustrative figures. Age and sex data are unavailable for this board, department type and month.";
+    ? "Demographic estimates describe attendances for the health board and department type, not individual dots or patient records."
+    : "Age and sex data are unavailable for this board, department type and month.";
+}
+
+function renderTrend(site, label) {
+  const chart = el("siteTrend");
+  const caption = el("trendCaption");
+  const points = months.map(month => share(site.data[month]));
+  const x = index => 39 + index / Math.max(1, months.length - 1) * 427;
+  const y = value => 141 - value * 126;
+  const make = (tag, attrs, text) => {
+    const node = document.createElementNS(svg, tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  chart.replaceChildren();
+  [0, .25, .5, .75, 1].forEach(value => {
+    chart.append(make("line", { x1: 39, x2: 466, y1: y(value), y2: y(value), class: "trend-grid" }),
+      make("text", { x: 34, y: y(value) + 4, "text-anchor": "end", class: "trend-tick" }, Math.round(value * 100) + "%"));
+  });
+  [0, Math.floor((months.length - 1) / 2), months.length - 1].forEach((index, position) => {
+    chart.append(make("text", { x: x(index), y: 161, "text-anchor": ["start", "middle", "end"][position], class: "trend-tick" },
+      String(months[index]).slice(0, 4)));
+  });
+  let path = "", previous = false;
+  points.forEach((value, index) => {
+    if (value === null || !Number.isFinite(value)) { previous = false; return; }
+    path += (previous ? "L" : "M") + x(index).toFixed(2) + "," + y(value).toFixed(2);
+    previous = true;
+  });
+  if (path) chart.append(make("path", { d: path, class: "trend-line" }));
+  const current = points[monthIndex];
+  chart.append(make("line", { x1: x(monthIndex), x2: x(monthIndex), y1: 15, y2: 141, class: "trend-cursor" }));
+  if (current !== null && Number.isFinite(current)) {
+    chart.append(make("circle", { cx: x(monthIndex), cy: y(current), r: 4, class: "trend-point" }));
+  }
+  const available = points.filter(value => value !== null && Number.isFinite(value)).length;
+  caption.textContent = label + ": " + (current === null || !Number.isFinite(current) ? "no reported share." : percentage(current) + " lasted over four hours.") +
+    " Missing months are left blank. Source: Public Health Scotland.";
+  if (!available) caption.textContent = "No valid monthly shares are available for this site.";
+  chart.setAttribute("aria-label", site.name + ". Monthly share of visits over four hours. " + caption.textContent);
 }
 
 const ageMidpoints = { "Under 18": 8.5, "18-24": 21, "25-39": 32,
@@ -355,12 +327,13 @@ function render() {
 
   el("board").textContent = site.board + " · " + site.postcode;
   el("roomName").textContent = site.name;
-  el("roomDate").textContent = label.toUpperCase();
-  el("roomShare").textContent = value === null ? "SHARE UNAVAILABLE" : percentage(value) + " OVER 4 HOURS";
-  el("roomTotal").textContent = total.toUpperCase();
+  el("roomDate").textContent = label;
+  el("roomShare").textContent = value === null ? "Share unavailable" : percentage(value) + " over four hours";
+  el("roomTotal").textContent = total;
   const distribution = episodeDistribution(row);
   const profiles = row ? demographics[site.board]?.[site.kind]?.[month] : undefined;
   renderSeats(distribution, row, value, site, profiles);
+  renderTrend(site, label);
   renderRoomMetrics(profiles, distribution);
   renderDistribution(distribution);
 }
