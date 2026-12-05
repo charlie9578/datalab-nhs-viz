@@ -590,9 +590,11 @@ storyStages.forEach((stage, index) => {
   el("storySceneLinks").append(link);
 });
 
-for (const visit of visits) {
-  const story = stories[visit.id];
-  if (!story) continue;
+const featuredDescriptions = {49:"A fall threatens the independence she values.",850:"An injury threatens her son’s birthday plans.",320:"A working day takes an unexpected turn."};
+for (const id of [49,850,320]) {
+  const visit = visits.find(v => v.id === id);
+  const story = stories[id];
+  if (!story || !visit) continue;
   const choice = document.createElement("button");
   choice.type = "button";
   choice.setAttribute("aria-haspopup", "dialog");
@@ -606,7 +608,10 @@ for (const visit of visits) {
   const name = document.createElement("span");
   name.className = "story-choice-name";
   name.textContent = "Meet " + story.name.split(" ")[0];
-  choice.append(portrait, name);
+  const description = document.createElement("span");
+  description.className = "story-choice-description";
+  description.textContent = featuredDescriptions[id];
+  choice.append(portrait, name, description);
   choice.onclick = () => {
     pause();
     storyPassage = "";
@@ -742,5 +747,8 @@ if (requestedPerson && /^\d+$/.test(requestedPerson)) {
   const choice = Array.from(el("storyChoices").children).find(
     button => button.dataset.visitId === requestedPerson
   );
-  if (choice) choice.click();
+  if (choice) {
+    if (document.body?.classList.contains("unified-article")) el("storiesTitle").scrollIntoView({block:"start"});
+    choice.click();
+  }
 }
