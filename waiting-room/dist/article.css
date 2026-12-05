@@ -326,3 +326,27 @@
   .article-replay .ward-page .duration-key { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 }
 @media(prefers-reduced-motion:reduce) { .article-replay .ward-page .ward-zone .ward-figure::before { transition:none; } }
+
+/* Exact-count population graphics: scale the entire field, never the count. */
+[data-duration-band="4"] { --duration-color:#aab8b6; }
+.population-field { display:block; width:100%; max-width:100%; height:auto; aspect-ratio:1200/620; background:transparent; }
+.article-page .explorer .population-field { max-width:760px; }
+.article-page .explorer #seatLegend .swatch { background:var(--duration-color); }
+.article-page .explorer #seatLegend strong { font-size:clamp(.8rem,1.65vw,1.12rem); white-space:normal; }
+.article-page .explorer #seatLegend li { min-width:0; }
+.article-replay .ward-page .completed-population { margin:24px 0 0; padding:18px 0; border-top:2px solid #326358; }
+.article-replay .ward-page .completed-population h2 { font:400 clamp(1.5rem,3vw,2.05rem)/1.2 Georgia,serif; }
+.article-replay .ward-page .completed-population .population-field { max-width:850px; cursor:pointer; }
+.article-replay .ward-page .population-selection { max-width:680px; margin-top:10px; }
+.article-replay .ward-page .population-selection label { display:block; font-size:.8rem; color:#53605a; margin-bottom:5px; }
+.article-replay .ward-page .population-selection > div { display:flex; gap:8px; align-items:center; }
+.article-replay .ward-page .population-selection input { min-width:0; width:150px; max-width:55%; padding:10px; border:1px solid #bfcac2; border-radius:3px; color:#202825; background:#faf9f6; }
+.article-replay .ward-page .population-selection button { min-height:42px; }
+.article-replay .ward-page .population-selection button:disabled { opacity:.5; cursor:default; }
+.article-replay .ward-page .population-selection #completedSelection { min-height:1.3em; }
+.article-replay .ward-page .ward-layout .ward-floor { min-height:0; }
+.article-replay .ward-page .ward-floor .ward-zone:last-child { border-bottom:1px solid var(--line); }
+@media(max-width:720px) {
+  .article-replay .ward-page .completed-population { margin-top:18px; }
+  .article-page .explorer #seatLegend strong { font-size:.95rem; }
+}
