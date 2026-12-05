@@ -1,7 +1,7 @@
 "use strict";
 
 const { visits, bands: publishedBands, weekMinutes } = window.wardData;
-const bandNames = ["4 hours or less", "Over 4 to 8 hours", "Over 8 to 12 hours", "Over 12 hours"];
+const bandNames = window.visitDuration.labels;
 const el = id => document.getElementById(id);
 const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const number = new Intl.NumberFormat("en-GB");
@@ -160,6 +160,10 @@ function nextStoryScene() {
   return storyStages.length;
 }
 
+function elapsedBand(visit, at) {
+  return window.visitDuration.bandForMinutes(Math.max(0, Math.min(at, visit.departure) - visit.arrival));
+}
+
 function figure(visit) {
   if (buttons.has(visit.id)) return buttons.get(visit.id);
   const button = document.createElement("button");
@@ -283,6 +287,13 @@ function renderVisit() {
   const step = phase(selected, minute);
   const leaving = story && step === 3 && minute < storySceneTime(selected, storyStages.length);
   el("visitStage").textContent = step < 0 ? "Has yet to arrive" : leaving ? storyStages[step] : labels[step];
+  const durationBand = el("visitDurationBand");
+  durationBand.hidden = step < 0;
+  if (step >= 0) {
+    const band = elapsedBand(selected, minute);
+    durationBand.dataset.durationBand = String(band);
+    durationBand.textContent = (step === 3 ? "Final duration: " : "Elapsed duration: ") + bandNames[band];
+  }
   const glimpse = glimpses[selected.id];
   const glimpseText = el("visitGlimpse");
   glimpseText.hidden = !glimpse;
@@ -326,27 +337,37 @@ function renderResults(completed) {
   el("resultsTitle").textContent = total === visits.length ? "The week in A&E" : "The visits so far";
   el("resultsScope").textContent = total === visits.length
     ? "All visits in the replay have ended."
-    : "Statistics appear as people leave A&E.";
+    : "As visits end, their final colours build the same 100-dot distribution used in the monthly analysis.";
   el("medianStay").textContent = total ? median(completed.map(visit => visit.departure - visit.arrival)) : "—";
   el("medianWaiting").textContent = total ? median(completed.map(visit => visit.treated - visit.registered)) : "—";
 
   const bandCounts = [0, 0, 0, 0];
   completed.forEach(visit => bandCounts[visit.band]++);
+  const allocation = window.visitDuration.allocate(bandCounts);
+  el("completedDots").replaceChildren(...allocation.flatMap((count, band) =>
+    Array.from({ length: count }, () => {
+      const dot = document.createElement("span");
+      dot.className = "duration-unit";
+      dot.dataset.durationBand = String(band);
+      return dot;
+    })
+  ));
+  el("completedDotCaption").textContent = total
+    ? "Out of every 100 completed visits. Each dot represents approximately 1%; the labels show exact counts and shares."
+    : "The distribution will appear as visits end.";
   el("durationBands").replaceChildren(...bandCounts.map((count, index) => {
     const row = document.createElement("div");
     const label = document.createElement("span");
-    const track = document.createElement("span");
-    const fill = document.createElement("i");
+    const dot = document.createElement("i");
     const value = document.createElement("strong");
     const share = total ? count / total : 0;
     row.className = "result-band result-band-" + index;
     label.textContent = bandNames[index];
-    track.className = "result-track";
-    track.setAttribute("aria-hidden", "true");
-    fill.style.width = share * 100 + "%";
-    track.append(fill);
+    dot.className = "duration-swatch";
+    dot.dataset.durationBand = String(index);
+    dot.setAttribute("aria-hidden", "true");
     value.textContent = number.format(count) + (total ? " · " + percent.format(share) : "");
-    row.append(label, track, value);
+    row.append(dot, label, value);
     return row;
   }));
 
@@ -403,6 +424,14 @@ function render() {
     const zone = el(id + "Zone");
     const members = groups[index].map(visit => {
       const button = figure(visit);
+      const band = elapsedBand(visit, minute);
+      if (button.dataset.durationBand !== String(band)) {
+        button.dataset.durationBand = String(band);
+        const description = "Follow " + visitName(visit) + " · " + bandNames[band] +
+          (glimpses[visit.id] || stories[visit.id] ? " · personal story or glimpse" : "");
+        button.setAttribute("aria-label", description);
+        button.title = description;
+      }
       button.setAttribute("aria-pressed", selected?.id === visit.id);
       return button;
     });
