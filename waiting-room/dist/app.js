@@ -40,6 +40,8 @@ boundary.setAttribute("d", polygons.map(ring => "M" + ring.map(coordinate =>
 el("land").append(boundary);
 
 const monthlyField = window.visitDuration.createDotField(el("seats"));
+const sitePeaks = new Map(sites.map(site => [site, Math.max(0, ...Object.values(site.data).map(row => Number.isSafeInteger(row[0]) && row[0] > 0 ? row[0] : 0))]));
+const nationalPeak = Math.max(1, ...sitePeaks.values());
 
 function share(data) {
   return data && data[0] > 0 && data[1] !== null ? data[1] / data[0] : null;
@@ -153,7 +155,14 @@ function renderSeats(episode, row, value, site, profiles) {
   const bands = distribution?.bands ?? (total ? [{ style: "unknown", label: "Duration unavailable", count: total }] : []);
   const counts = [0, 0, 0, 0, 0];
   bands.forEach(({ style, count }, index) => { counts[style === "unknown" ? 4 : index] = count; });
-  monthlyField.set(window.visitDuration.fromCounts(counts));
+  const commonScale = el("dotScale").value === "common";
+  const referenceCount = commonScale ? nationalPeak : Math.max(1, sitePeaks.get(site));
+  monthlyField.set(window.visitDuration.fromCounts(counts), null, false, referenceCount);
+  el("seats").hidden = total === 0;
+  el("dotScaleNote").textContent = commonScale
+    ? "Common scale: dot size and spacing are identical for every hospital and month."
+    : "Hospital scale: dot size and spacing are fixed across its monthly history. Larger dots may be used at smaller hospitals.";
+
   el("seats").setAttribute("aria-label", total ? format.format(total) + " individual attendances. " +
     bands.map(band => band.label + ": " + format.format(band.count)).join(". ") : "No reported attendances for this month");
   el("seatLegend").replaceChildren(...bands.map(({ style, label, count }, index) => {
@@ -172,7 +181,7 @@ function renderSeats(episode, row, value, site, profiles) {
     (!distribution ? "Duration data are unavailable, so the dots are grey." :
       distribution === episode ? "The colours show the reported total duration bands." :
       "Only the four-hour split is shown; detailed bands do not cover all attendances.") +
-    " Dot size adapts to the total; it is not a fixed-scale area comparison.";
+    (commonScale ? " Compare the occupied area directly across hospitals and months." : " Compare the occupied area across months at this hospital; use the common scale to compare hospitals.");
   el("demographicCaption").textContent = !total ? "" : profiles?.length
     ? "Demographic estimates describe attendances for the health board and department type, not individual dots or patient records."
     : "Age and sex data are unavailable for this board, department type and month.";
@@ -336,6 +345,7 @@ range.oninput = () => {
   render();
 };
 el("filter").onchange = render;
+el("dotScale").onchange = render;
 selectors.forEach(select => select.onchange = () => choose(Number(select.value)));
 el("mapTab").onclick = () => setView("map");
 el("roomTab").onclick = el("enter").onclick = () => setView("room");
