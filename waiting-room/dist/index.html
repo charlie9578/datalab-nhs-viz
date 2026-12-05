@@ -33,7 +33,7 @@
   <section class="article-copy" id="explore">
     <p class="feature-kicker">01 / The monthly picture</p>
     <h2>Nearly nineteen years of A&E visits.</h2>
-    <p>The starting point for The Data Lab’s competition is monthly A&amp;E activity data. The explorer below uses published Public Health Scotland monthly data for July 2007 to June 2026. Choose a hospital and month to see how its visit durations are distributed. Every dot represents one recorded attendance. The dots become smaller as the number of visits grows, so no attendance is lost.</p>
+    <p>The starting point for The Data Lab’s competition is monthly A&amp;E activity data. The explorer below uses published Public Health Scotland monthly data for July 2007 to June 2026. Choose a hospital and month to see how its visit durations are distributed. Every dot represents one recorded attendance. Within each hospital, dots stay the same size as you move between months, so changes in attendance are visible. Smaller hospitals use larger dots for readability; switch to a common scale to compare hospitals directly.</p>
     <p>The colours distinguish four duration bands, where detailed reporting is available. A dot’s colour represents total time in A&amp;E, from arrival to admission, transfer or discharge. The monthly chart shows the final distribution of visits, rather than a snapshot of a waiting room. These dots are anonymous attendance counts, not identifiable patient records; one person can attend more than once. Move through the months or switch to the map to compare hospitals.</p>
   </section>
   <details class="article-explore" open>
@@ -53,6 +53,7 @@
 <div class="room">
   <div class="led"><span id="roomDate"></span><strong id="roomShare"></strong><span id="roomTotal"></span></div>
   <h3 class="unit-heading">Every recorded visit</h3>
+  <div class="population-scale"><label for="dotScale">Dot scale <select id="dotScale"><option value="hospital">Compare months at this hospital</option><option value="common">Compare hospitals at the same scale</option></select></label><p id="dotScaleNote" class="duration-caption"></p></div>
   <canvas class="population-field" id="seats" width="1200" height="620" role="img" aria-label="Individual attendances by duration"><p>The counts and percentages for each duration band are listed below.</p></canvas>
 </div>
 <div class="room-caption"><ul id="seatLegend" aria-label="Share of visits by time in A&amp;E"></ul><p id="seatCaption"></p></div>
