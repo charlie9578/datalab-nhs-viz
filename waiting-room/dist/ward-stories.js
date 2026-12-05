@@ -89,28 +89,26 @@ window.wardStories = {
       },
       {
         "file": "aisha-waiting.webp",
-        "alt": "In the waiting room, Aisha looks at a photo of her son in his party hat."
+        "alt": "Aisha looks at a photograph of her son trying on his birthday hat before school."
       },
       {
         "file": "aisha-care.webp",
         "alt": "Aisha watches the blue curtain while a nurse supports her wrist."
       },
-      {
-        "file": "aisha-departure.webp",
-        "alt": "In the car outside A&E, Aisha watches the birthday video with her son, who is holding a piece of cake."
-      }
+      null
     ],
     "endingImage": {
       "file": "aisha-after.webp",
-      "alt": "Aisha’s son holds up one hand and points to the piece of dinosaur cake he wants saved for her."
+      "alt": "Later that afternoon, Aisha’s son celebrates his sixth birthday with a dinosaur cake, after she has returned home."
     },
-    "before": "My son turns six today. We’re having a little birthday lunch at my sister Sana’s, and he’s been asking for a dinosaur cake for weeks. He drew me a picture so I’d know what to make. I’ve taken the morning off and I’m already running late.\n\nI’m cutting the cake into shape when the knife slips. I look down at my hand and know straight away it’s more than a little cut. I wrap it in a clean tea towel. Sana tells me she’ll take care of the party. NHS 24 advises me to go to A&E.",
-    "after": "At home he wants to show me every present. Sana stays to help with the things I can’t do one-handed. We watch the video of the candles on my phone.\n\nI was in A&E for less than an hour and a half. It felt longer while I was there, because I had no idea when I’d get out. I’m grateful I got back in time to be there for him.",
+    "before": "My son turns six today. Before school he shows me the dinosaur he's drawn and asks if I can make the birthday cake look just like it. We're having a few of his friends round after school. I've taken the day off to get everything ready.\n\nAfter he's gone, I'm trimming the cake into shape when the knife slips. The cut across my palm is deep and it won't stop bleeding properly. My sister Sana comes round to help. NHS 24 advises me to go to A&E, so she takes me there. I don't know if I'll be back for the party.",
+    "after": "Later that afternoon, my son is standing in front of his dinosaur cake with his friends. Sana finished decorating it, and she helps me cut the slices. I get to be there when he blows out his candles.\n\nI arrived at A&E scared about my hand and about missing his birthday. Eighty-two minutes later, I'd been assessed, treated and discharged. I still have to take care of my hand, but I get the rest of the day back.",
     "scenes": [
-      "I’ve still got icing on my sleeve. The receptionist asks for my name and date of birth, and I try to hold my hand still on the counter. I feel a bit stupid for hurting myself over a cake. Then I look at the tea towel again and stop apologising. I send Sana a message: I’m here. I don’t know how long.",
-      "My phone lights up with a picture of my son in his party hat. He’s smiling, and there’s a part of me that’s relieved he hasn’t noticed how upset I am. I’d told him I’d be there for the candles.\n\nI start typing ‘Wait for me’, then think about all the children there. ‘Go ahead if you need to. Can you video it?’",
-      "A nurse asks me to put my hand on the support. I turn towards the blue curtain because I don’t want to see the cut. She explains what she’s doing before she touches me, which makes an enormous difference. I ask how long I’ll need to keep the dressing on. I’m thinking about the washing, getting dressed and whether I can manage my shift tomorrow.",
-      "When I get outside, Sana is waiting with my son. He climbs towards me and I have to remind him not to grab my hand. ‘Did you see the dinosaur?’ he asks. I tell him I did. He’s saved me a slice of cake. I’m out of hospital in time to spend the rest of his birthday with him."
-    ]
+      "It's just before eleven. I've still got icing on my sleeve. The receptionist asks for my details while I try to keep my hand still. I'm frightened by how much it has bled. I tell Sana not to worry about the cake for now.",
+      "Sana sends me a photo she took of my son trying on his party hat before school. I look at the time. He'll need picking up in a few hours, and I have no idea how long I'll be here.\n\nI ask Sana if she can collect him if I'm not back. She says of course. I try to concentrate on my hand rather than the party.",
+      "A nurse checks the movement and feeling in my fingers and explains what needs to happen. The cut needs cleaning and closing. I look towards the curtain while she works. I can move my fingers, and she tells me what I need to do to look after the dressing.\n\nI'm relieved. I'd been imagining all sorts of things going wrong, but it turns out they can treat me here and I won't need to stay in hospital.",
+      "It's twenty past twelve. I'm ready to leave, with my hand dressed and instructions about what to do if there's a problem. Sana's waiting outside to take me home. I hadn't dared hope I'd be back before school finished.\n\nI text her: ‘We're still doing the party.’"
+    ],
+    "followUpMinute": 5340
   }
 };
