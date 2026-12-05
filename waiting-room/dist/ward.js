@@ -584,3 +584,11 @@ el("wardPlay").onclick = () => {
 
 const flow = setupFlow();
 render();
+
+const requestedPerson = new URLSearchParams(window.location.search).get("person");
+if (requestedPerson && /^\d+$/.test(requestedPerson)) {
+  const choice = Array.from(el("storyChoices").children).find(
+    button => button.dataset.visitId === requestedPerson
+  );
+  if (choice) choice.click();
+}
