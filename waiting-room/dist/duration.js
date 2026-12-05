@@ -83,14 +83,21 @@
     }
     if (onSelect) {
       canvas.addEventListener("click", event => {
-        finish();
         const bounds = canvas.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
         const x = (event.clientX - bounds.left) * canvas.width / bounds.width;
         const y = (event.clientY - bounds.top) * canvas.height / bounds.height;
-        const col = Math.floor((x - grid.left) / grid.pitch), row = Math.floor((y - grid.top) / grid.pitch);
-        if (col < 0 || col >= grid.columns || row < 0 || row >= grid.rows) return;
-        const item = items[row * grid.columns + col];
-        if (item !== undefined) onSelect(item, true);
+        // Hit-test the actual displayed positions, including during animation.
+        let closest = null, distance = Infinity;
+        for (const item of items) {
+          const p = positions.get(item.id);
+          if (!p) continue;
+          const d = Math.hypot(x-p[0],y-p[1]);
+          if (d < distance && d <= Math.max(p[2]+3,grid.pitch*.71)) {
+            closest = item; distance = d;
+          }
+        }
+        if (closest) { finish(); onSelect(closest,true); }
       });
       canvas.addEventListener("keydown", event => {
         const steps = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-grid.columns, ArrowDown:grid.columns};
@@ -111,7 +118,7 @@
         grid = layout(items.length, canvas.width, canvas.height);
         const motion = animate && items.length > oldCount && items.length-oldCount <= 12 &&
           typeof window.requestAnimationFrame === "function" &&
-          !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+          !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
         if (!motion) { draw(); return; }
         let start = null;
         function tick(now) {
