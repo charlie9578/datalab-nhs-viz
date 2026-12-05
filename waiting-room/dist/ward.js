@@ -186,10 +186,10 @@ function selectCompletedVisit(visit, reveal = true) {
   selectVisit(visit, reveal);
 }
 
-function renderCompletedPopulation(completed) {
+function renderCompletedPopulation(completed, animate = false) {
   if (completed.length !== completedPopulation.length) {
     completedPopulation = [...completed].sort((a,b) => a.band - b.band || a.departure - b.departure || a.id - b.id);
-    completedField.set(completedPopulation, selected?.id ?? null);
+    completedField.set(completedPopulation, selected?.id ?? null, animate);
   } else {
     completedField.select(selected?.id ?? null);
   }
@@ -200,7 +200,7 @@ function renderCompletedPopulation(completed) {
   el("completedVisitNumber").disabled = total === 0;
   el("findCompletedVisit").disabled = total === 0;
   el("completedDotCaption").textContent = total
-    ? number.format(total) + " of " + number.format(visits.length) + " visits completed. Every dot is one visit, grouped by final duration. The dots pack more tightly as people leave."
+    ? number.format(total) + " of " + number.format(visits.length) + " visits completed. Each mark is a patient’s visit, grouped by final duration. Select any one to discover who is behind it."
     : "As people leave, their dots collect here. The view zooms out as the population grows.";
   if (selected && completed.some(visit => visit.id === selected.id)) {
     el("completedVisitNumber").value = selected.id;
@@ -225,10 +225,8 @@ function figure(visit) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "ward-figure";
-  const hasProfile = Boolean(glimpses[visit.id] || stories[visit.id]);
-  if (hasProfile) button.classList.add("has-glimpse");
-  button.setAttribute("aria-label", "Follow " + visitName(visit) + (hasProfile ? " and read about their life" : ""));
-  button.title = visitName(visit);
+  button.setAttribute("aria-label", "Explore visit " + visit.id);
+  button.title = "Visit " + visit.id;
   button.onclick = () => selectVisit(visit);
   buttons.set(visit.id, button);
   return button;
@@ -437,7 +435,7 @@ function renderResults(completed) {
   }));
 }
 
-function render() {
+function render(animateDepartures = false) {
   const groups = [[], [], []];
   const completed = [];
   let arrived = 0;
@@ -461,8 +459,7 @@ function render() {
       const band = elapsedBand(visit, minute);
       if (button.dataset.durationBand !== String(band)) {
         button.dataset.durationBand = String(band);
-        const description = "Follow " + visitName(visit) + " · " + bandNames[band] +
-          (glimpses[visit.id] || stories[visit.id] ? " · personal story or glimpse" : "");
+        const description = "Explore visit " + visit.id + " · " + bandNames[band];
         button.setAttribute("aria-label", description);
         button.title = description;
       }
@@ -484,10 +481,11 @@ function render() {
   el("wardSlider").setAttribute("aria-valuetext", timeLabel(minute));
   el("visitsSoFar").textContent = number.format(arrived);
   el("visitsDeparted").textContent = number.format(completed.length);
+  el("visitsActive").textContent = number.format(arrived - completed.length);
   el("cohortStatus").textContent = minute >= lastDeparture ? "All visits in this replay have ended." :
     minute >= weekMinutes ? "Final departures from the week of 1–7 June." : "";
   renderVisit();
-  renderCompletedPopulation(completed);
+  renderCompletedPopulation(completed, animateDepartures);
   renderResults(completed);
   renderFlow(arrived);
 }
@@ -510,7 +508,7 @@ function advance(now) {
   if (nextMinute === end) pause();
   if (nextMinute !== minute) {
     minute = nextMinute;
-    render();
+    render(true);
   } else {
     renderClock();
   }
