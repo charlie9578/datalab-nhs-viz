@@ -60,7 +60,7 @@
   </div>
   <div class="replay-explanation">
     <h2>Where people are in their visit</h2>
-    <p>Each dot is one simulated visit. Everyone arrives green. As their total time in A&amp;E passes four, eight and twelve hours, the dot changes colour using the same bands as the monthly data. After departure, its final colour is fixed. Select any dot to follow that visit.</p>
+    <p>Each dot is one simulated visit. Everyone arrives green. As their total time in A&amp;E passes four, eight and twelve hours, the dot changes colour using the same bands as the monthly data. After departure, its final colour is fixed and the very same visit joins the growing completed population. Select any dot to follow that visit.</p>
     <div class="duration-key" aria-label="Elapsed or final time in A&E">
       <span><i data-duration-band="0" aria-hidden="true"></i> 4 hours or less</span>
       <span><i data-duration-band="1" aria-hidden="true"></i> Over 4 to 8 hours</span>
@@ -74,11 +74,11 @@
       <section class="ward-zone arrival-zone" aria-labelledby="arrivalTitle"><header><h2 id="arrivalTitle">Reception</h2><span id="arrivalCount"></span></header><div class="zone-people" id="arrivalZone"></div><p class="zone-empty" id="arrivalEmpty">Reception is quiet</p></section>
       <section class="ward-zone wait-zone" aria-labelledby="waitTitle"><header><h2 id="waitTitle">Waiting room</h2><span id="waitCount"></span></header><div class="zone-people" id="waitZone"></div><p class="zone-empty" id="waitEmpty">No one waiting</p></section>
       <section class="ward-zone treatment-zone" aria-labelledby="treatmentTitle"><header><h2 id="treatmentTitle">In care</h2><span id="treatmentCount"></span></header><div class="zone-people" id="treatmentZone"></div><p class="zone-empty" id="treatmentEmpty">No one in care</p></section>
-      <section class="ward-zone exit-zone" aria-labelledby="exitTitle"><header><h2 id="exitTitle">Leaving A&amp;E</h2><span id="exitCount"></span></header><div class="zone-people" id="exitZone"></div><p class="zone-empty" id="exitEmpty">No departures in the last hour</p></section>
+      
     </div>
     <aside class="ward-person" aria-labelledby="visitTitle">
       <h2 id="visitTitle" tabindex="-1">Follow a visit</h2>
-      <p id="visitPrompt">Select a dot to follow an individual visit. Dots with an outer ring have a personal story or a glimpse of life outside A&amp;E.</p>
+      <p id="visitPrompt">Select a dot to follow an individual visit. Active dots with an outer ring have a personal story or a glimpse of life outside A&amp;E. Completed visits can also be selected in the population below.</p>
       <div id="visitDetails" hidden>
         <p id="visitStage" class="visit-stage"></p>
         <p id="visitDurationBand" hidden></p>
@@ -96,17 +96,26 @@
       </div>
     </aside>
   </div>
+  <section class="ward-zone completed-population" aria-labelledby="exitTitle">
+    <header><h2 id="exitTitle">Every completed visit</h2><span id="exitCount"></span></header>
+    <p id="completedDotCaption" class="duration-caption">As people leave, their dots collect here. The view zooms out as the population grows.</p>
+    <div id="exitZone"><canvas id="completedDots" class="population-field selectable-population" width="1200" height="620" tabindex="0" aria-label="Completed visits. Tap a dot or use the arrow keys to select a visit." aria-describedby="completedDotCaption"><p>Use the visit number field below to select a completed visit.</p></canvas></div>
+    <p class="zone-empty" id="exitEmpty">No completed visits yet.</p>
+    <div class="population-selection">
+      <label for="completedVisitNumber">Find a completed visit by number</label>
+      <div><input id="completedVisitNumber" type="number" inputmode="numeric" min="1" max="1722" step="1" placeholder="Visit number"><button id="findCompletedVisit" type="button">Find visit</button></div>
+      <p id="completedSelection" role="status" class="duration-caption"></p>
+    </div>
+  </section>
   <div class="ward-totals"><span><strong id="visitsSoFar">0</strong> arrived</span><span><strong id="visitsDeparted">0</strong> left A&amp;E</span><span id="cohortStatus"></span></div>
 </section>
 <section class="ward-results" aria-labelledby="resultsTitle">
   <header class="results-heading">
-    <div><h2 id="resultsTitle">The visits so far</h2><p id="resultsScope">As visits end, their final colours build the same 100-dot distribution used in the monthly analysis.</p></div>
+    <div><h2 id="resultsTitle">The visits so far</h2><p id="resultsScope">Every completed visit is retained in the population above. These statistics describe that same group of people.</p></div>
     <div class="results-number"><strong id="resultsCount">0</strong><span> completed visits</span></div>
   </header>
   <div class="results-body">
     <div><h3>Time in A&amp;E · completed visits</h3>
-      <p class="duration-caption" id="completedDotCaption">The distribution will appear as visits end.</p>
-      <div class="duration-units" id="completedDots" aria-hidden="true"></div>
       <div id="durationBands"></div>
     </div>
     <dl class="results-measures">
