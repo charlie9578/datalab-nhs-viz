@@ -108,7 +108,7 @@
             <button id="storyFinish" class="story-dialog-action" type="button" aria-haspopup="dialog" hidden>After leaving A&amp;E</button>
           </div>
           <p id="storyElapsed" class="story-elapsed" hidden></p>
-          <div id="storySceneLinks" class="story-actions story-scene-links" aria-label="Completed scenes" role="group"></div>
+          <div id="storySceneLinks" class="story-actions story-scene-links" aria-label="Earlier accounts" role="group"></div>
         </div>
         <dl id="visitFacts"></dl>
         <ol id="visitPath" class="visit-path"></ol>
@@ -163,22 +163,48 @@
   </header>
   <img id="storyOpeningImage" class="story-image" width="959" height="540" decoding="async" hidden>
   <p id="storyOpeningText" class="story-scenes"></p>
-  <button id="storyBegin" class="story-dialog-action" type="button">Continue to A&amp;E</button>
+  <button id="storyBegin" class="story-dialog-action" type="button">Arrive at A&amp;E</button>
+  <p class="story-source-note">You will follow the hospital clock. Time is paused for reading; between accounts you can let it pass at real speed, accelerate it, or explicitly skip ahead.</p>
 </dialog>
 <dialog id="storyScene" class="story-dialog" aria-labelledby="storySceneTitle">
   <header class="story-dialog-header">
     <h2 id="storySceneTitle" tabindex="-1" autofocus></h2>
     <form method="dialog"><button type="submit">Close</button></form>
   </header>
+  <section class="story-clock-panel" aria-label="Story time controls">
+    <div class="story-clock-readouts">
+      <div><span class="story-clock-label">Hospital time</span><time id="storyClockTime">—</time><small id="storyClockDate"></small></div>
+      <div><span class="story-clock-label">Time in A&amp;E</span><strong id="storyHospitalElapsed">—</strong><small id="storyCurrentStage"></small></div>
+    </div>
+    <div class="story-clock-state"><span id="storyClockMode"></span><span id="storyWaitComparison"></span></div>
+    <div class="story-clock-controls">
+      <label for="storySpeed">Speed of time
+        <select id="storySpeed">
+          <option value="1">1× · real time</option>
+          <option value="10">10× · 1 s = 10 s</option>
+          <option value="60">60× · 1 s = 1 min</option>
+          <option value="300">300× · 1 s = 5 min</option>
+          <option value="900">900× · 1 s = 15 min</option>
+          <option value="3600">3,600× · 1 s = 1 hour</option>
+        </select>
+      </label>
+      <button id="storyContinue" class="story-dialog-action" type="button">Let time pass</button>
+      <button id="storySkip" type="button">Skip to next account</button>
+    </div>
+    <p id="storyPassage" class="story-passage" role="status" hidden></p>
+    <p class="story-clock-note">The clock stops for reading. The next account appears when its moment arrives; the clock does not promise when.</p>
+  </section>
+  <p id="storyAccountTime" class="story-account-time"></p>
   <img id="storySceneImage" class="story-image" width="959" height="540" decoding="async" hidden>
   <p id="storyScenes" class="story-scenes"></p>
-  <button id="storyContinue" class="story-dialog-action" type="button"></button>
+
 </dialog>
 <dialog id="storyConclusion" class="story-dialog" aria-labelledby="storyConclusionTitle">
   <header class="story-dialog-header">
     <h2 id="storyConclusionTitle" tabindex="-1" autofocus></h2>
     <form method="dialog"><button type="submit">Close</button></form>
   </header>
+  <p id="storyFinalPassage" class="story-passage" hidden></p>
   <p id="storyAfter" class="story-scenes"></p>
   <img id="storyEndingImage" class="story-image" width="960" height="540" decoding="async" hidden>
   <section class="story-week" aria-labelledby="storyWeekTitle">
