@@ -85,3 +85,187 @@
   .article-replay .ward-page #storyChoices button { min-height:142px; font-size:1.55rem; padding:16px; background-position:center 43%; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Editorial data graphics: visual marks represent visits, not avatars.
+   Shared palette and typography keep the interactive sections part of the feature. */
+.article-page .explorer,.article-replay .ward-experience,.article-replay .ward-results,.article-replay .story-dialog {
+  color-scheme:light; --card:#faf9f6; --line:#d9dfd8; --text:#202825; --muted:#53605a;
+  --teal:#326358; --amber:#8e513d; --wait-0:#47776b; --wait-4:#b7a36c;
+  --wait-8:#bd755e; --wait-12:#735a89;
+  color:var(--text); background:var(--card); border:0; border-radius:0; box-shadow:none;
+}
+.article-page .explorer button,.article-page .explorer select,
+.article-replay .ward-experience button,.article-replay .ward-experience select,
+.article-replay .story-dialog button {
+  color:var(--text); background:transparent; border:1px solid #bfcac2; border-radius:3px;
+  box-shadow:none; text-shadow:none;
+}
+.article-page .explorer button:not(:disabled):hover,.article-replay .ward-experience button:not(:disabled):hover,
+.article-replay .story-dialog button:not(:disabled):hover { background:#e6eee8; color:#202825; }
+.article-page .explorer .primary,.article-replay .ward-experience .primary,
+.article-replay .ward-experience .story-dialog-action,.article-replay .story-dialog .story-dialog-action {
+  background:#326358; color:white; border-color:#326358; font-weight:650;
+}
+.article-page .explorer .primary:hover,.article-replay .ward-experience .primary:hover,
+.article-replay .ward-experience .story-dialog-action:hover,.article-replay .story-dialog .story-dialog-action:hover {
+  background:#224c42; color:white;
+}
+.article-page .explorer :focus-visible,.article-replay .ward-experience :focus-visible,
+.article-replay .story-dialog :focus-visible { outline:2px solid #326358; outline-offset:3px; }
+.article-page .explorer a,.article-replay .story-dialog a { color:#326358!important; }
+.article-page .explorer .toolbar { padding:10px 0 16px; border-bottom:1px solid var(--line); gap:12px; }
+.article-page .explorer .tabs { border:0; border-radius:0; padding:0; background:transparent; gap:18px; }
+.article-page .explorer .tabs button { padding:10px 0; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; font-weight:600; }
+.article-page .explorer .tabs button[aria-pressed=true] { color:#326358; border-bottom-color:#326358; background:transparent; }
+.article-page .explorer .filter { font-size:.82rem; }
+.article-page .explorer .timeline { background:transparent; padding:14px 0; }
+.article-page .explorer .scrubber label { font:600 .85rem/1.5 system-ui,sans-serif; }
+.article-page .explorer .ends,.article-replay .ward-experience .ends { font-family:system-ui,sans-serif; font-size:.72rem; }
+.article-page .explorer .room-heading { padding:22px 0 14px; border:0; align-items:start; gap:12px; }
+.article-page .explorer .room-heading .eyebrow { font:600 .7rem/1.4 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; }
+.article-page .explorer .room-heading h2 { margin:7px 0; font:400 clamp(1.65rem,3.4vw,2.3rem)/1.12 Georgia,serif; letter-spacing:-.035em; }
+.article-page .explorer .room-heading label { font-size:.82rem; }
+.article-page .explorer .room { height:auto; min-height:0; overflow:visible; background:transparent; box-shadow:none; isolation:auto; padding:0; }
+.article-page .explorer .room::after { display:none; }
+.article-page .explorer .led {
+  position:static; width:auto; display:block; padding:0 0 15px; border:0; border-radius:0;
+  background:transparent; box-shadow:none; text-align:left; color:var(--muted); font:400 .84rem/1.5 system-ui,sans-serif;
+}
+.article-page .explorer .led strong {
+  font:400 clamp(2.1rem,6vw,3.6rem)/1.12 Georgia,serif; letter-spacing:-.045em; color:#326358;
+  text-shadow:none; margin:5px 0; text-transform:none;
+}
+.article-page .explorer .unit-heading { font:650 .91rem/1.5 system-ui,sans-serif; margin:8px 0; }
+.article-page .explorer .seats {
+  position:static; display:grid; grid-template-columns:repeat(20,minmax(0,1fr));
+  grid-template-rows:none; gap:clamp(4px,1vw,9px); padding:11px 0 18px; max-width:650px;
+}
+.article-page .explorer .seat {
+  width:100%; aspect-ratio:1; max-width:24px; border-radius:50%; background:var(--fabric);
+  filter:none; transform:none; align-self:center; justify-self:center;
+}
+.article-page .explorer .seat.neutral { background:transparent; border:1px solid #cad2ca; }
+.article-page .explorer .room-caption { padding:12px 0 20px; background:transparent; border-bottom:1px solid var(--line); }
+.article-page .explorer #seatLegend { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.article-page .explorer #seatLegend li { border:0; padding:0; border-radius:0; font-size:.79rem; align-items:start; }
+.article-page .explorer #seatLegend strong { font:650 1.22rem/1.4 system-ui,sans-serif; color:var(--text); }
+.article-page .explorer #seatLegend .swatch { border-radius:50%; margin-top:3px; }
+.article-page .explorer #seatCaption { font-size:.8rem; }
+.article-page .explorer .site-trend { margin:22px 0; border-bottom:1px solid var(--line); padding-bottom:18px; }
+.article-page .explorer .site-trend h3 { margin:0 0 3px; font:650 1rem/1.4 system-ui,sans-serif; }
+.article-page .explorer .site-trend p { margin:4px 0 8px; color:var(--muted); font-size:.8rem; }
+.article-page .explorer #siteTrend { display:block; width:100%; height:auto; max-height:235px; }
+.article-page .explorer .trend-grid { stroke:#d9dfd8; stroke-width:1; vector-effect:non-scaling-stroke; }
+.article-page .explorer .trend-tick { fill:#53605a; font:12px system-ui,sans-serif; }
+.article-page .explorer .trend-line { fill:none; stroke:#326358; stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.article-page .explorer .trend-cursor { stroke:#8e513d; stroke-dasharray:3 3; stroke-width:1; vector-effect:non-scaling-stroke; }
+.article-page .explorer .trend-point { fill:#8e513d; stroke:#faf9f6; stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.article-page .explorer .room-data { padding:16px 0; }
+.article-page .explorer .room-data summary { font-size:.9rem; }
+.article-page .explorer .room-metrics { background:transparent; padding:15px 0; border-radius:0; border-bottom:1px solid var(--line); }
+.article-page .explorer .room-metrics dt,.article-page .explorer .room-metrics .metric-scope { font-size:.8rem; }
+.article-page .explorer .map-panel { background:#eef1eb; min-height:0; display:block; }
+.article-page .explorer .map-panel svg { width:100%; height:auto; max-height:540px; }
+.article-page .explorer .map-panel path { fill:#d4ddd4; stroke:#9faea2; stroke-width:.6; }
+.article-page .explorer .marker { stroke:#faf9f6; stroke-width:1.4; }
+.article-page .explorer .marker.active,.article-page .explorer .marker:focus,.article-page .explorer .marker:hover { stroke:#202825; stroke-width:2.4; }
+.article-page .explorer .key { position:static; width:auto; border:0; border-radius:0; background:transparent; padding:12px 16px; }
+.article-page .explorer .scale-labels { grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); gap:5px; }
+.article-page .explorer .map-count { position:static; display:block; padding:0 16px 10px; font-family:system-ui,sans-serif; }
+.article-page .explorer .sidebar { padding:18px; }
+.article-page .explorer .rank { border:0; border-bottom:1px solid var(--line); border-radius:0; }
+.article-page .explorer .summary strong { color:#326358; }
+.article-replay .ward-page .ward-experience { overflow:visible; }
+.article-replay .ward-page .ward-stories { padding:10px 0 26px; background:transparent; border-bottom:1px solid var(--line); }
+.article-replay .ward-page #storyChoices { gap:18px; }
+.article-replay .ward-page #storyChoices button {
+  display:block; padding:0 0 13px; min-height:0; background:transparent!important;
+  color:var(--text); text-shadow:none; border:0; border-bottom:1px solid var(--line);
+  border-radius:0; text-align:left; box-shadow:none; font:400 1.2rem/1.4 Georgia,serif;
+}
+.article-replay .ward-page #storyChoices button::before,.article-replay .ward-page #storyChoices button::after { display:none; }
+.article-replay .ward-page #storyChoices button img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.article-replay .ward-page #storyChoices button .story-choice-name { display:block; padding-top:9px; }
+.article-replay .ward-page #storyChoices button .story-choice-name::after { content:" →"; font:500 1rem system-ui,sans-serif; color:var(--teal); }
+.article-replay .ward-page #storyChoices button[aria-pressed=true] { border-bottom:2px solid var(--teal); }
+.article-replay .ward-page .ward-controls { padding:20px 0; background:transparent; gap:12px; }
+.article-replay .ward-page .ward-time { gap:10px; }
+.article-replay .ward-page .ward-time time { font:400 clamp(1.9rem,4vw,2.65rem)/1.1 Georgia,serif; color:var(--text); font-variant-numeric:tabular-nums; }
+.article-replay .ward-page .play-controls { gap:7px; }
+.article-replay .ward-page .play-controls button,.article-replay .ward-page .play-controls select { min-height:42px; font-size:.82rem; }
+.article-replay .ward-page .ward-scrub { padding-top:4px; }
+.article-replay .ward-page .replay-explanation { margin:21px 0 8px; max-width:680px; }
+.article-replay .ward-page .replay-explanation h2 { font:400 1.55rem/1.2 Georgia,serif; margin:0 0 8px; letter-spacing:-.025em; }
+.article-replay .ward-page .replay-explanation p { font-size:.85rem; color:var(--muted); margin:0 0 9px; }
+.article-replay .ward-page .mark-key { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.78rem; color:var(--muted); }
+.article-replay .ward-page .mark-key > span { display:flex; gap:7px; align-items:center; }
+.article-replay .ward-page .mark-key i { display:inline-block; width:12px; height:12px; border-radius:50%; background:#688f83; }
+.article-replay .ward-page .mark-key .profile-mark { background:transparent; border:2px solid #976636; }
+.article-replay .ward-page .ward-layout { grid-template-columns:minmax(0,1.75fr) minmax(240px,1fr); gap:22px; align-items:start; }
+.article-replay .ward-page .ward-floor { display:block; padding:0; background:transparent; }
+.article-replay .ward-page .ward-zone { border:0; border-top:1px solid var(--line); border-radius:0; padding:15px 0; background:transparent; overflow:visible; }
+.article-replay .ward-page .ward-zone header { display:flex; flex-wrap:nowrap; gap:12px; align-items:baseline; margin-bottom:6px; }
+.article-replay .ward-page .ward-zone h2 { font:650 .95rem/1.4 system-ui,sans-serif; margin:0; }
+.article-replay .ward-page .ward-zone header span { color:var(--text); font:400 1.28rem/1.3 Georgia,serif; font-variant-numeric:tabular-nums; }
+.article-replay .ward-page .zone-people { display:flex; align-content:flex-start; gap:0; min-height:0; max-height:none; overflow:visible; padding:0; }
+.article-replay .ward-page .zone-empty { position:static; margin:3px 0; font-size:.8rem; }
+.article-replay .ward-page .ward-zone .ward-figure {
+  position:relative; display:grid; place-items:center; width:30px; height:30px; flex:0 0 30px; padding:0;
+  border:0; background:transparent; box-shadow:none; border-radius:50%;
+}
+.article-replay .ward-page .ward-zone .ward-figure::before {
+  content:""; display:block; width:13px; height:13px; border-radius:50%;
+  background:#688f83; border:1px solid transparent; box-sizing:border-box;
+}
+.article-replay .ward-page .ward-zone .ward-figure.has-glimpse::before { background:transparent; border:2px solid #976636; }
+.article-replay .ward-page .ward-zone .ward-figure.has-glimpse::after { display:none; }
+.article-replay .ward-page .ward-zone .ward-figure:hover { background:#e3ebe4; }
+.article-replay .ward-page .ward-zone .ward-figure[aria-pressed=true] { background:#dbe8df; outline:1.5px solid #326358; outline-offset:-2px; }
+.article-replay .ward-page .ward-zone .ward-figure[aria-pressed=true]::before { background:#326358; border-color:#326358; }
+.article-replay .ward-page .ward-person { background:#f1f3ed; border:0; border-top:2px solid #326358; min-height:0; padding:18px; }
+.article-replay .ward-page .ward-person h2 { font:400 1.7rem/1.2 Georgia,serif; margin-bottom:10px; }
+.article-replay .ward-page .ward-person .story-scenes { color:var(--text); padding-left:13px; border-left:2px solid #a9bbae; }
+.article-replay .ward-page .ward-person .visit-stage { color:#326358; }
+.article-replay .ward-page .ward-totals { padding:16px 0; border-top:1px solid var(--line); gap:8px 24px; }
+.article-replay .ward-page .ward-totals strong { color:var(--text); font:400 1.5rem/1.4 Georgia,serif; }
+.article-replay .ward-page .ward-results { border-top:2px solid #326358; margin-top:34px; }
+.article-replay .ward-page .results-heading,.article-replay .ward-page .results-body,.article-replay .ward-page .ward-flow { padding:20px 0; }
+.article-replay .ward-page .results-heading h2 { font-size:clamp(1.7rem,4vw,2.45rem); }
+.article-replay .ward-page .results-number strong { color:#326358; }
+.article-replay .ward-page .result-track { height:9px; background:#e5eae3; border-radius:0; }
+.article-replay .ward-page .results-measures { border-color:var(--line); }
+.article-replay .ward-page .flow-hours { background:transparent; border-color:#b8c3b9; }
+.article-replay .ward-page .flow-arrival { background:#47776b; }
+.article-replay .ward-page .flow-graphic { min-width:0; }
+.article-replay .ward-page .results-breakdown { padding:18px 0; }
+.article-replay .ward-page .story-week h3 { font-size:.95rem; }
+.article-replay .story-dialog { border:1px solid #bfcac2; box-shadow:0 8px 45px #24362c25; border-radius:3px; background:#faf9f6; color:#202825; }
+.article-replay .story-dialog::backdrop { background:#20282591; backdrop-filter:none; }
+.article-replay .story-dialog .story-scenes { border-left:0; padding-left:0; font:400 clamp(1.14rem,2.5vw,1.34rem)/1.72 Georgia,serif; color:var(--text); }
+.article-replay .story-dialog .story-image { border-radius:0; }
+.article-replay .story-dialog .story-current-band { background:#e6eee8; color:#326358; }
+@media(max-width:720px) {
+  .article-page .explorer { margin-inline:0; }
+  .article-page .explorer .room { min-height:0; }
+  .article-page .explorer .room .seats { grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px; max-width:340px; }
+  .article-page .explorer .seat { max-width:17px; }
+  .article-page .explorer #seatLegend { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px; }
+  .article-page .explorer .trend-tick { font-size:14px; }
+  .article-page .explorer .room-heading label { display:block; width:100%; }
+  .article-page .explorer .room-heading select { width:100%; margin-top:4px; }
+  .article-page .explorer .sidebar { padding:16px 0; }
+  .article-page .explorer .room-metrics { padding:10px 0; }
+  .article-replay .ward-page .ward-layout { grid-template-columns:1fr; gap:12px; }
+  .article-replay .ward-page .ward-floor { display:block; }
+  .article-replay .ward-page #storyChoices { grid-template-columns:1fr; gap:12px; }
+  .article-replay .ward-page #storyChoices button { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); align-items:center; gap:14px; padding:0 0 11px; }
+  .article-replay .ward-page #storyChoices button .story-choice-name { padding:0; font-size:1.25rem; }
+  .article-replay .ward-page .ward-zone .ward-figure { width:32px; height:32px; flex-basis:32px; }
+  .article-replay .ward-page .ward-zone header span { font-size:1.15rem; }
+  .article-replay .ward-page .ward-person { scroll-margin-top:12px; }
+  .article-replay .ward-page .flow-graphic { display:block; }
+  .article-replay .ward-page .flow-axis { display:none; }
+  .article-replay .ward-page .flow-day { display:grid; grid-template-columns:44px minmax(0,1fr); align-items:end; gap:8px; margin-bottom:8px; }
+  .article-replay .ward-page .flow-day>span { grid-column:1; grid-row:1; margin:0; text-align:left; }
+  .article-replay .ward-page .flow-hours { grid-column:2; grid-row:1; height:42px; }
+}
