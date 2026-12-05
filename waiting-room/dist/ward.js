@@ -9,7 +9,7 @@ const percent = new Intl.NumberFormat("en-GB", { style: "percent", maximumFracti
 const lastDeparture = Math.max(...visits.map(visit => visit.departure));
 const flowDayCount = weekMinutes / 1440;
 const recentExitMinutes = 60;
-const zoneIds = ["arrival", "wait", "treatment", "exit"];
+const zoneIds = ["arrival", "wait", "treatment"];
 const labels = ["At reception", "In the waiting room", "In care", "Left A&E"];
 const storyStages = ["Reception", "Waiting room", "In care", "Leaving A&E"];
 const storyActions = ["Continue through reception", "Continue to the waiting-room scene", "Continue to the care scene", "Continue to leaving A&E", "Continue to the follow-up"];
@@ -31,6 +31,8 @@ let selected = null;
 let openingVisit = null;
 let renderedTotal = -1;
 let renderedArrivals = -1;
+let completedPopulation = [];
+const completedField = window.visitDuration.createDotField(el("completedDots"), selectCompletedVisit);
 
 function timestamp(value) {
   return {
@@ -164,6 +166,60 @@ function elapsedBand(visit, at) {
   return window.visitDuration.bandForMinutes(Math.max(0, Math.min(at, visit.departure) - visit.arrival));
 }
 
+function selectVisit(visit, reveal = true) {
+  pause();
+  openingVisit = null;
+  selected = visit;
+  render();
+  if (reveal) {
+    const heading = el("visitTitle");
+    heading.focus({ preventScroll: true });
+    if (window.matchMedia("(max-width:720px)").matches) {
+      heading.closest(".ward-person").scrollIntoView({ block: "start", behavior: "auto" });
+    }
+  }
+}
+
+function selectCompletedVisit(visit, reveal = true) {
+  el("completedVisitNumber").value = visit.id;
+  el("completedSelection").textContent = visitName(visit) + " · " + bandNames[visit.band];
+  selectVisit(visit, reveal);
+}
+
+function renderCompletedPopulation(completed) {
+  if (completed.length !== completedPopulation.length) {
+    completedPopulation = [...completed].sort((a,b) => a.band - b.band || a.departure - b.departure || a.id - b.id);
+    completedField.set(completedPopulation, selected?.id ?? null);
+  } else {
+    completedField.select(selected?.id ?? null);
+  }
+  const total = completed.length;
+  el("exitCount").textContent = number.format(total);
+  el("exitEmpty").hidden = total > 0;
+  el("exitZone").hidden = total === 0;
+  el("completedVisitNumber").disabled = total === 0;
+  el("findCompletedVisit").disabled = total === 0;
+  el("completedDotCaption").textContent = total
+    ? number.format(total) + " of " + number.format(visits.length) + " visits completed. Every dot is one visit, grouped by final duration. The dots pack more tightly as people leave."
+    : "As people leave, their dots collect here. The view zooms out as the population grows.";
+  if (selected && completed.some(visit => visit.id === selected.id)) {
+    el("completedVisitNumber").value = selected.id;
+    el("completedSelection").textContent = visitName(selected) + " · " + bandNames[selected.band];
+  } else if (el("completedSelection").textContent && (!selected || selected.departure > minute)) {
+    el("completedSelection").textContent = "";
+  }
+}
+
+el("findCompletedVisit").onclick = () => {
+  const id = Number(el("completedVisitNumber").value);
+  const visit = completedPopulation.find(item => item.id === id);
+  if (visit) selectCompletedVisit(visit);
+  else el("completedSelection").textContent = "That visit has not yet completed at this point in the replay.";
+};
+el("completedVisitNumber").addEventListener("keydown", event => {
+  if (event.key === "Enter") el("findCompletedVisit").click();
+});
+
 function figure(visit) {
   if (buttons.has(visit.id)) return buttons.get(visit.id);
   const button = document.createElement("button");
@@ -173,17 +229,7 @@ function figure(visit) {
   if (hasProfile) button.classList.add("has-glimpse");
   button.setAttribute("aria-label", "Follow " + visitName(visit) + (hasProfile ? " and read about their life" : ""));
   button.title = visitName(visit);
-  button.onclick = () => {
-    pause();
-    openingVisit = null;
-    selected = visit;
-    render();
-    const heading = el("visitTitle");
-    heading.focus({ preventScroll: true });
-    if (window.matchMedia("(max-width:720px)").matches) {
-      heading.closest(".ward-person").scrollIntoView({ block: "start", behavior: "auto" });
-    }
-  };
+  button.onclick = () => selectVisit(visit);
   buttons.set(visit.id, button);
   return button;
 }
@@ -336,25 +382,13 @@ function renderResults(completed) {
   el("resultsCount").textContent = number.format(total);
   el("resultsTitle").textContent = total === visits.length ? "The week in A&E" : "The visits so far";
   el("resultsScope").textContent = total === visits.length
-    ? "All visits in the replay have ended."
-    : "As visits end, their final colours build the same 100-dot distribution used in the monthly analysis.";
+    ? "All visits in the replay have ended. Every dot remains in the completed population."
+    : "The statistics describe the same individual visits shown in the completed population above.";
   el("medianStay").textContent = total ? median(completed.map(visit => visit.departure - visit.arrival)) : "—";
   el("medianWaiting").textContent = total ? median(completed.map(visit => visit.treated - visit.registered)) : "—";
 
   const bandCounts = [0, 0, 0, 0];
   completed.forEach(visit => bandCounts[visit.band]++);
-  const allocation = window.visitDuration.allocate(bandCounts);
-  el("completedDots").replaceChildren(...allocation.flatMap((count, band) =>
-    Array.from({ length: count }, () => {
-      const dot = document.createElement("span");
-      dot.className = "duration-unit";
-      dot.dataset.durationBand = String(band);
-      return dot;
-    })
-  ));
-  el("completedDotCaption").textContent = total
-    ? "Out of every 100 completed visits. Each dot represents approximately 1%; the labels show exact counts and shares."
-    : "The distribution will appear as visits end.";
   el("durationBands").replaceChildren(...bandCounts.map((count, index) => {
     const row = document.createElement("div");
     const label = document.createElement("span");
@@ -404,7 +438,7 @@ function renderResults(completed) {
 }
 
 function render() {
-  const groups = [[], [], [], []];
+  const groups = [[], [], []];
   const completed = [];
   let arrived = 0;
 
@@ -414,7 +448,7 @@ function render() {
     arrived++;
     if (step === 3) {
       completed.push(visit);
-      if (minute - visit.departure >= recentExitMinutes) continue;
+      continue;
     }
     groups[step].push(visit);
   }
@@ -439,7 +473,7 @@ function render() {
       zone.replaceChildren(...members);
     }
     el(id + "Empty").hidden = members.length > 0;
-    el(id + "Count").textContent = number.format(members.length) + (id === "exit" ? " in last hour" : "");
+    el(id + "Count").textContent = number.format(members.length);
   });
   if (focused?.classList.contains("ward-figure") && focused.isConnected && focused !== document.activeElement) {
     focused.focus({ preventScroll: true });
@@ -453,6 +487,7 @@ function render() {
   el("cohortStatus").textContent = minute >= lastDeparture ? "All visits in this replay have ended." :
     minute >= weekMinutes ? "Final departures from the week of 1–7 June." : "";
   renderVisit();
+  renderCompletedPopulation(completed);
   renderResults(completed);
   renderFlow(arrived);
 }
