@@ -4,6 +4,8 @@ Run from anywhere with Python 3. The publication ends in June 2026.
 import csv
 import io
 import json
+import time
+from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError
@@ -34,8 +36,15 @@ FIELDS = ("NumberOfAttendancesAll", "NumberOver4HoursAll",
           "NumberOver8HoursEpisode", "NumberOver12HoursEpisode")
 
 def download(url):
-    with urlopen(Request(url, headers={"User-Agent": "TheWaitingRoom/1.0"}), timeout=90) as response:
-        return response.read()
+    for attempt in range(4):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "TheWaitingRoom/1.0"}), timeout=90) as response:
+                return response.read()
+        except (OSError, HTTPException, URLError) as exc:
+            if attempt == 3:
+                raise
+            print("Download retry", attempt + 1, str(exc), flush=True)
+            time.sleep(2 ** attempt)
 
 def resource(name):
     meta = json.loads(download(BASE + "/api/3/action/resource_show?id=" + RESOURCES[name]))
@@ -43,7 +52,17 @@ def resource(name):
         raise ValueError("PHS resource unavailable: " + name)
     url = meta["result"]["url"]
     print(name, url, flush=True)
-    return list(csv.DictReader(io.StringIO(download(url).decode("utf-8-sig"))))
+    try:
+        return list(csv.DictReader(io.StringIO(download(url).decode("utf-8-sig"))))
+    except (OSError, HTTPException, URLError):
+        if name not in ("sites", "hospitals"):
+            raise
+        # The small reference tables can also be retrieved through CKAN.
+        result = json.loads(download(BASE + "/api/3/action/datastore_search?resource_id=" +
+                                     RESOURCES[name] + "&limit=5000"))["result"]
+        if len(result["records"]) != result["total"]:
+            raise ValueError("Incomplete reference table: " + name)
+        return result["records"]
 
 def number(value):
     try:
@@ -79,7 +98,7 @@ def build(activity, demographic_rows, site_rows, hospital_rows, locations, geo):
             continue
         key = (code, board, kind)
         site = sites.setdefault(key, {"name": name, "board": board_name(board), "kind": kind,
-                         "postcode": postcode, "point": locations.get(postcode.replace(" ", "").upper()), "data": {}})
+                         "postcode": postcode, "point": locations.get(str(postcode or "").replace(" ", "").upper()), "data": {}})
         previous = site["data"].get(month)
         site["data"][month] = values if previous is None else [
             a+b if a is not None and b is not None else None for a,b in zip(previous,values)]
