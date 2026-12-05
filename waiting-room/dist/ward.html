@@ -7,24 +7,36 @@
 <meta name="description" content="Follow fictional visits through an A&E department, shaped by one real week at Glasgow Royal Infirmary.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ward.css">
+<link rel="stylesheet" href="experience.css">
 <script defer src="ward-data.js"></script>
 <script defer src="ward-stories.js"></script>
 <script defer src="ward-glimpses.js"></script>
 <script defer src="ward.js"></script>
 </head>
 <body>
-<header class="mast"><a class="ward-back" href="index.html"><span class="cross" aria-hidden="true">✚</span> The Waiting Room</a><span class="region">GLASGOW ROYAL INFIRMARY</span></header>
+<a class="skip-link" href="#replay">Skip to the replay</a>
+<header class="mast site-mast">
+  <a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✚</span> The Waiting Room</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html">Scotland’s A&amp;E</a>
+    <a href="ward.html" aria-current="page">One week in Glasgow</a>
+    <a href="#about">About the data</a>
+  </nav>
+</header>
 <main class="ward-page">
-<section class="ward-intro">
-<p class="eyebrow">1–7 JUNE 2026</p>
-<h1>One week in A&amp;E</h1>
-<p><strong>1,722 visits.</strong> Fifteen lasted more than 12 hours.</p>
-<p class="ward-note">An illustrated department with fictional encounters. The visit counts and duration bands come from the recorded week.</p>
+<section class="ward-intro" aria-labelledby="ward-heading">
+  <div>
+    <div class="chapter-label">02 / Glasgow Royal Infirmary · 1–7 June 2026</div>
+    <h1 id="ward-heading">One week in A&amp;E.</h1>
+    <p class="ward-note">A week of ordinary lives meeting extraordinary circumstances. Follow the arrivals, the waiting, the care and the moments in between. The encounters are fictional, but the weekly attendance count and duration bands are real.</p>
+  </div>
+  <div class="ward-hero-stat"><strong>1,722</strong><span>Recorded visits in seven days. Fifteen lasted more than 12 hours.</span></div>
 </section>
-<section class="ward-experience" aria-label="A&E simulation">
+<section class="ward-experience" id="replay" aria-label="A&E simulation">
   <section class="ward-stories" aria-labelledby="storiesTitle">
-    <h2 id="storiesTitle">Before A&amp;E</h2>
-    <p>Meet three fictional people going about their day.</p>
+    <div class="chapter-label">Choose a person to follow</div>
+    <h2 id="storiesTitle">Before they became a statistic.</h2>
+    <p>Meet Jean, Aisha or Davie before their visit, or use the replay controls below to explore the whole department at your own pace.</p>
     <div id="storyChoices" class="story-actions"></div>
   </section>
   <div class="ward-controls">
@@ -106,11 +118,12 @@
     <div id="completedBreakdowns"></div>
   </details>
 </section>
-<details class="ward-source">
+<details class="ward-source" id="about">
   <summary>About this simulation</summary>
   <p>All 1,722 encounters are fictional. Their total time in A&amp;E matches the week’s four published duration bands. Arrival timing, age, referral and discharge use June profiles. Sex and area deprivation use the board’s joint June distribution by age. Individual times and both medians are from the simulation. Waiting-room time runs from the end of reception to the start of the illustrated care phase. Visits already underway before 1 June are outside this replay. People who arrived during the week can still leave after Sunday.</p>
   <p><a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland weekly activity</a> · <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland monthly profiles</a></p>
 </details>
+<footer class="site-footer"><div><strong>The Waiting Room</strong><p>Every completed visit contributes to the statistics. Every visit represents time in someone’s life.</p><p><a href="index.html">Return to the national picture →</a></p></div><div><strong>Sources &amp; methodology</strong><p><a href="https://github.com/charlie9578/datalab-nhs-viz">Project documentation &amp; source code</a> · <a href="https://thedatalab.com/data-visualisation-competition/">The Data Lab challenge</a></p></div></footer>
 </main>
 <dialog id="storyOpening" class="story-dialog" aria-labelledby="storyOpeningTitle">
   <header class="story-dialog-header">
