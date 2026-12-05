@@ -33,6 +33,8 @@ jobs:
             echo "Bundle unchanged."
           else
             git commit -m "Publish national A&E data bundle"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
       - name: Request branch-based Pages rebuild
