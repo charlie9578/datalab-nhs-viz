@@ -57,8 +57,13 @@
       <div class="ends"><span>Mon 1 Jun</span><span>Sun 7 Jun</span><span>Final departures</span></div>
     </div>
   </div>
+  <div class="replay-explanation">
+    <h2>Where people are in their visit</h2>
+    <p>Each mark is one simulated visit. As time passes, it moves from reception to waiting, care and departure. Select a mark to read the details of that visit.</p>
+    <div class="mark-key" aria-label="Legend"><span><i aria-hidden="true"></i> Individual visit</span><span><i class="profile-mark" aria-hidden="true"></i> Visit with a personal story or glimpse</span></div>
+  </div>
   <div class="ward-layout">
-    <div class="ward-floor" aria-label="Department stages">
+    <div class="ward-floor" aria-label="Visits by stage">
       <section class="ward-zone arrival-zone" aria-labelledby="arrivalTitle"><header><h2 id="arrivalTitle">Reception</h2><span id="arrivalCount"></span></header><div class="zone-people" id="arrivalZone"></div><p class="zone-empty" id="arrivalEmpty">Reception is quiet</p></section>
       <section class="ward-zone wait-zone" aria-labelledby="waitTitle"><header><h2 id="waitTitle">Waiting room</h2><span id="waitCount"></span></header><div class="zone-people" id="waitZone"></div><p class="zone-empty" id="waitEmpty">No one waiting</p></section>
       <section class="ward-zone treatment-zone" aria-labelledby="treatmentTitle"><header><h2 id="treatmentTitle">In care</h2><span id="treatmentCount"></span></header><div class="zone-people" id="treatmentZone"></div><p class="zone-empty" id="treatmentEmpty">No one in care</p></section>
@@ -66,7 +71,7 @@
     </div>
     <aside class="ward-person" aria-labelledby="visitTitle">
       <h2 id="visitTitle" tabindex="-1">Follow a visit</h2>
-      <p id="visitPrompt">Select a person in the department to follow their visit. Figures with a gold dot share a glimpse of life outside A&amp;E.</p>
+      <p id="visitPrompt">Select a mark to follow an individual visit. Outlined marks have a personal story or a glimpse of life outside A&amp;E.</p>
       <div id="visitDetails" hidden>
         <p id="visitStage" class="visit-stage"></p>
         <p id="visitGlimpse" class="story-scenes" hidden></p>
@@ -99,7 +104,7 @@
   </div>
   <section class="ward-flow" aria-labelledby="flowTitle">
     <h3 id="flowTitle">Arrivals by hour</h3>
-    <p>Each bar grows as people arrive.</p>
+    <p>Each bar represents an hour, with a shared scale across all seven days. The bars grow as people arrive.</p>
     <div id="flowChart" aria-hidden="true"></div>
     <p id="flowTotals"></p>
     <details class="flow-daily">
