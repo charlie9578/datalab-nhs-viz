@@ -386,3 +386,7 @@
   .article-replay .ward-page .population-equation { gap:7px; }
   .article-replay .ward-page .patient-flow .completed-population header h2 { font-size:1.5rem; }
 }
+
+/* Patient voices are short first-person accounts, not single dense paragraphs. */
+.article-replay .story-dialog .story-scenes { white-space:pre-line; }
+.article-replay .ward-page #visitGlimpse { font:400 1.13rem/1.65 Georgia,serif; white-space:pre-line; }
