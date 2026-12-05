@@ -18,8 +18,6 @@ const shortDischarge = {
   "Discharged Home or to usual Place of Residence": "Discharged home or to usual residence",
   "Transferred to Other Hospital/Service": "Transferred to another hospital or service",
 };
-const shirts = ["#80bfaf", "#e4bb80", "#cf917b", "#8eacd3", "#b49cd2", "#e0a9bd"];
-const skinTones = ["#d39a78", "#aa755b", "#845541", "#eab89a", "#604133", "#bf8969"];
 const buttons = new Map();
 const stories = window.wardStories;
 const glimpses = window.wardGlimpses;
@@ -129,7 +127,7 @@ function renderFlow(arrived) {
   flow.daily.forEach((cell, day) => {
     cell.textContent = number.format(dailyArrivals[day]);
   });
-  el("flowTotals").textContent = number.format(arrived) + " arrivals so far";
+  el("flowTotals").textContent = number.format(arrived) + " arrivals so far · shared hourly scale: 0–" + number.format(flow.scale) + " visits";
 }
 
 function phase(visit, at) {
@@ -165,26 +163,22 @@ function nextStoryScene() {
 function figure(visit) {
   if (buttons.has(visit.id)) return buttons.get(visit.id);
   const button = document.createElement("button");
-  const body = document.createElement("span");
-  const face = document.createElement("span");
-  const older = visit.age === "65-74" || visit.age === "75 plus";
   button.type = "button";
-  button.className = "ward-figure" + (visit.age === "Under 18" ? " child" : "");
-  const hasGlimpse = Boolean(glimpses[visit.id]);
-  if (hasGlimpse) button.classList.add("has-glimpse");
-  button.style.setProperty("--shirt", shirts[(visit.id * 13 + Math.floor(visit.id / 7)) % shirts.length]);
-  button.style.setProperty("--skin", skinTones[(visit.id * 17 + Math.floor(visit.id / 5)) % skinTones.length]);
-  button.style.setProperty("--hair", older ? "#bfb6a5" : ["#2b2926", "#634739", "#866039"][visit.id % 3]);
-  body.className = "figure-body";
-  face.className = "figure-face";
-  button.append(body, face);
-  button.setAttribute("aria-label", "Follow " + visitName(visit) + (hasGlimpse ? " and read a glimpse of their life" : ""));
+  button.className = "ward-figure";
+  const hasProfile = Boolean(glimpses[visit.id] || stories[visit.id]);
+  if (hasProfile) button.classList.add("has-glimpse");
+  button.setAttribute("aria-label", "Follow " + visitName(visit) + (hasProfile ? " and read about their life" : ""));
   button.title = visitName(visit);
   button.onclick = () => {
-    if (storyTransition && selected !== visit) pause();
+    pause();
     openingVisit = null;
     selected = visit;
     render();
+    const heading = el("visitTitle");
+    heading.focus({ preventScroll: true });
+    if (window.matchMedia("(max-width:720px)").matches) {
+      heading.closest(".ward-person").scrollIntoView({ block: "start", behavior: "auto" });
+    }
   };
   buttons.set(visit.id, button);
   return button;
@@ -484,7 +478,16 @@ for (const visit of visits) {
   choice.type = "button";
   choice.setAttribute("aria-haspopup", "dialog");
   choice.dataset.visitId = visit.id;
-  choice.textContent = "Meet " + story.name.split(" ")[0];
+  const portrait = document.createElement("img");
+  portrait.src = "story-images/" + story.openingImage.file;
+  portrait.alt = "";
+  portrait.width = 959;
+  portrait.height = 540;
+  portrait.loading = "lazy";
+  const name = document.createElement("span");
+  name.className = "story-choice-name";
+  name.textContent = "Meet " + story.name.split(" ")[0];
+  choice.append(portrait, name);
   choice.onclick = () => {
     pause();
     openingVisit = visit;
