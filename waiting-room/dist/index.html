@@ -6,13 +6,45 @@
 <meta name="description" content="Explore how long visits to Scotland’s A&E departments have lasted, month by month.">
 <title>The Waiting Room · Scotland’s A&E</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="experience.css">
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
-<header class="mast"><div class="brand"><span class="cross" aria-hidden="true">✚</span> The Waiting Room</div><span class="region">SCOTLAND / A&amp;E</span></header>
+<a class="skip-link" href="#explore">Skip to data explorer</a>
+<header class="mast site-mast">
+  <a class="site-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✚</span> The Waiting Room</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Scotland’s A&amp;E</a>
+    <a href="ward.html">One week in Glasgow</a>
+    <a href="#about">About the data</a>
+  </nav>
+</header>
 <main>
-<section class="intro"><div class="eyebrow">SCOTLAND’S A&amp;E · 2007–2026</div><h1>There is a person behind every visit.</h1><p>Take a seat in an A&amp;E waiting room in Scotland.</p><p><a href="ward.html">Follow one week at Glasgow Royal Infirmary</a></p></section>
+<section class="editorial-hero" aria-labelledby="hero-title">
+  <div>
+    <div class="chapter-label">A portrait of Scotland’s A&amp;E</div>
+    <h1 id="hero-title">There is a <em>person</em> behind every visit.</h1>
+    <p>A hospital visit is a number in a dataset. It is also time in someone’s life. Explore Scotland’s A&amp;E statistics, then step inside a real week, reimagined through fictional people and their stories.</p>
+    <div class="hero-actions">
+      <a class="cta cta-main" href="ward.html">Meet the people <span aria-hidden="true">↗</span></a>
+      <a class="cta-text" href="#explore">Explore the statistics <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <img src="story-images/jean-home.webp" alt="Illustration of Jean at home by the kitchen window, with a crossword, a mug and family photographs" width="959" height="540" fetchpriority="high">
+    <figcaption><span><strong>Meet Jean</strong>A crossword. A phone call. An ordinary morning.</span><a href="ward.html">Her story →</a></figcaption>
+  </figure>
+</section>
+<div class="editorial-strip" aria-label="Scope of the project">
+  <div><strong>2007–2026</strong><span>Scotland’s A&amp;E data</span></div>
+  <div><strong>1,722</strong><span>Visits in one Glasgow week</span></div>
+  <div><strong>3 stories</strong><span>Fictional lives, real statistics</span></div>
+</div>
+<section class="section-lead" id="explore" aria-labelledby="explore-title">
+  <div><div class="chapter-label">01 / The national picture</div><h2 id="explore-title">Take a seat.</h2></div>
+  <p>Choose a hospital and month to see how long visits lasted. The people in the room represent the recorded distribution of time in A&amp;E.</p>
+</section>
 <section class="explorer" aria-label="A&E data explorer">
 <div class="toolbar"><div class="tabs"><button id="roomTab" aria-pressed="true">Waiting room</button><button id="mapTab" aria-pressed="false">Scotland map</button></div><label class="filter">Departments <select id="filter"><option value="all">All departments</option><option value="Type 1">Emergency departments</option><option value="Type 3">Minor injuries units</option></select></label></div>
 <div class="timeline"><div class="scrubber"><label for="month" id="date"></label><input id="month" type="range" min="0" step="1" aria-label="Month"><div class="ends"><span>Jul 2007</span><span>Jun 2026</span></div></div></div>
@@ -41,7 +73,19 @@
 </details>
 </div>
 </section>
-<footer><p>Time in A&amp;E runs from arrival to admission, transfer or discharge. Figures are monthly attendances. Returns without a named site are excluded from the map.</p><p><a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a> · <a href="https://github.com/martinjc/UK-GeoJSON">Map boundaries</a> · <a href="https://postcodes.io/">Postcode coordinates</a></p></footer>
+<section class="site-next" aria-labelledby="next-title">
+  <img src="story-images/aisha-home.webp" alt="Illustration of Aisha and her son looking at his dinosaur drawing" width="959" height="540" loading="lazy">
+  <div class="site-next-copy">
+    <div class="chapter-label">02 / A closer look</div>
+    <h2 id="next-title">One week. A thousand different lives.</h2>
+    <p>Follow the 1,722 simulated visits to Glasgow Royal Infirmary from 1–7 June 2026. Meet Jean, Aisha and Davie, and watch how their individual journeys become the published statistics.</p>
+    <a class="cta cta-main" href="ward.html">Enter the department <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<footer class="site-footer" id="about">
+  <div><strong>About this project</strong><p>Time in A&amp;E runs from arrival to admission, transfer or discharge. Figures are monthly attendances. Returns without a named site are excluded from the map. Individual stories are fictional.</p><p>Created for <a href="https://thedatalab.com/data-visualisation-competition/">The Data Lab’s data visualisation competition</a>.</p></div>
+  <div><strong>Sources &amp; methodology</strong><p><a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a> · <a href="https://github.com/martinjc/UK-GeoJSON">Map boundaries</a> · <a href="https://postcodes.io/">Postcode coordinates</a></p><p><a href="https://github.com/charlie9578/datalab-nhs-viz">Project documentation &amp; source code →</a></p></div>
+</footer>
 </main>
 </body>
 </html>
