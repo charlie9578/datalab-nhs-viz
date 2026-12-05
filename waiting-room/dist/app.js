@@ -39,13 +39,7 @@ boundary.setAttribute("d", polygons.map(ring => "M" + ring.map(coordinate =>
   point(coordinate).map(value => value.toFixed(1)).join(",")).join("L") + "Z").join(""));
 el("land").append(boundary);
 
-const seatCount = 100;
-const seats = Array.from({ length: seatCount }, () => {
-  const seat = document.createElement("div");
-  seat.className = "seat";
-  el("seats").append(seat);
-  return seat;
-});
+const monthlyField = window.visitDuration.createDotField(el("seats"));
 
 function share(data) {
   return data && data[0] > 0 && data[1] !== null ? data[1] / data[0] : null;
@@ -148,35 +142,38 @@ function episodeDistribution(row) {
 }
 
 function renderSeats(episode, row, value, site, profiles) {
-  const distribution = episode ?? (value === null ? null : {
-    total: row[0],
-    bands: [{ ...withinFour, count: row[0] - row[1] }, { ...overFour, count: row[1] }],
-  });
-  const bands = distribution?.bands ?? [];
-  const total = distribution?.total ?? 0;
-  const allocation = window.visitDuration.allocate(bands.map(band => band.count), seatCount);
-  const indices = allocation.flatMap((count, index) => Array(count).fill(index));
-  seats.forEach((seat, index) => {
-    const band = indices[index];
-    seat.className = "seat duration-unit " + (bands[band]?.style ?? "neutral");
-    if (band === undefined) seat.removeAttribute("data-duration-band");
-    else seat.dataset.durationBand = String(band);
-  });
-  el("seatLegend").replaceChildren(...bands.map(({ style, label, count }) => {
+  const total = Number.isSafeInteger(row?.[0]) && row[0] > 0 ? row[0] : 0;
+  // Do not imply the detailed duration bands cover the entire month if
+  // episode-level reporting has a different denominator.
+  const distribution = episode && episode.total === total ? episode :
+    total && value !== null ? {
+      total,
+      bands: [{ ...withinFour, count: total - row[1] }, { ...overFour, count: row[1] }]
+    } : null;
+  const bands = distribution?.bands ?? (total ? [{ style: "unknown", label: "Duration unavailable", count: total }] : []);
+  const counts = [0, 0, 0, 0, 0];
+  bands.forEach(({ style, count }, index) => { counts[style === "unknown" ? 4 : index] = count; });
+  monthlyField.set(window.visitDuration.fromCounts(counts));
+  el("seats").setAttribute("aria-label", total ? format.format(total) + " individual attendances. " +
+    bands.map(band => band.label + ": " + format.format(band.count)).join(". ") : "No reported attendances for this month");
+  el("seatLegend").replaceChildren(...bands.map(({ style, label, count }, index) => {
     const item = document.createElement("li");
     const swatch = document.createElement("i");
     const amount = document.createElement("strong");
     swatch.className = "swatch " + style;
+    swatch.dataset.durationBand = String(style === "unknown" ? 4 : index);
     swatch.setAttribute("aria-hidden", "true");
-    amount.textContent = percentage(count / total);
+    amount.textContent = format.format(count) + " · " + percentage(count / total);
     item.append(swatch, label, amount);
     return item;
   }));
-  el("seatCaption").textContent = !distribution ? "Visit-duration shares are unavailable for this month." :
-    (episode ? "Based on " + format.format(total) + " visits with detailed episode reporting." :
-      "Longer duration bands are unavailable; the four-hour split is shown.") +
-    " Each dot represents approximately 1% of visits. Labels show the actual reported shares.";
-  el("demographicCaption").textContent = !distribution ? "" : profiles?.length
+  el("seatCaption").textContent = !total ? "No recorded attendances for this month." :
+    format.format(total) + " dots, one for every recorded attendance. " +
+    (!distribution ? "Duration data are unavailable, so the dots are grey." :
+      distribution === episode ? "The colours show the reported total duration bands." :
+      "Only the four-hour split is shown; detailed bands do not cover all attendances.") +
+    " Dot size adapts to the total; it is not a fixed-scale area comparison.";
+  el("demographicCaption").textContent = !total ? "" : profiles?.length
     ? "Demographic estimates describe attendances for the health board and department type, not individual dots or patient records."
     : "Age and sex data are unavailable for this board, department type and month.";
 }
