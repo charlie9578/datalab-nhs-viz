@@ -11,7 +11,7 @@
     const w = width - 2 * padding, h = height - 2 * padding;
     const columns = Math.max(1, Math.ceil(Math.sqrt(count * w / h)));
     const rows = Math.max(1, Math.ceil(count / columns));
-    const pitch = Math.min(30, w / columns, h / rows);
+    const pitch = Math.min(60, w / columns, h / rows);
     return { columns, rows, pitch, left: padding, top: padding, radius: pitch * .36 };
   }
 
