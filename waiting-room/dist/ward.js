@@ -27,6 +27,10 @@ let speed = 1;
 let lastTick = 0;
 let timer = null;
 let storyTransition = null;
+let storyAccount = null;
+let storyWaitReal = 0;
+let storyWaitStart = 0;
+let storyPassage = "";
 let selected = null;
 let openingVisit = null;
 let renderedTotal = -1;
@@ -52,6 +56,7 @@ function renderClock() {
   const seconds = String(Math.floor(simulatedSeconds) % 60).padStart(2, "0");
   el("clockTime").textContent = time.clock + ":" + seconds;
   el("clockDate").textContent = time.day + " " + time.date + " June";
+  if (el("storyScene").open) renderStoryClock();
 }
 
 function duration(value) {
@@ -151,7 +156,7 @@ function visitTimes(visit) {
 
 function storySceneTime(visit, index) {
   const times = [...visitTimes(visit), visit.departure + recentExitMinutes];
-  if (index === storyStages.length) return times[index];
+  if (index === 0 || index === 3 || index === storyStages.length) return times[index];
   return Math.floor((times[index] + times[index + 1]) / 2);
 }
 
@@ -251,6 +256,8 @@ function openStoryConclusion() {
   const patientStay = duration(selected.departure - selected.arrival);
   const total = publishedBands.reduce((sum, count) => sum + count, 0);
   el("storyConclusionTitle").textContent = "After leaving A&E · " + firstName;
+  el("storyFinalPassage").textContent = storyPassage;
+  el("storyFinalPassage").hidden = !storyPassage;
   el("storyAfter").textContent = story.after;
   renderStoryImage("storyEndingImage", story.endingImage);
   el("storyPlacement").textContent = firstName + " spent " + patientStay + " in A&E in the story. " +
@@ -275,24 +282,62 @@ function openStoryConclusion() {
   el("storyConclusion").showModal();
 }
 
-function openStoryScene(index) {
+function elapsedSecondsLabel(value) {
+  const seconds = Math.max(0, Math.floor(value));
+  const h = Math.floor(seconds/3600), m = Math.floor(seconds/60)%60, sec = seconds%60;
+  return (h ? h + " h " : "") + (h || m ? m + " min " : "") + String(sec).padStart(2,"0") + " s";
+}
+
+function renderStoryClock() {
+  if (!selected || !el("storyScene").open) return;
+  const time = timestamp(minute);
+  el("storyClockTime").textContent = time.clock + ":" + String(Math.floor(simulatedSeconds)%60).padStart(2,"0");
+  el("storyClockDate").textContent = time.day + " " + time.date + " June";
+  el("storyHospitalElapsed").textContent = elapsedSecondsLabel(Math.min(selected.departure*60,simulatedSeconds)-selected.arrival*60);
+  el("storyCurrentStage").textContent = labels[Math.max(0,phase(selected,minute))];
+  const rate = storyTransition?.rate ?? Number(el("storySpeed").value);
+  el("storyClockMode").textContent = storyTransition
+    ? (rate === 1 ? "Real time · 1×" : "Accelerated time · " + number.format(rate) + "×")
+    : "Clock paused · " + (rate === 1 ? "real time selected" : number.format(rate) + "× selected");
+  el("storyClockMode").dataset.accelerated = String(rate > 1);
+  el("storyWaitComparison").textContent = "Since this account: " + elapsedSecondsLabel(storyWaitReal) +
+    " of your time · " + elapsedSecondsLabel(simulatedSeconds-storyWaitStart) + " in the simulation";
+  el("storyContinue").textContent = storyTransition ? "Pause clock" : storyWaitReal > 0 ? "Resume clock" : "Let time pass";
+}
+
+function passageSummary(skipped = 0) {
+  const elapsed = simulatedSeconds-storyWaitStart;
+  return elapsed > 0 ? elapsedSecondsLabel(elapsed) + " passed in the simulation. You spent " +
+    elapsedSecondsLabel(storyWaitReal) + " with the clock running." +
+    (skipped > 0 ? " You skipped " + elapsedSecondsLabel(skipped) + "." : "") : "";
+}
+
+function openStoryScene(index, passage = "") {
   if (index === storyStages.length) {
+    storyPassage = passage;
+    if (el("storyScene").open) el("storyScene").close();
     openStoryConclusion();
     return;
   }
-  const story = stories[selected.id];
+  const story = stories[selected?.id];
+  if (!story) return;
   pause();
+  storyAccount = index;
+  storyWaitStart = simulatedSeconds;
+  storyWaitReal = 0;
+  storyPassage = passage;
   el("storySceneTitle").textContent = storyStages[index] + " · " + story.name.split(" ")[0];
+  el("storyAccountTime").textContent = "Account at " + timeLabel(storySceneTime(selected,index)) +
+    (minute > storySceneTime(selected,index) ? " · earlier in this visit" : "");
   el("storyScenes").textContent = story.scenes[index];
   renderStoryImage("storySceneImage", story.sceneImages?.[index]);
-  const next = el("storyContinue");
-  next.textContent = storyActions[index + 1];
-  next.onclick = () => {
-    el("storyScene").close();
-    playStoryScene(index + 1);
-  };
-  el("storyScene").showModal();
+  el("storySpeed").value = "1";
+  el("storyPassage").textContent = passage;
+  el("storyPassage").hidden = !passage;
+  if (!el("storyScene").open) el("storyScene").showModal();
   el("storyScene").scrollTop = 0;
+  renderStoryClock();
+  el("storySceneTitle").focus({preventScroll:true});
 }
 
 function renderStory(story, step) {
@@ -305,8 +350,7 @@ function renderStory(story, step) {
   next.hidden = atEnd;
   finish.hidden = !atEnd;
   if (moveFocus) (atEnd ? finish : next).focus({ preventScroll: true });
-  next.textContent = storyTransition ? "Skip to next scene" :
-    step < 0 ? "Go to arrival" : storyActions[nextStoryScene()];
+  next.textContent = step < 0 ? "Go to arrival" : "Open story and clock";
   for (const [index, link] of Array.from(el("storySceneLinks").children).entries()) {
     link.hidden = minute < storySceneTime(selected, index);
   }
@@ -504,16 +548,19 @@ function pause() {
   timer = null;
   storyTransition = null;
   el("wardPlay").textContent = "Play";
+  if (el("storyScene").open) renderStoryClock();
 }
 
 function advance(now) {
-  const elapsedSeconds = (now - lastTick) / 1000;
+  const elapsedSeconds = Math.max(0, (now - lastTick) / 1000);
   lastTick = now;
   const end = storyTransition?.target ?? lastDeparture;
   const rate = storyTransition?.rate ?? speed;
+  if (storyTransition) storyWaitReal += Math.min(elapsedSeconds, Math.max(0,(end*60-simulatedSeconds)/rate));
   simulatedSeconds = Math.min(end * 60, simulatedSeconds + elapsedSeconds * rate);
   const nextMinute = Math.floor(simulatedSeconds / 60);
   const finishedScene = nextMinute === end ? storyTransition?.scene : undefined;
+  const passage = finishedScene !== undefined ? passageSummary() : "";
   if (nextMinute === end) pause();
   if (nextMinute !== minute) {
     minute = nextMinute;
@@ -521,7 +568,7 @@ function advance(now) {
   } else {
     renderClock();
   }
-  if (finishedScene !== undefined) openStoryScene(finishedScene);
+  if (finishedScene !== undefined) openStoryScene(finishedScene, passage);
 }
 
 function seek(nextMinute) {
@@ -561,6 +608,7 @@ for (const visit of visits) {
   choice.append(portrait, name);
   choice.onclick = () => {
     pause();
+    storyPassage = "";
     openingVisit = visit;
     el("storyOpeningTitle").textContent = story.name;
     el("storyOpeningText").textContent = story.before;
@@ -577,44 +625,73 @@ el("storyBegin").onclick = () => {
   openingVisit = null;
   el("storyOpening").close();
   seek(selected.arrival);
-  playStoryScene(0);
+  openStoryScene(0);
 };
 
 el("storyOpening").addEventListener("close", () => {
   if (!el("storyOpening").open) openingVisit = null;
 });
-el("storyFinish").onclick = openStoryConclusion;
+el("storyFinish").onclick = () => { storyPassage = ""; openStoryConclusion(); };
 
-function playStoryScene(scene) {
+// No implicit fast-forward. The reader chooses the clock rate.
+function playStoryScene() {
+  if (!selected || !el("storyScene").open) return;
+  const scene = nextStoryScene();
   const target = storySceneTime(selected, scene);
-  if (target <= minute) {
-    openStoryScene(scene);
-    return;
-  }
-  pause();
-  simulatedSeconds = minute * 60;
-  const interval = target - minute;
-  const playbackSeconds = Math.min(22, 4 + Math.sqrt(interval) * 0.7);
-  storyTransition = { start: minute, target, scene, rate: interval * 60 / playbackSeconds };
+  if (target <= minute) { openStoryScene(scene); return; }
+  const rate = Number(el("storySpeed").value);
+  storyTransition = { start: minute, target, scene, rate };
   startPlayback();
-  renderVisit();
-  el("storyNext").focus();
+  renderStoryClock();
 }
 
-el("storyNext").onclick = () => {
+el("storyContinue").onclick = () => {
   if (storyTransition) {
-    const { target, scene } = storyTransition;
-    pause();
-    seek(target);
-    openStoryScene(scene);
-    return;
-  }
-  if (minute < selected.arrival) {
-    seek(selected.arrival);
-    playStoryScene(0);
+    advance(performance.now());
+    if (storyTransition) pause();
+    renderStoryClock();
   } else {
-    playStoryScene(nextStoryScene());
+    playStoryScene();
   }
+};
+
+el("storySpeed").onchange = () => {
+  if (storyTransition) {
+    const current = storyTransition;
+    advance(performance.now());
+    if (storyTransition === current) storyTransition.rate = Number(el("storySpeed").value);
+  }
+  renderStoryClock();
+};
+
+el("storySkip").onclick = () => {
+  if (!selected) return;
+  if (storyTransition) {
+    const current = storyTransition;
+    advance(performance.now());
+    if (storyTransition !== current) return;
+  }
+  const scene = nextStoryScene();
+  const target = storySceneTime(selected,scene);
+  const skipped = Math.max(0,target*60-simulatedSeconds);
+  pause();
+  seek(target);
+  openStoryScene(scene,passageSummary(skipped));
+};
+
+el("storyScene").addEventListener("close", () => {
+  if (!el("storyScene").open && storyTransition) {
+    pause();
+    renderVisit();
+  }
+});
+
+el("storyNext").onclick = () => {
+  if (!selected || !stories[selected.id]) return;
+  if (minute < selected.arrival) seek(selected.arrival);
+  let index = 0;
+  for (let i=0;i<storyStages.length;i++) if (storySceneTime(selected,i)<=minute) index=i;
+  openStoryScene(index);
 };
 
 el("wardSlider").max = lastDeparture;
