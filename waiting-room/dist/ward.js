@@ -438,7 +438,6 @@ function renderResults(completed) {
     ? "All visits in the replay have ended. Every dot remains in the completed population."
     : "The statistics describe the same individual visits shown in the completed population above.";
   el("medianStay").textContent = total ? median(completed.map(visit => visit.departure - visit.arrival)) : "—";
-  el("medianWaiting").textContent = total ? median(completed.map(visit => visit.treated - visit.registered)) : "—";
 
   const bandCounts = [0, 0, 0, 0];
   completed.forEach(visit => bandCounts[visit.band]++);
