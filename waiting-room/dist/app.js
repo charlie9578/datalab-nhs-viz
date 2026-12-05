@@ -1,5 +1,17 @@
 "use strict";
-
+const nationalStatus = document.getElementById("nationalStatus");
+const nationalExplorer = document.getElementById("nationalExplorer");
+function nationalUnavailable() {
+  if (nationalExplorer) nationalExplorer.hidden = true;
+  if (nationalStatus) {
+    nationalStatus.hidden = false;
+    nationalStatus.textContent = "The national data bundle is not available yet. You can still read the study, explore the Glasgow simulation, or visit the Public Health Scotland source linked below.";
+  }
+}
+if (!window.aeData?.months?.length || !window.aeData?.sites?.length) {
+  nationalUnavailable();
+} else {
+  try {
 const { months, sites, polygons, demographics } = window.aeData;
 const el = id => document.getElementById(id);
 const format = new Intl.NumberFormat("en-GB");
@@ -363,10 +375,10 @@ selectors.forEach(select => select.onchange = () => choose(Number(select.value))
 el("mapTab").onclick = () => setView("map");
 el("roomTab").onclick = el("enter").onclick = () => setView("room");
 render();
-
-
-
-
-
-
-
+    if (nationalExplorer) nationalExplorer.hidden = false;
+    if (nationalStatus) nationalStatus.hidden = true;
+  } catch (error) {
+    console.error("National explorer initialisation failed", error);
+    nationalUnavailable();
+  }
+}
