@@ -31,7 +31,7 @@ where published statistics become individual human experiences.</p>
 
 A four-hour wait is a data point. It is also four hours of someone's life.
 
-For Jean, it is time spent wondering whether she will still be able to live independently. For Aisha, it is a birthday party taking place without her. For Davie, it is a working day that ends very differently from how it began.
+For Jean, it is time spent wondering whether she will still be able to live independently. For Aisha, prompt treatment means she can be home for her son's birthday. For Davie, it is a working day that ends very differently from how it began.
 
 As data analysts and data scientists, we are accustomed to working with counts, percentages, distributions and performance targets. Aggregation is essential to understanding a healthcare system, but it can also distance us from the individual lives those figures describe.
 
@@ -61,8 +61,8 @@ Some visitors have a small glimpse of their everyday life; three have extended, 
 
 | Jean McBride | Aisha Khan | Davie Ross |
 | :--- | :--- | :--- |
-| ![Jean and her daughter in A&E](waiting-room/dist/story-images/jean-waiting.webp) | ![Aisha looking at a birthday party photograph](waiting-room/dist/story-images/aisha-waiting.webp) | ![Davie with his van keys in the waiting room](waiting-room/dist/story-images/davie-waiting.webp) |
-| A fall raises questions about her independence. | An injury interrupts her son's birthday. | An unexpected admission brings his working day to a halt. |
+| ![Jean and her daughter in A&E](waiting-room/dist/story-images/jean-waiting.webp) | ![Aisha looking at a photograph of her son in his party hat](waiting-room/dist/story-images/aisha-waiting.webp) | ![Davie with his van keys in the waiting room](waiting-room/dist/story-images/davie-waiting.webp) |
+| A fall raises questions about her independence. | An injury threatens her son's birthday plans; timely care gets her home in time. | An unexpected admission brings his working day to a halt. |
 
 Their stories are fictional, but the statistics within which they unfold are real.
 
