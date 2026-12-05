@@ -1,45 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore how long visits to Scotland’s A&E departments have lasted, month by month.">
 <title>The Waiting Room · Scotland’s A&E</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ward.css">
 <link rel="stylesheet" href="experience.css">
 <link rel="stylesheet" href="article.css">
 <script defer src="data.js"></script>
 <script defer src="duration.js"></script>
 <script defer src="app.js"></script>
+<script defer src="ward-data.js"></script>
+<script defer src="ward-stories.js"></script>
+<script defer src="ward-glimpses.js"></script>
+<script defer src="ward.js"></script>
 </head>
-<body class="article-page">
+<body class="article-page article-replay unified-article">
 <a class="skip-link" href="#article-start">Skip to article</a>
 <header class="publication-mast">
   <a class="publication-brand" href="https://caltonworks.com">Calton Works<span> / Analysis</span></a>
-  <a href="#explore" class="publication-nav">Explore the data ↘</a>
+  <a href="#national" class="publication-nav">Explore the data ↘</a>
 </header>
 <main class="feature">
 <article id="article-start">
   <header class="feature-heading">
     <p class="feature-kicker">Data &amp; society <span>·</span> Scotland’s health</p>
     <h1>The waiting room</h1>
-    <p class="feature-deck">What happens when we turn nearly two decades of Scotland’s A&amp;E statistics back into people?</p>
+    <p class="feature-deck">From nineteen years of Scotland’s A&amp;E figures to one week in Glasgow — and the lives behind the numbers.</p>
     <p class="feature-byline">An interactive study by Calton Works <span>·</span> December 2026</p>
   </header>
   <div class="article-copy">
     <p class="lead-paragraph">Every month, Scotland records how many visits were made to its A&amp;E departments and how long those visits lasted. Across nearly nineteen years, those figures tell a story of changing pressures on emergency care.</p>
     <p>For a data analyst, a visit is a number in a distribution. For the person making it, that time is part of their life. Can we move from the monthly statistics towards the individual experiences they represent?</p>
   </div>
+  <section class="article-copy" id="national">
+    <p class="feature-kicker">01 / Scotland · monthly data</p>
+    <h2>Start with Scotland.</h2>
+    <p>In June 2026, 148,036 visits were recorded across Scotland’s reporting A&amp;E sites. Of those, 47,551 lasted more than four hours. That is 32.1%, compared with 3.4% in July 2007.</p>
+    <p>Monthly activity figures are the starting point for The Data Lab’s visualisation competition. They tell us how many attendances there were and how long they lasted, but not what those hours meant to the people involved.</p>
+  </section>
+  <figure class="article-chart national-overview" aria-labelledby="national-trend-title">
+    <h3 id="national-trend-title">The share of A&amp;E visits lasting over four hours</h3>
+    <p class="chart-subtitle">Scotland’s reporting sites · July 2007–June 2026</p>
+    <div class="national-figures"><div><span>July 2007</span><strong>3.4%</strong></div><div><span>June 2026</span><strong>32.1%</strong></div></div>
+    <svg viewBox="0 0 605 205" role="img" aria-label="Monthly attendance-weighted share across reporting sites. 3.4 percent in July 2007, 32.1 percent in June 2026. One month with incomplete duration reporting is omitted."><line x1="46" x2="590" y1="174" y2="174" class="national-grid"/><text x="39" y="178" text-anchor="end">0%</text><line x1="46" x2="590" y1="139" y2="139" class="national-grid"/><text x="39" y="143" text-anchor="end">10%</text><line x1="46" x2="590" y1="104" y2="104" class="national-grid"/><text x="39" y="108" text-anchor="end">20%</text><line x1="46" x2="590" y1="69" y2="69" class="national-grid"/><text x="39" y="73" text-anchor="end">30%</text><line x1="46" x2="590" y1="34" y2="34" class="national-grid"/><text x="39" y="38" text-anchor="end">40%</text><text x="46.00" y="196" text-anchor="start">2007</text><text x="201.77" y="196" text-anchor="middle">2012</text><text x="345.56" y="196" text-anchor="middle">2017</text><text x="489.35" y="196" text-anchor="middle">2022</text><text x="590.00" y="196" text-anchor="end">2026</text><path d="M46.00,162.22L48.40,161.19L50.79,162.53L53.19,163.82L55.59,165.65L57.98,166.35L60.38,164.98L62.78,166.71L65.17,165.14L67.57,165.99L69.96,167.42L72.36,167.68L74.76,168.84L77.15,166.32L79.55,167.59L81.95,167.40L84.34,165.87L86.74,162.22L89.14,161.69L91.53,164.59L93.93,165.99L96.33,164.59L98.72,166.37L101.12,166.77L103.52,167.75L105.91,167.09L108.31,166.86L110.70,164.95L113.10,164.91L115.50,164.11L117.89,159.98L120.29,161.37L122.69,161.74L125.08,163.99L127.48,164.32L129.88,164.89L132.27,166.52L134.67,163.36L137.07,163.90L139.46,162.67L141.86,160.48L144.26,155.91L146.65,151.78L149.05,156.38L151.44,157.71L153.84,159.59L156.24,159.80L158.63,159.98L161.03,163.98L163.43,163.47L165.82,159.88L168.22,159.62L170.62,160.93L173.01,155.61L175.41,154.18L177.81,154.55L180.20,157.81L182.60,153.83L185.00,155.32L187.39,156.81L189.79,160.69L192.19,158.10L194.58,156.41L196.98,154.37L199.37,151.12L201.77,139.99L204.17,137.82L206.56,145.66L208.96,145.56L211.36,144.66L213.75,155.01L216.15,155.11L218.55,159.55L220.94,156.99L223.34,155.89L225.74,152.67L228.13,155.56L230.53,151.12L232.93,146.74L235.32,145.42L237.72,150.72L240.11,149.42L242.51,148.60L244.91,152.99L247.30,154.94L249.70,150.07L252.10,151.25L254.49,145.39L256.89,145.28L259.29,138.59L261.68,128.97L264.08,131.82L266.48,146.61L268.87,148.88L271.27,151.20L273.67,154.16L276.06,159.43L278.46,157.29L280.85,157.96L283.25,155.30L285.65,156.12L288.04,156.25L290.44,145.30L292.84,149.32L295.23,149.75L297.63,156.80L300.03,154.66L302.42,158.92L304.82,159.14L307.22,155.64L309.61,155.99L312.01,152.73L314.41,151.47L316.80,148.15L319.20,145.48L321.59,147.89L323.99,152.31L326.39,150.82L328.78,152.85L331.18,158.08L333.58,159.10L335.97,156.65L338.37,151.22L340.77,154.51L343.16,150.48L345.56,121.70L347.96,129.06L350.35,140.22L352.75,131.82L355.15,138.96L357.54,149.69L359.94,148.83L362.33,149.54L364.73,145.94L367.13,142.16L369.52,146.79L371.92,143.43L374.32,137.49L376.71,134.65L379.11,136.63L381.51,143.64L383.90,138.74L386.30,141.46L388.70,140.15L391.09,143.22L393.49,141.02L395.89,136.44L398.28,132.07L400.68,124.59L403.07,117.37L405.47,125.35L407.87,128.72L410.26,136.36L412.66,156.04L415.06,159.01L417.45,158.60L419.85,156.86L422.25,149.31L424.64,146.42L427.04,137.55L429.44,138.32L431.83,126.69L434.23,125.77L436.63,126.22L439.02,134.27L441.42,134.98L443.81,129.47L446.21,122.33L448.61,110.23L451.00,97.49L453.40,91.57L455.80,82.31L458.19,90.78L460.59,89.88L462.99,91.16L465.38,84.89L467.78,75.61L470.18,77.62L472.57,80.56L474.97,74.57L477.37,70.11L479.76,68.56L482.16,66.40L484.56,61.40L486.95,61.16L489.35,42.44L491.74,65.59L494.14,68.72L496.54,62.94L498.93,67.51L501.33,72.87L503.73,79.00L506.12,79.95L508.52,75.05L510.92,70.70L513.31,64.87L515.71,61.16L518.11,56.61L520.50,54.88L522.90,60.52L525.30,61.85L527.69,61.93L530.09,75.03L532.48,68.59L534.88,70.81L537.28,70.41L539.67,70.16L542.07,60.14L544.47,58.87L546.86,45.85L549.26,56.00L551.66,60.97L554.05,71.15L556.45,72.72M561.24,71.85L563.64,73.08L566.04,64.98L568.43,61.29L570.83,57.51L573.22,57.10L575.62,58.32L578.02,51.67L580.41,56.39L582.81,60.17L585.21,61.86L587.60,60.69L590.00,61.58" class="national-line"/><circle cx="46" cy="162.22217180883243" r="4" class="national-point"/><circle cx="590" cy="61.57565727255533" r="4" class="national-point"/></svg>
+    <figcaption>Source: <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland monthly activity</a>. Summed attendances and over-four-hour counts across reporting sites, including emergency departments and minor injuries units; not an average of hospital percentages. One month with incomplete duration reporting is omitted. These figures measure total time in A&amp;E, not time to first treatment.</figcaption>
+  </figure>
   <section class="article-copy" id="explore">
-    <p class="feature-kicker">01 / The monthly picture</p>
-    <h2>Nearly nineteen years of A&E visits.</h2>
-    <p>The starting point for The Data Lab’s competition is monthly A&amp;E activity data. The explorer below uses published Public Health Scotland monthly data for July 2007 to June 2026. Choose a hospital and month to see how its visit durations are distributed. Every dot represents one recorded attendance. Within each hospital, dots stay the same size as you move between months, so changes in attendance are visible. Smaller hospitals use larger dots for readability; switch to a common scale to compare hospitals directly.</p>
-    <p>The colours distinguish four duration bands, where detailed reporting is available. A dot’s colour represents total time in A&amp;E, from arrival to admission, transfer or discharge. The monthly chart shows the final distribution of visits, rather than a snapshot of a waiting room. These dots are anonymous attendance counts, not identifiable patient records; one person can attend more than once. Move through the months or switch to the map to compare hospitals.</p>
+    <p class="feature-kicker">02 / One hospital · monthly data</p>
+    <h2>Look closer. Choose a hospital.</h2>
+    <p>National figures bring very different departments together. What happens if we look at the attendances in one hospital, month by month? Start with Glasgow Royal Infirmary, or choose another site and date below.</p>
+    <p>Every dot represents one recorded attendance. Its colour tells you how long the whole visit lasted. Dot size stays fixed within a hospital as you move through time, so changes in volume are visible. Use the common scale to compare different hospitals directly, or the Scotland map to see how the over-four-hour share varies geographically.</p>
+    <p>These are anonymous counts, not individual patient records: one person may attend more than once. Where detailed duration bands are unavailable, the explorer shows the available split.</p>
   </section>
   <details class="article-explore" open>
-    <summary>Explore Scotland’s A&amp;E data</summary>
+    <summary>Explore monthly hospital data</summary>
     <p id="nationalStatus" class="national-status" role="status">Loading the national dataset…</p>
-    <noscript><p>The interactive explorer requires JavaScript. The Glasgow article figures above remain available.</p></noscript>
+    <noscript><p>The interactive explorer requires JavaScript. The national and Glasgow figures in the article remain available.</p></noscript>
 <section class="explorer" id="nationalExplorer" aria-label="A&E data explorer" hidden>
 <div class="toolbar"><div class="tabs"><button id="roomTab" aria-pressed="true">Hospital trends</button><button id="mapTab" aria-pressed="false">Scotland map</button></div><label class="filter">Departments <select id="filter"><option value="all">All departments</option><option value="Type 1">Emergency departments</option><option value="Type 3">Minor injuries units</option></select></label></div>
 <div class="timeline"><div class="scrubber"><label for="month" id="date"></label><input id="month" type="range" min="0" step="1" aria-label="Month"><div class="ends"><span>Jul 2007</span><span>Jun 2026</span></div></div></div>
@@ -75,16 +94,16 @@
 </div>
 </section>
   </details>
-  <section class="article-copy">
-    <p class="feature-kicker">02 / From a month to a week</p>
-    <h2>1,722 visits. 1,722 interruptions.</h2>
-    <p>Public Health Scotland also publishes higher-resolution weekly activity data. To look more closely at the monthly figures, take Glasgow Royal Infirmary in June 2026: 7,407 visits were recorded that month, and 47.5% lasted over four hours. In the first week of June, Monday 1 to Sunday 7, there were 1,722 visits, of which 44.3% lasted over four hours. The other 55.7% were completed within four hours. Both groups represent people whose lives are affected by the care they receive.</p>
+  <section class="article-copy" id="weekly">
+    <p class="feature-kicker">03 / One week · Glasgow Royal Infirmary</p>
+    <h2>From a month to a week.</h2>
+    <p>For the next step, we’ll use one particular hospital and month, regardless of the selection above. Public Health Scotland also publishes weekly activity data. At Glasgow Royal Infirmary in June 2026, 7,407 visits were recorded that month, and 47.5% lasted over four hours. In the first week of June, Monday 1 to Sunday 7, there were 1,722 visits, of which 44.3% lasted over four hours. The other 55.7% were completed within four hours. Both groups represent people whose lives are affected by the care they receive.</p>
   </section>
   <figure class="article-chart" aria-labelledby="weekly-chart-title">
     <h3 id="weekly-chart-title">How long did visits last?</h3>
     <p class="chart-subtitle">Glasgow Royal Infirmary · week ending 7 June 2026</p>
     <canvas class="population-field" width="1200" height="620" data-duration-counts="959,559,189,15" role="img" aria-label="All 1,722 recorded visits: 959 up to four hours, 559 over four to eight hours, 189 over eight to twelve hours, 15 over twelve hours"><p>The counts and percentages for each duration band are listed below.</p></canvas>
-    <p class="duration-caption">1,722 dots, one for every recorded attendance. The duration colours match the monthly graphic. The dot size adapts to the number of visits, so the chart is not a fixed-scale area comparison.</p>
+    <p class="duration-caption">1,722 dots, one for every recorded attendance. The duration colours match the monthly graphic. The weekly view uses its own dot scale to make the individual visits easier to see.</p>
     <div class="chart-rows">
       <div><i style="background:var(--duration-0)"></i><span>4 hours or less</span><strong>959</strong><span>55.7%</span></div>
       <div><i style="background:var(--duration-1)"></i><span>Over 4–8 hours</span><strong>559</strong><span>32.5%</span></div>
@@ -93,34 +112,144 @@
     </div>
     <figcaption>Source: <a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a>. Percentages rounded independently. These are total visit durations, not waits to first treatment.</figcaption>
   </figure>
-  <div class="article-copy">
-    <p>Monthly and weekly figures give us the final distribution. What they cannot show is how that distribution came to be. In the simulation, each dot starts green when a person arrives. It changes colour only when the visit passes four, eight or twelve hours, and keeps its final colour when the person leaves. When a visit ends, its individual dot moves into the growing collection of completed visits. Nothing is sampled or discarded: the final scene contains all 1,722 visits, in the same duration colours as the monthly and weekly graphics above.</p>
-    <p>The simulation matches the weekly totals and duration bands. Other open data inform age, arrival patterns and destinations, but the timing of individual visits and the people’s lives are fictional.</p>
+  <section class="article-copy" id="people">
+    <p class="feature-kicker">04 / The people · an interactive reconstruction</p>
+    <h2>What happened during those 1,722 visits?</h2>
+    <p>We know the final distribution, but not the people or the sequence of events that produced it. To explore what those numbers might mean, we have constructed a fictional week in A&amp;E, using the published weekly counts and other open data to inform the characteristics of the visits.</p>
+    <p>This is a simulation, not a record of real patients. Its 1,722 visits match the published duration bands exactly; the arrival and departure times, care phases and personal stories are fictional.</p>
+    <p>In the reconstruction below, each patient arrives as a green mark. If their visit passes four, eight or twelve hours, the mark changes colour. When the visit ends, its final colour is retained in the growing population. At the end of the week, the same distribution you saw above is made up of the individual visits you have followed.</p>
+    <p><strong>Begin with one of the three featured people below, or explore the whole week.</strong> The featured stories let you experience time at the patient’s pace or choose to speed it up. There are other fictional lives to discover among the dots, too.</p>
+    <noscript><p>The interactive reconstruction requires JavaScript; the published weekly figures above remain available.</p></noscript>
+  </section>
+  <div class="ward-page article-ward" aria-label="Interactive reconstruction of the Glasgow week">
+<section class="ward-experience" id="replay" aria-label="A&E simulation">
+  <section class="ward-stories" aria-labelledby="storiesTitle">
+    <div class="chapter-label">Three fictional lives</div>
+    <h2 id="storiesTitle">Choose a person to follow.</h2>
+    <p>Open a story to meet Jean, Aisha or Davie before they arrive. Follow their visit at the hospital clock’s pace, or choose to accelerate time. You can also explore the whole week using the controls below.</p>
+    <div id="storyChoices" class="story-actions"></div>
+  </section>
+  <div class="ward-controls">
+    <div class="ward-time"><time id="clockTime"></time><span id="clockDate"></span></div>
+    <div class="play-controls">
+      <button id="wardPlay" class="primary ward-play" type="button">Play</button>
+      <button id="wardRestart" type="button">Restart</button>
+      <label for="wardSpeed">Speed</label>
+      <select id="wardSpeed">
+        <option value="1">1× · 1 s real = 1 s in A&amp;E</option>
+        <option value="60">60× · 1 s real = 1 min in A&amp;E</option>
+        <option value="300" selected>300× · 1 s real = 5 min in A&amp;E</option>
+        <option value="900">900× · 1 s real = 15 min in A&amp;E</option>
+        <option value="3600">3,600× · 1 s real = 1 h in A&amp;E</option>
+      </select>
+    </div>
+    <div class="ward-scrub">
+      <label class="visually-hidden" for="wardSlider">Simulation time</label>
+      <input type="range" id="wardSlider" min="0" step="1">
+      <div class="ends"><span>Mon 1 Jun</span><span>Sun 7 Jun</span><span>Final departures</span></div>
+    </div>
   </div>
-  <figure class="feature-image feature-cover">
-    <img src="story-images/jean-home.webp" alt="Illustration of Jean sitting by her kitchen window, with a crossword and family photographs" width="959" height="540" fetchpriority="high">
-    <figcaption>Jean is a fictional character. The numbers behind her A&amp;E visit are based on published NHS statistics.</figcaption>
-  </figure>
-  <div class="article-copy">
-    <p class="lead-paragraph">Jean lives alone. Her daughter Morag has been trying to persuade her to get a personal alarm, but Jean has managed perfectly well on her own for years. On Monday morning, she falls in the kitchen and cannot get up.</p>
-    <p>By the time she leaves A&amp;E nearly seven hours later, her daughter has missed a day of work, her house keys are in someone else’s hands, and Jean is wondering whether she will be able to return to the home she has lived in for decades.</p>
-    <p>In the statistics, Jean is a visit. A row in an aggregate count of attendances. A duration in one of four time bands.</p>
-    <p>But the statistic tells us nothing about what Jean stands to lose, or the other people whose day changes because of her fall. Improving the statistic matters because of the lives it represents.</p>
+  <div class="replay-explanation">
+    <h2>Explore the week</h2>
+    <p>Press Play or move the time slider to see the department change. Select any patient mark to explore a visit. The clock and all individual pathways are simulated.</p>
+    <div class="duration-key" aria-label="Elapsed or final time in A&E">
+      <span><i data-duration-band="0" aria-hidden="true"></i> 4 hours or less</span>
+      <span><i data-duration-band="1" aria-hidden="true"></i> Over 4 to 8 hours</span>
+      <span><i data-duration-band="2" aria-hidden="true"></i> Over 8 to 12 hours</span>
+      <span><i data-duration-band="3" aria-hidden="true"></i> Over 12 hours</span>
+    </div>
+    <div class="patient-key"><span class="patient-symbol" aria-hidden="true"></span><span><strong>One mark = one patient's visit.</strong> Select any patient to see their details. Some have a little more of their life to share.</span></div>
+  </div>
+  <div class="ward-totals population-equation" aria-label="Visit accounting">
+    <div><strong id="visitsSoFar">0</strong><span>arrivals</span></div><span class="equation-sign" aria-hidden="true">=</span>
+    <div><strong id="visitsActive">0</strong><span>still in A&amp;E</span></div><span class="equation-sign" aria-hidden="true">+</span>
+    <div><strong id="visitsDeparted">0</strong><span>completed</span></div>
+    <p id="cohortStatus"></p>
+  </div>
+  <div class="ward-layout patient-flow">
+    <div class="ward-floor" aria-label="Visits by stage"><h3 class="flow-section-label">Currently in A&amp;E</h3>
+      <section class="ward-zone arrival-zone" aria-labelledby="arrivalTitle"><header><h2 id="arrivalTitle">Reception</h2><span id="arrivalCount"></span></header><div class="zone-people" id="arrivalZone"></div><p class="zone-empty" id="arrivalEmpty">Reception is quiet</p></section>
+      <section class="ward-zone wait-zone" aria-labelledby="waitTitle"><header><h2 id="waitTitle">Waiting room</h2><span id="waitCount"></span></header><div class="zone-people" id="waitZone"></div><p class="zone-empty" id="waitEmpty">No one waiting</p></section>
+      <section class="ward-zone treatment-zone" aria-labelledby="treatmentTitle"><header><h2 id="treatmentTitle">In care</h2><span id="treatmentCount"></span></header><div class="zone-people" id="treatmentZone"></div><p class="zone-empty" id="treatmentEmpty">No one in care</p></section>
+      
+    </div>
+
+    <div class="departure-connector" aria-hidden="true"><span>↓</span><div><strong>Visit ends</strong><small>Arrival to admission, transfer or discharge</small></div></div>
+  <section class="ward-zone completed-population" aria-labelledby="exitTitle">
+    <header><h2 id="exitTitle">The people behind the statistics</h2><span id="exitCount"></span></header>
+    <p id="completedDotCaption" class="duration-caption">As people leave, their dots collect here. The view zooms out as the population grows.</p>
+    <div id="exitZone"><canvas id="completedDots" class="population-field selectable-population" width="1200" height="620" tabindex="0" aria-label="Completed visits. Tap a dot or use the arrow keys to select a visit." aria-describedby="completedDotCaption"><p>Use the visit number field below to select a completed visit.</p></canvas></div>
+    <p class="zone-empty" id="exitEmpty">No completed visits yet.</p>
+    <div class="population-selection">
+      <label for="completedVisitNumber">Find a completed visit by number</label>
+      <div><input id="completedVisitNumber" type="number" inputmode="numeric" min="1" max="1722" step="1" placeholder="Visit number"><button id="findCompletedVisit" type="button">Find visit</button></div>
+      <p id="completedSelection" role="status" class="duration-caption"></p>
+    </div>
+  </section>
+    <aside class="ward-person" aria-labelledby="visitTitle">
+      <h2 id="visitTitle" tabindex="-1">Follow a visit</h2>
+      <p id="visitPrompt">Select anyone in the replay or the completed population. Every mark can be explored, and there are no clues to which patients have a story.</p>
+      <div id="visitDetails" hidden>
+        <p id="visitStage" class="visit-stage"></p>
+        <p id="visitDurationBand" hidden></p>
+        <p id="visitGlimpse" class="story-scenes" hidden></p>
+        <div id="visitStory" hidden>
+          <div class="story-actions">
+            <button id="storyNext" class="story-dialog-action" type="button">Next scene</button>
+            <button id="storyFinish" class="story-dialog-action" type="button" aria-haspopup="dialog" hidden>After leaving A&amp;E</button>
+          </div>
+          <p id="storyElapsed" class="story-elapsed" hidden></p>
+          <div id="storySceneLinks" class="story-actions story-scene-links" aria-label="Earlier accounts" role="group"></div>
+        </div>
+        <dl id="visitFacts"></dl>
+        <ol id="visitPath" class="visit-path"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="ward-results" aria-labelledby="resultsTitle">
+  <header class="results-heading">
+    <div><h2 id="resultsTitle">The visits so far</h2><p id="resultsScope">Every completed visit is retained in the population above. These statistics describe that same group of people.</p></div>
+    <div class="results-number"><strong id="resultsCount">0</strong><span> completed visits</span></div>
+  </header>
+  <div class="results-body">
+    <div><h3>Time in A&amp;E · completed visits</h3>
+      <div id="durationBands"></div>
+    </div>
+    <dl class="results-measures">
+      <div><dt>Simulated median time in A&amp;E</dt><dd id="medianStay">—</dd></div>
+    </dl>
+  </div>
+  <section class="ward-flow" aria-labelledby="flowTitle">
+    <h3 id="flowTitle">Arrivals by hour</h3>
+    <p>Each bar represents an hour, with a shared scale across all seven days. The bars grow as people arrive.</p>
+    <div id="flowChart" aria-hidden="true"></div>
+    <p id="flowTotals"></p>
+    <details class="flow-daily">
+      <summary>Daily totals</summary>
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">Arrivals</th></tr></thead>
+        <tbody id="flowDailyRows"></tbody>
+      </table>
+    </details>
+  </section>
+  <details class="results-breakdown">
+    <summary>See who came and where they went</summary>
+    <p>Age, sex, area deprivation, referral and destination describe the fictional visits completed so far. Deprivation is an area measure, from 1 (most deprived) to 5 (least deprived).</p>
+    <div id="completedBreakdowns"></div>
+  </details>
+</section>
+<details class="ward-source" id="simulation-method">
+  <summary>About this simulation</summary>
+  <p>All 1,722 encounters are fictional. Their total time in A&amp;E matches the week’s four published duration bands. Arrival timing, age, referral and discharge use June profiles. Sex and area deprivation use the board’s joint June distribution by age. Individual timings and the estimated median total time in A&amp;E are from the simulation, not directly reported statistics. Published duration bands measure the whole visit, not time spent waiting for treatment. The illustrated reception, waiting and care phases are fictional; the data do not establish how long patients actually spent in each phase. Visits already underway before 1 June are outside this replay. People who arrived during the week can still leave after Sunday.</p>
+  <p><a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland weekly activity</a> · <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland monthly profiles</a></p>
+</details>
   </div>
   <blockquote class="article-pull">A four-hour visit is a data point.<br> It is also four hours of someone’s life.</blockquote>
-  <section class="article-stories" aria-labelledby="meet-heading">
-    <div class="article-copy"><p class="feature-kicker">03 / The people</p><h2 id="meet-heading">Before they became a statistic.</h2><p>Choose a person to follow through the simulated department. Their lives are fictional; the week they inhabit is based on real recorded activity.</p></div>
-    <div class="article-story-grid">
-      <a href="ward.html?person=49#storiesTitle"><img src="story-images/jean-home.webp" alt="Jean with her crossword" width="959" height="540" loading="lazy"><span><strong>Jean McBride</strong><small>Will she still be able to live on her own?</small></span></a>
-      <a href="ward.html?person=850#storiesTitle"><img src="story-images/aisha-home.webp" alt="Aisha and her son with a dinosaur drawing" width="959" height="540" loading="lazy"><span><strong>Aisha Khan</strong><small>Timely care gets her home for her son's birthday.</small></span></a>
-      <a href="ward.html?person=320#storiesTitle"><img src="story-images/davie-van.webp" alt="Davie photographing his lunch in his van" width="959" height="540" loading="lazy"><span><strong>Davie Ross</strong><small>Sixteen hours in A&amp;E, and no idea when he can work again.</small></span></a>
-    </div>
-    <div class="article-copy"><a class="article-button" href="ward.html">Experience the week in A&amp;E <span aria-hidden="true">→</span></a></div>
-  </section>
   <section class="article-copy">
-    <p class="feature-kicker">04 / Why it matters</p>
+    <p class="feature-kicker">05 / Why it matters</p>
     <h2>Better numbers should mean better lives.</h2>
-    <p>For those of us working with data, the act of aggregation can distance us from the people we are trying to understand. This project is an experiment in bringing that perspective back into our analysis.</p>
+    <p>We began with the national picture, narrowed it to a hospital and a week, and finally followed individual lives. The completed population returns us to the statistics — each dot still represents a visit. Short visits can mean a return to ordinary life; long visits can disrupt work, family and independence.</p><p>For those of us working with data, aggregation can distance us from the people we are trying to understand. Better numbers matter because of what they can mean for those people.</p>
     <p>The same principles apply beyond healthcare: careful use of open data, transparent assumptions, and a focus on what the results mean in the real world.</p>
     <p>That is what we want to demonstrate at Calton Works, whether we are working with renewable energy data or exploring a completely different subject.</p>
   </section>
@@ -133,14 +262,68 @@
 </article>
 <footer class="publication-footer"><a class="publication-brand" href="https://caltonworks.com">Calton Works</a><span>Data, software and technology.</span></footer>
 </main>
+<dialog id="storyOpening" class="story-dialog" aria-labelledby="storyOpeningTitle">
+  <header class="story-dialog-header">
+    <h2 id="storyOpeningTitle" tabindex="-1" autofocus></h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </header>
+  <img id="storyOpeningImage" class="story-image" width="959" height="540" decoding="async" hidden>
+  <p id="storyOpeningText" class="story-scenes"></p>
+  <button id="storyBegin" class="story-dialog-action" type="button">Arrive at A&amp;E</button>
+  <p class="story-source-note">You will follow the hospital clock. Time is paused for reading; between accounts you can let it pass at real speed, accelerate it, or explicitly skip ahead.</p>
+</dialog>
+<dialog id="storyScene" class="story-dialog" aria-labelledby="storySceneTitle">
+  <header class="story-dialog-header">
+    <h2 id="storySceneTitle" tabindex="-1" autofocus></h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </header>
+  <section class="story-clock-panel" aria-label="Story time controls">
+    <div class="story-clock-readouts">
+      <div><span class="story-clock-label">Hospital time</span><time id="storyClockTime">—</time><small id="storyClockDate"></small></div>
+      <div><span class="story-clock-label">Time in A&amp;E</span><strong id="storyHospitalElapsed">—</strong><small id="storyCurrentStage"></small></div>
+    </div>
+    <div class="story-clock-state"><span id="storyClockMode"></span><span id="storyWaitComparison"></span></div>
+    <div class="story-clock-controls">
+      <label for="storySpeed">Speed of time
+        <select id="storySpeed">
+          <option value="1">1× · real time</option>
+          <option value="10">10× · 1 s = 10 s</option>
+          <option value="60">60× · 1 s = 1 min</option>
+          <option value="300">300× · 1 s = 5 min</option>
+          <option value="900">900× · 1 s = 15 min</option>
+          <option value="3600">3,600× · 1 s = 1 hour</option>
+        </select>
+      </label>
+      <button id="storyContinue" class="story-dialog-action" type="button">Let time pass</button>
+      <button id="storySkip" type="button">Skip to next account</button>
+    </div>
+    <p id="storyPassage" class="story-passage" role="status" hidden></p>
+    <p class="story-clock-note">The clock stops for reading. The next account appears when its moment arrives; the clock does not promise when.</p>
+  </section>
+  <p id="storyAccountTime" class="story-account-time"></p>
+  <img id="storySceneImage" class="story-image" width="959" height="540" decoding="async" hidden>
+  <p id="storyScenes" class="story-scenes"></p>
+
+</dialog>
+<dialog id="storyConclusion" class="story-dialog" aria-labelledby="storyConclusionTitle">
+  <header class="story-dialog-header">
+    <h2 id="storyConclusionTitle" tabindex="-1" autofocus></h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </header>
+  <p id="storyFollowUpTime" class="story-account-time"></p>
+  <p id="storyFinalPassage" class="story-passage" hidden></p>
+  <p id="storyAfter" class="story-scenes"></p>
+  <img id="storyEndingImage" class="story-image" width="960" height="540" decoding="async" hidden>
+  <section class="story-week" aria-labelledby="storyWeekTitle">
+    <h3 id="storyWeekTitle">Glasgow Royal Infirmary · 1–7 June 2026</h3>
+    <p id="storyPlacement"></p>
+    <table class="story-comparison">
+      <thead><tr><th scope="col">Total time in A&amp;E</th><th scope="col">Recorded visits</th><th scope="col">Share</th></tr></thead>
+      <tbody id="storyPublishedBands"></tbody>
+    </table>
+  </section>
+  <p class="story-source-note">The story and individual timings are fictional. The table uses published weekly figures for total time from arrival to admission, transfer or discharge. <a href="https://www.opendata.nhs.scot/dataset/0d57311a-db66-4eaa-bd6d-cc622b6cbdfa/resource/a5f7ca94-c810-41b5-a7c9-25c18d43e5a4/download/weekly_ae_activity_20261122.csv">Public Health Scotland weekly data (CSV)</a>.</p>
+  <p><strong>Each number is a person.</strong></p>
+</dialog>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
