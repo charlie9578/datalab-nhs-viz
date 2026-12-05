@@ -390,3 +390,43 @@
 /* Patient voices are short first-person accounts, not single dense paragraphs. */
 .article-replay .story-dialog .story-scenes { white-space:pre-line; }
 .article-replay .ward-page #visitGlimpse { font:400 1.13rem/1.65 Georgia,serif; white-space:pre-line; }
+
+/* Featured journeys: a hospital clock, not an invisible narrative fast-forward. */
+.article-replay #storyScene { width:min(740px,calc(100% - 20px)); }
+.article-replay .story-clock-panel {
+  border-block:1px solid #c4cec4; padding:12px 0; margin:0 0 18px;
+  background:#faf9f6; font:400 .83rem/1.4 system-ui,sans-serif;
+}
+.story-clock-readouts { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+.story-clock-readouts > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.story-clock-label { font-size:.72rem; font-weight:650; color:#53605a; letter-spacing:.03em; }
+.story-clock-readouts time,.story-clock-readouts strong {
+  font:400 clamp(1.6rem,5vw,2.6rem)/1.12 Georgia,serif;
+  font-variant-numeric:tabular-nums; letter-spacing:-.045em; color:#202825;
+}
+.story-clock-readouts small { font-size:.75rem; color:#53605a; }
+.story-clock-state { display:flex; flex-wrap:wrap; gap:4px 12px; margin:12px 0; align-items:baseline; }
+#storyClockMode { font-weight:650; color:#326358; }
+#storyClockMode[data-accelerated="true"] { color:#8e513d; }
+#storyWaitComparison { color:#53605a; font-size:.76rem; font-variant-numeric:tabular-nums; }
+.story-clock-controls { display:flex; flex-wrap:wrap; align-items:end; gap:8px; }
+.story-clock-controls label { display:flex; flex-direction:column; flex:1 1 160px; gap:4px; font-size:.73rem; color:#53605a; }
+.article-replay .story-clock-controls select {
+  background:#faf9f6; color:#202825; border:1px solid #bfcac2; border-radius:3px;
+  font:500 .83rem system-ui,sans-serif; padding:10px; min-height:42px; width:100%;
+}
+.article-replay .story-clock-controls button { min-height:42px; padding:9px 12px; font-size:.83rem; }
+.article-replay .story-clock-controls #storyContinue { flex:1 1 auto; }
+.article-replay .story-clock-controls #storySkip { color:#53605a; }
+.story-clock-note { margin:9px 0 0; color:#53605a; font-size:.76rem; }
+.story-passage { border-left:2px solid #326358; padding:7px 10px; margin:12px 0; font:500 .82rem/1.45 system-ui,sans-serif; color:#326358; }
+.story-account-time { margin:0 0 9px; color:#53605a; font:650 .77rem/1.4 system-ui,sans-serif; }
+@media(max-width:540px) {
+  .article-replay #storyScene { padding:16px; }
+  .story-clock-readouts { gap:10px; }
+  .story-clock-readouts time,.story-clock-readouts strong { font-size:clamp(1.3rem,4.9vw,1.9rem); }
+  .story-clock-controls label { flex-basis:100%; }
+  .article-replay .story-clock-controls #storyContinue { flex:1 1 42%; }
+  .article-replay .story-clock-controls #storySkip { flex:1 1 42%; }
+  .story-clock-state { flex-direction:column; gap:3px; }
+}
