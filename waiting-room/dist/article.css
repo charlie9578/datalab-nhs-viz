@@ -269,3 +269,60 @@
   .article-replay .ward-page .flow-day>span { grid-column:1; grid-row:1; margin:0; text-align:left; }
   .article-replay .ward-page .flow-hours { grid-column:2; grid-row:1; height:42px; }
 }
+
+/* One duration vocabulary across the monthly and weekly graphics. */
+:root {
+  --duration-0:#47776b; --duration-1:#b7a36c;
+  --duration-2:#bd755e; --duration-3:#735a89;
+}
+.article-page .explorer,.article-replay .ward-experience,.article-replay .ward-results,.article-replay .story-dialog {
+  --wait-0:var(--duration-0); --wait-4:var(--duration-1);
+  --wait-8:var(--duration-2); --wait-12:var(--duration-3);
+}
+[data-duration-band="0"] { --duration-color:var(--duration-0); }
+[data-duration-band="1"] { --duration-color:var(--duration-1); }
+[data-duration-band="2"] { --duration-color:var(--duration-2); }
+[data-duration-band="3"] { --duration-color:var(--duration-3); }
+.duration-units,.article-page .explorer .room .seats {
+  display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); grid-template-rows:none;
+  gap:clamp(4px,1vw,9px); max-width:650px; padding:11px 0 18px;
+}
+.duration-unit,.article-page .explorer .seat.duration-unit {
+  display:block; width:100%; aspect-ratio:1; max-width:24px; border-radius:50%;
+  background:var(--duration-color); justify-self:center; align-self:center;
+}
+.article-page .explorer .seat.duration-unit.neutral { background:transparent; border:1px solid #cad2ca; }
+.duration-caption { color:#53605a; font:400 .8rem/1.5 system-ui,sans-serif; margin:6px 0 12px; }
+.duration-key { display:flex; flex-wrap:wrap; gap:9px 18px; font:500 .8rem/1.4 system-ui,sans-serif; color:#53605a; }
+.duration-key > span { display:inline-flex; align-items:center; gap:7px; }
+.duration-key i,.duration-swatch { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--duration-color); flex:none; }
+.article-replay .ward-page .ward-zone .ward-figure::before,
+.article-replay .ward-page .ward-zone .ward-figure.has-glimpse::before,
+.article-replay .ward-page .ward-zone .ward-figure[aria-pressed=true]::before {
+  background:var(--duration-color); border:0;
+  transition:background-color .22s ease;
+}
+.article-replay .ward-page .ward-zone .ward-figure.has-glimpse::after {
+  display:block; content:""; position:absolute; inset:auto; top:50%; left:50%;
+  transform:translate(-50%,-50%); width:21px; height:21px; background:transparent;
+  border:1px solid #53605a; border-radius:50%; pointer-events:none;
+}
+.article-replay .ward-page .ward-zone .ward-figure[aria-pressed=true] { outline:2px solid #202825; background:transparent; }
+.article-replay .ward-page .mark-key .profile-mark { width:18px; height:18px; background:radial-gradient(circle,var(--duration-0) 0 4px,transparent 4.5px); border:1px solid #53605a; }
+.article-replay .ward-page .mark-key i { background:var(--duration-color); }
+.article-replay .ward-page .replay-explanation .duration-key { margin:12px 0; }
+.article-replay .ward-page .result-band { grid-template-columns:12px minmax(0,1fr) auto; border-bottom:1px solid var(--line); padding:7px 0; margin:0; }
+.article-replay .ward-page .result-band strong { white-space:nowrap; }
+.article-replay .ward-page .results-body { flex-wrap:wrap; }
+.article-replay .ward-page .results-body > div { min-width:min(100%,320px); }
+.article-replay .ward-page #visitDurationBand { display:flex; align-items:center; gap:8px; color:var(--text); font-size:.85rem; }
+.article-replay .ward-page #visitDurationBand::before { content:""; display:inline-block; width:12px; height:12px; background:var(--duration-color); border-radius:50%; }
+.month-to-week { max-width:680px; margin:40px auto; padding:22px 0; border-block:1px solid var(--rule); }
+.month-to-week p { font:400 1.1rem/1.65 Georgia,serif; margin:0 0 12px; }
+.month-to-week .feature-kicker { font:700 .72rem/1.5 system-ui,sans-serif; }
+@media(max-width:720px) {
+  .duration-units,.article-page .explorer .room .seats { grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px; max-width:340px; }
+  .duration-unit,.article-page .explorer .seat.duration-unit { max-width:17px; }
+  .article-replay .ward-page .duration-key { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .article-replay .ward-page .ward-zone .ward-figure::before { transition:none; } }
