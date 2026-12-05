@@ -154,18 +154,13 @@ function renderSeats(episode, row, value, site, profiles) {
   });
   const bands = distribution?.bands ?? [];
   const total = distribution?.total ?? 0;
-  const allocation = bands.map(({ count }, index) => {
-    const quota = count * seatCount;
-    return { index, seats: Math.floor(quota / total), remainder: quota % total };
-  });
-  if (distribution) {
-    const unassigned = seatCount - allocation.reduce((sum, band) => sum + band.seats, 0);
-    [...allocation].sort((a, b) => b.remainder - a.remainder || b.index - a.index)
-      .slice(0, unassigned).forEach(band => band.seats++);
-  }
-  const styles = allocation.flatMap(({ index, seats }) => Array(seats).fill(bands[index].style));
+  const allocation = window.visitDuration.allocate(bands.map(band => band.count), seatCount);
+  const indices = allocation.flatMap((count, index) => Array(count).fill(index));
   seats.forEach((seat, index) => {
-    seat.className = "seat " + (styles[index] ?? "neutral");
+    const band = indices[index];
+    seat.className = "seat duration-unit " + (bands[band]?.style ?? "neutral");
+    if (band === undefined) seat.removeAttribute("data-duration-band");
+    else seat.dataset.durationBand = String(band);
   });
   el("seatLegend").replaceChildren(...bands.map(({ style, label, count }) => {
     const item = document.createElement("li");
