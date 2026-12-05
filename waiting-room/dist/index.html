@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="experience.css">
 <link rel="stylesheet" href="article.css">
 <script defer src="data.js"></script>
+<script defer src="duration.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body class="article-page">
@@ -25,52 +26,15 @@
     <p class="feature-deck">What happens when we turn nearly two decades of Scotland’s A&amp;E statistics back into people?</p>
     <p class="feature-byline">An interactive study by Calton Works <span>·</span> December 2026</p>
   </header>
-  <figure class="feature-image feature-cover">
-    <img src="story-images/jean-home.webp" alt="Illustration of Jean sitting by her kitchen window, with a crossword and family photographs" width="959" height="540" fetchpriority="high">
-    <figcaption>Jean is a fictional character. The numbers behind her A&amp;E visit are based on published NHS statistics.</figcaption>
-  </figure>
   <div class="article-copy">
-    <p class="lead-paragraph">Jean does the crossword in pen. Her daughter calls on the way to work, usually with a clue she has already solved. Jean gives her the wrong answer on purpose.</p>
-    <p>It is an ordinary morning. Later, a fall will take Jean to A&amp;E. She will hand her daughter the house keys, worry about her cat, and wonder whether she will still be able to live independently.</p>
-    <p>In the statistics, Jean is a visit. A row in an aggregate count of attendances. A duration in one of four time bands.</p>
-    <p>But the statistic tells us nothing about the crossword, the house keys, or the conversation she has with her daughter. Improving the statistic matters because of the life it represents.</p>
+    <p class="lead-paragraph">Every month, Scotland records how many visits were made to its A&amp;E departments and how long those visits lasted. Across nearly nineteen years, those figures tell a story of changing pressures on emergency care.</p>
+    <p>For a data analyst, a visit is a number in a distribution. For the person making it, that time is part of their life. Can we move from the monthly statistics towards the individual experiences they represent?</p>
   </div>
-  <blockquote class="article-pull">A four-hour visit is a data point.<br> It is also four hours of someone’s life.</blockquote>
-  <section class="article-copy">
-    <p class="feature-kicker">01 / One real week</p>
-    <h2>1,722 visits. 1,722 interruptions.</h2>
-    <p>Between Monday 1 June and Sunday 7 June 2026, Glasgow Royal Infirmary recorded 1,722 A&amp;E attendances. More than two in five lasted over four hours, from arrival until admission, transfer or discharge.</p>
-  </section>
-  <figure class="article-chart" aria-labelledby="weekly-chart-title">
-    <h3 id="weekly-chart-title">How long did visits last?</h3>
-    <p class="chart-subtitle">Glasgow Royal Infirmary · week ending 7 June 2026</p>
-    <div class="chart-stacked" aria-hidden="true"><span style="flex:959;background:#47776b"></span><span style="flex:559;background:#b7a36c"></span><span style="flex:189;background:#bd755e"></span><span style="flex:15;background:#735a89"></span></div>
-    <div class="chart-rows">
-      <div><i style="background:#47776b"></i><span>4 hours or less</span><strong>959</strong><span>55.7%</span></div>
-      <div><i style="background:#b7a36c"></i><span>Over 4–8 hours</span><strong>559</strong><span>32.5%</span></div>
-      <div><i style="background:#bd755e"></i><span>Over 8–12 hours</span><strong>189</strong><span>11.0%</span></div>
-      <div><i style="background:#735a89"></i><span>Over 12 hours</span><strong>15</strong><span>0.9%</span></div>
-    </div>
-    <figcaption>Source: <a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a>. Percentages rounded independently. These are total visit durations, not waits to first treatment.</figcaption>
-  </figure>
-  <div class="article-copy">
-    <p>What if, instead of stopping at that chart, we tried to reconstruct the experiences it represents? We can build fictional visits whose combined durations match the observed numbers, using other open data to inform the age mix, arrival patterns and destinations.</p>
-    <p>We cannot know the lives of the actual people from these aggregate data. But we can build a plausible synthetic population, and then tell stories within it.</p>
-  </div>
-  <section class="article-stories" aria-labelledby="meet-heading">
-    <div class="article-copy"><p class="feature-kicker">02 / The people</p><h2 id="meet-heading">Before they became a statistic.</h2><p>Choose a person to follow through the simulated department. Their lives are fictional; the week they inhabit is based on real recorded activity.</p></div>
-    <div class="article-story-grid">
-      <a href="ward.html?person=49#storiesTitle"><img src="story-images/jean-home.webp" alt="Jean with her crossword" width="959" height="540" loading="lazy"><span><strong>Jean McBride</strong><small>Will she still be able to live on her own?</small></span></a>
-      <a href="ward.html?person=850#storiesTitle"><img src="story-images/aisha-home.webp" alt="Aisha and her son with a dinosaur drawing" width="959" height="540" loading="lazy"><span><strong>Aisha Khan</strong><small>A birthday party taking place without her.</small></span></a>
-      <a href="ward.html?person=320#storiesTitle"><img src="story-images/davie-van.webp" alt="Davie photographing his lunch in his van" width="959" height="540" loading="lazy"><span><strong>Davie Ross</strong><small>A working day that ends very differently.</small></span></a>
-    </div>
-    <div class="article-copy"><a class="article-button" href="ward.html">Experience the week in A&amp;E <span aria-hidden="true">→</span></a></div>
-  </section>
   <section class="article-copy" id="explore">
-    <p class="feature-kicker">03 / The national picture</p>
-    <h2>Beyond a single week.</h2>
-    <p>Explore nearly nineteen years of Scottish A&amp;E activity, from July 2007 to June 2026. Choose a hospital and month to see how its visit durations are distributed. The dot chart translates the distribution into 100 representative visits, so the proportions can be read at a glance.</p>
-    <p>Move through the months or switch to the map to compare hospitals. The dots describe the mix of visits over a month, not the number of people waiting at any one moment. The trend shows how the proportion of longer visits has changed over time.</p>
+    <p class="feature-kicker">01 / The monthly picture</p>
+    <h2>Nearly nineteen years of A&E visits.</h2>
+    <p>The starting point for The Data Lab’s competition is monthly A&amp;E activity data. The explorer below uses published Public Health Scotland monthly data for July 2007 to June 2026. Choose a hospital and month to see how its visit durations are distributed. Each dot represents approximately one in every 100 visits.</p>
+    <p>The colours distinguish four duration bands, where detailed reporting is available. A dot’s colour represents total time in A&amp;E, from arrival to admission, transfer or discharge. The monthly chart shows the final distribution of visits, rather than a snapshot of a waiting room. Move through the months or switch to the map to compare hospitals.</p>
   </section>
   <details class="article-explore" open>
     <summary>Explore Scotland’s A&amp;E data</summary>
@@ -89,7 +53,7 @@
 <div class="room">
   <div class="led"><span id="roomDate"></span><strong id="roomShare"></strong><span id="roomTotal"></span></div>
   <h3 class="unit-heading">Out of every 100 visits</h3>
-  <div class="seats" id="seats" aria-hidden="true"></div>
+  <div class="seats duration-units" id="seats" aria-hidden="true"></div>
 </div>
 <div class="room-caption"><ul id="seatLegend" aria-label="Share of visits by time in A&amp;E"></ul><p id="seatCaption"></p></div>
 <figure class="site-trend" style="margin-inline:0">
@@ -111,6 +75,48 @@
 </section>
   </details>
   <section class="article-copy">
+    <p class="feature-kicker">02 / From a month to a week</p>
+    <h2>1,722 visits. 1,722 interruptions.</h2>
+    <p>Public Health Scotland also publishes higher-resolution weekly activity data. To look more closely at the monthly figures, take Glasgow Royal Infirmary in June 2026: 7,407 visits were recorded that month, and 47.5% lasted over four hours. In the first week of June, Monday 1 to Sunday 7, there were 1,722 visits, of which 44.3% lasted over four hours.</p>
+  </section>
+  <figure class="article-chart" aria-labelledby="weekly-chart-title">
+    <h3 id="weekly-chart-title">How long did visits last?</h3>
+    <p class="chart-subtitle">Glasgow Royal Infirmary · week ending 7 June 2026</p>
+    <div class="duration-units" aria-hidden="true"><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="0"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="1"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="2"></span><span class="duration-unit" data-duration-band="3"></span></div>
+    <p class="duration-caption">Out of every 100 visits, using the same colours and scale as the monthly graphic.</p>
+    <div class="chart-rows">
+      <div><i style="background:var(--duration-0)"></i><span>4 hours or less</span><strong>959</strong><span>55.7%</span></div>
+      <div><i style="background:var(--duration-1)"></i><span>Over 4–8 hours</span><strong>559</strong><span>32.5%</span></div>
+      <div><i style="background:var(--duration-2)"></i><span>Over 8–12 hours</span><strong>189</strong><span>11.0%</span></div>
+      <div><i style="background:var(--duration-3)"></i><span>Over 12 hours</span><strong>15</strong><span>0.9%</span></div>
+    </div>
+    <figcaption>Source: <a href="https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland</a>. Percentages rounded independently. These are total visit durations, not waits to first treatment.</figcaption>
+  </figure>
+  <div class="article-copy">
+    <p>Monthly and weekly figures give us the final distribution. What they cannot show is how that distribution came to be. In the simulation, each dot starts green when a person arrives. It changes colour only when the visit passes four, eight or twelve hours, and keeps its final colour when the person leaves. The completed visits accumulate into a 100-dot chart directly comparable to the monthly and weekly graphics above.</p>
+    <p>The simulation matches the weekly totals and duration bands. Other open data inform age, arrival patterns and destinations, but the timing of individual visits and the people’s lives are fictional.</p>
+  </div>
+  <figure class="feature-image feature-cover">
+    <img src="story-images/jean-home.webp" alt="Illustration of Jean sitting by her kitchen window, with a crossword and family photographs" width="959" height="540" fetchpriority="high">
+    <figcaption>Jean is a fictional character. The numbers behind her A&amp;E visit are based on published NHS statistics.</figcaption>
+  </figure>
+  <div class="article-copy">
+    <p class="lead-paragraph">Jean does the crossword in pen. Her daughter calls on the way to work, usually with a clue she has already solved. Jean gives her the wrong answer on purpose.</p>
+    <p>It is an ordinary morning. Later, a fall will take Jean to A&amp;E. She will hand her daughter the house keys, worry about her cat, and wonder whether she will still be able to live independently.</p>
+    <p>In the statistics, Jean is a visit. A row in an aggregate count of attendances. A duration in one of four time bands.</p>
+    <p>But the statistic tells us nothing about the crossword, the house keys, or the conversation she has with her daughter. Improving the statistic matters because of the life it represents.</p>
+  </div>
+  <blockquote class="article-pull">A four-hour visit is a data point.<br> It is also four hours of someone’s life.</blockquote>
+  <section class="article-stories" aria-labelledby="meet-heading">
+    <div class="article-copy"><p class="feature-kicker">03 / The people</p><h2 id="meet-heading">Before they became a statistic.</h2><p>Choose a person to follow through the simulated department. Their lives are fictional; the week they inhabit is based on real recorded activity.</p></div>
+    <div class="article-story-grid">
+      <a href="ward.html?person=49#storiesTitle"><img src="story-images/jean-home.webp" alt="Jean with her crossword" width="959" height="540" loading="lazy"><span><strong>Jean McBride</strong><small>Will she still be able to live on her own?</small></span></a>
+      <a href="ward.html?person=850#storiesTitle"><img src="story-images/aisha-home.webp" alt="Aisha and her son with a dinosaur drawing" width="959" height="540" loading="lazy"><span><strong>Aisha Khan</strong><small>A birthday party taking place without her.</small></span></a>
+      <a href="ward.html?person=320#storiesTitle"><img src="story-images/davie-van.webp" alt="Davie photographing his lunch in his van" width="959" height="540" loading="lazy"><span><strong>Davie Ross</strong><small>A working day that ends very differently.</small></span></a>
+    </div>
+    <div class="article-copy"><a class="article-button" href="ward.html">Experience the week in A&amp;E <span aria-hidden="true">→</span></a></div>
+  </section>
+  <section class="article-copy">
     <p class="feature-kicker">04 / Why it matters</p>
     <h2>Better numbers should mean better lives.</h2>
     <p>For those of us working with data, the act of aggregation can distance us from the people we are trying to understand. This project is an experiment in bringing that perspective back into our analysis.</p>
@@ -119,7 +125,7 @@
   </section>
   <section class="article-copy article-method" id="about">
     <h2>About the analysis</h2>
-    <p>Created for <a href="https://thedatalab.com/data-visualisation-competition/">The Data Lab’s data visualisation competition</a>. The Glasgow simulation matches published weekly visit totals and duration bands exactly. Other characteristics are informed by available aggregate distributions; individual timings, personal details and stories are fictional. Matching the totals is calibration, not proof that individual pathways are representative.</p>
+    <p>Created for <a href="https://thedatalab.com/data-visualisation-competition/">The Data Lab’s data visualisation competition</a>. The monthly explorer is based on Public Health Scotland’s published monthly activity data. The Glasgow simulation uses higher-resolution weekly data and matches published weekly visit totals and duration bands exactly. Other characteristics are informed by available aggregate distributions; individual timings, personal details and stories are fictional. Matching the totals is calibration, not proof that individual pathways are representative.</p>
     <p><a href="https://github.com/charlie9578/datalab-nhs-viz">Read the methodology and source code</a> · <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland monthly data</a> · <a href="https://github.com/martinjc/UK-GeoJSON">Map boundaries</a> · <a href="https://postcodes.io/">Postcode coordinates</a></p>
     <p>Contains Ordnance Survey, Office for National Statistics and National Records of Scotland data © Crown copyright and database right 2016, licensed under the Open Government Licence.</p>
   </section>
