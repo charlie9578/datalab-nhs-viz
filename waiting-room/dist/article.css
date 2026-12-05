@@ -437,3 +437,28 @@
 .article-page .explorer .population-scale select { min-width:0; max-width:100%; font-size:.8rem; }
 .article-page .explorer .population-scale .duration-caption { flex:1 1 100%; margin:0; }
 .article-page .explorer #seats[hidden] { display:none; }
+
+/* The national picture and the reconstruction belong to the same article. */
+.unified-article .national-overview { margin:24px auto 52px; }
+.national-figures { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:14px 0 16px; border-block:1px solid var(--rule); margin:14px 0; }
+.national-figures > div { display:flex; flex-direction:column; gap:4px; }
+.national-figures span { font:500 .8rem/1.4 system-ui,sans-serif; color:var(--ink-muted); }
+.national-figures strong { font:400 clamp(2rem,6vw,3.2rem)/1.08 Georgia,serif; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+.national-overview svg { width:100%; height:auto; display:block; overflow:visible; }
+.national-overview svg text { font:12px system-ui,sans-serif; fill:#53605a; }
+.national-grid { stroke:#d9dfd8; stroke-width:1; vector-effect:non-scaling-stroke; }
+.national-line { fill:none; stroke:#326358; stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.national-point { fill:#326358; stroke:#faf9f6; stroke-width:1; }
+.unified-article .article-ward { margin:24px auto 45px; max-width:1060px; min-width:0; }
+.unified-article .article-ward .ward-experience { padding-top:0; }
+.unified-article .article-ward .ward-source { margin:18px 0 0; }
+.unified-article .ward-page #storyChoices button { background-image:none; min-height:0; }
+.unified-article .ward-page #storyChoices .story-choice-name { font-size:1.3rem; }
+.unified-article .ward-page #storyChoices .story-choice-description { display:block; margin-top:4px; color:#53605a; font:400 .85rem/1.4 system-ui,sans-serif; }
+.unified-article .ward-page #storyChoices button:hover { box-shadow:none; }
+@media(max-width:720px) {
+  .unified-article .article-ward { margin-inline:0; }
+  .unified-article .ward-page #storyChoices { gap:18px; }
+  .unified-article .ward-page #storyChoices button { padding:0 0 9px; }
+  .unified-article .ward-page #storyChoices button img { aspect-ratio:16/9; max-height:200px; object-fit:cover; }
+}
