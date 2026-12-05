@@ -12,6 +12,7 @@
 <script defer src="ward-data.js"></script>
 <script defer src="ward-stories.js"></script>
 <script defer src="ward-glimpses.js"></script>
+<script defer src="duration.js"></script>
 <script defer src="ward.js"></script>
 </head>
 <body class="article-replay">
@@ -21,7 +22,7 @@
   <a class="publication-nav" href="index.html">The waiting room ↗</a>
 </header>
 <main class="ward-page">
-<a class="replay-back" href="index.html">← Back to the article</a>
+<a class="replay-back" href="index.html">← Back to the monthly analysis</a>
 <section class="ward-intro" aria-labelledby="ward-heading">
   <div>
     <div class="chapter-label">02 / Glasgow Royal Infirmary · 1–7 June 2026</div>
@@ -59,8 +60,14 @@
   </div>
   <div class="replay-explanation">
     <h2>Where people are in their visit</h2>
-    <p>Each mark is one simulated visit. As time passes, it moves from reception to waiting, care and departure. Select a mark to read the details of that visit.</p>
-    <div class="mark-key" aria-label="Legend"><span><i aria-hidden="true"></i> Individual visit</span><span><i class="profile-mark" aria-hidden="true"></i> Visit with a personal story or glimpse</span></div>
+    <p>Each dot is one simulated visit. Everyone arrives green. As their total time in A&amp;E passes four, eight and twelve hours, the dot changes colour using the same bands as the monthly data. After departure, its final colour is fixed. Select any dot to follow that visit.</p>
+    <div class="duration-key" aria-label="Elapsed or final time in A&E">
+      <span><i data-duration-band="0" aria-hidden="true"></i> 4 hours or less</span>
+      <span><i data-duration-band="1" aria-hidden="true"></i> Over 4 to 8 hours</span>
+      <span><i data-duration-band="2" aria-hidden="true"></i> Over 8 to 12 hours</span>
+      <span><i data-duration-band="3" aria-hidden="true"></i> Over 12 hours</span>
+    </div>
+    <div class="mark-key"><span><i class="profile-mark" aria-hidden="true"></i> An outer ring identifies a personal story or glimpse, regardless of duration.</span></div>
   </div>
   <div class="ward-layout">
     <div class="ward-floor" aria-label="Visits by stage">
@@ -71,9 +78,10 @@
     </div>
     <aside class="ward-person" aria-labelledby="visitTitle">
       <h2 id="visitTitle" tabindex="-1">Follow a visit</h2>
-      <p id="visitPrompt">Select a mark to follow an individual visit. Outlined marks have a personal story or a glimpse of life outside A&amp;E.</p>
+      <p id="visitPrompt">Select a dot to follow an individual visit. Dots with an outer ring have a personal story or a glimpse of life outside A&amp;E.</p>
       <div id="visitDetails" hidden>
         <p id="visitStage" class="visit-stage"></p>
+        <p id="visitDurationBand" hidden></p>
         <p id="visitGlimpse" class="story-scenes" hidden></p>
         <div id="visitStory" hidden>
           <div class="story-actions">
@@ -92,11 +100,15 @@
 </section>
 <section class="ward-results" aria-labelledby="resultsTitle">
   <header class="results-heading">
-    <div><h2 id="resultsTitle">The visits so far</h2><p id="resultsScope">Statistics appear as people leave A&amp;E.</p></div>
+    <div><h2 id="resultsTitle">The visits so far</h2><p id="resultsScope">As visits end, their final colours build the same 100-dot distribution used in the monthly analysis.</p></div>
     <div class="results-number"><strong id="resultsCount">0</strong><span> completed visits</span></div>
   </header>
   <div class="results-body">
-    <div><h3>Time in A&amp;E</h3><div id="durationBands"></div></div>
+    <div><h3>Time in A&amp;E · completed visits</h3>
+      <p class="duration-caption" id="completedDotCaption">The distribution will appear as visits end.</p>
+      <div class="duration-units" id="completedDots" aria-hidden="true"></div>
+      <div id="durationBands"></div>
+    </div>
     <dl class="results-measures">
       <div><dt>Median time in A&amp;E</dt><dd id="medianStay">—</dd></div>
       <div><dt>Median time in the waiting room</dt><dd id="medianWaiting">—</dd></div>
