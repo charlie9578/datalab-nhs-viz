@@ -59,26 +59,45 @@
     </div>
   </div>
   <div class="replay-explanation">
-    <h2>Where people are in their visit</h2>
-    <p>Each dot is one simulated visit. Everyone arrives green. As their total time in A&amp;E passes four, eight and twelve hours, the dot changes colour using the same bands as the monthly data. After departure, its final colour is fixed and the very same visit joins the growing completed population. Select any dot to follow that visit.</p>
+    <h2>How a visit becomes a statistic</h2>
+    <p>Each mark represents a fictional patient’s visit. As their total time in A&amp;E passes four, eight and twelve hours, the mark changes colour. On departure, it joins the completed population with its final colour. As we zoom out, individual patient marks become dots, but each visit is still there.</p>
     <div class="duration-key" aria-label="Elapsed or final time in A&E">
       <span><i data-duration-band="0" aria-hidden="true"></i> 4 hours or less</span>
       <span><i data-duration-band="1" aria-hidden="true"></i> Over 4 to 8 hours</span>
       <span><i data-duration-band="2" aria-hidden="true"></i> Over 8 to 12 hours</span>
       <span><i data-duration-band="3" aria-hidden="true"></i> Over 12 hours</span>
     </div>
-    <div class="mark-key"><span><i class="profile-mark" aria-hidden="true"></i> An outer ring identifies a personal story or glimpse, regardless of duration.</span></div>
+    <div class="patient-key"><span class="patient-symbol" aria-hidden="true"></span><span><strong>One mark = one patient's visit.</strong> Select any patient to see their details. Some have a little more of their life to share.</span></div>
   </div>
-  <div class="ward-layout">
-    <div class="ward-floor" aria-label="Visits by stage">
+  <div class="ward-totals population-equation" aria-label="Visit accounting">
+    <div><strong id="visitsSoFar">0</strong><span>arrivals</span></div><span class="equation-sign" aria-hidden="true">=</span>
+    <div><strong id="visitsActive">0</strong><span>still in A&amp;E</span></div><span class="equation-sign" aria-hidden="true">+</span>
+    <div><strong id="visitsDeparted">0</strong><span>completed</span></div>
+    <p id="cohortStatus"></p>
+  </div>
+  <div class="ward-layout patient-flow">
+    <div class="ward-floor" aria-label="Visits by stage"><h3 class="flow-section-label">Currently in A&amp;E</h3>
       <section class="ward-zone arrival-zone" aria-labelledby="arrivalTitle"><header><h2 id="arrivalTitle">Reception</h2><span id="arrivalCount"></span></header><div class="zone-people" id="arrivalZone"></div><p class="zone-empty" id="arrivalEmpty">Reception is quiet</p></section>
       <section class="ward-zone wait-zone" aria-labelledby="waitTitle"><header><h2 id="waitTitle">Waiting room</h2><span id="waitCount"></span></header><div class="zone-people" id="waitZone"></div><p class="zone-empty" id="waitEmpty">No one waiting</p></section>
       <section class="ward-zone treatment-zone" aria-labelledby="treatmentTitle"><header><h2 id="treatmentTitle">In care</h2><span id="treatmentCount"></span></header><div class="zone-people" id="treatmentZone"></div><p class="zone-empty" id="treatmentEmpty">No one in care</p></section>
       
     </div>
+
+    <div class="departure-connector" aria-hidden="true"><span>↓</span><div><strong>Visit ends</strong><small>Arrival to admission, transfer or discharge</small></div></div>
+  <section class="ward-zone completed-population" aria-labelledby="exitTitle">
+    <header><h2 id="exitTitle">The people behind the statistics</h2><span id="exitCount"></span></header>
+    <p id="completedDotCaption" class="duration-caption">As people leave, their dots collect here. The view zooms out as the population grows.</p>
+    <div id="exitZone"><canvas id="completedDots" class="population-field selectable-population" width="1200" height="620" tabindex="0" aria-label="Completed visits. Tap a dot or use the arrow keys to select a visit." aria-describedby="completedDotCaption"><p>Use the visit number field below to select a completed visit.</p></canvas></div>
+    <p class="zone-empty" id="exitEmpty">No completed visits yet.</p>
+    <div class="population-selection">
+      <label for="completedVisitNumber">Find a completed visit by number</label>
+      <div><input id="completedVisitNumber" type="number" inputmode="numeric" min="1" max="1722" step="1" placeholder="Visit number"><button id="findCompletedVisit" type="button">Find visit</button></div>
+      <p id="completedSelection" role="status" class="duration-caption"></p>
+    </div>
+  </section>
     <aside class="ward-person" aria-labelledby="visitTitle">
       <h2 id="visitTitle" tabindex="-1">Follow a visit</h2>
-      <p id="visitPrompt">Select a dot to follow an individual visit. Active dots with an outer ring have a personal story or a glimpse of life outside A&amp;E. Completed visits can also be selected in the population below.</p>
+      <p id="visitPrompt">Select anyone in the replay or the completed population. Every mark can be explored, and there are no clues to which patients have a story.</p>
       <div id="visitDetails" hidden>
         <p id="visitStage" class="visit-stage"></p>
         <p id="visitDurationBand" hidden></p>
@@ -96,18 +115,6 @@
       </div>
     </aside>
   </div>
-  <section class="ward-zone completed-population" aria-labelledby="exitTitle">
-    <header><h2 id="exitTitle">Every completed visit</h2><span id="exitCount"></span></header>
-    <p id="completedDotCaption" class="duration-caption">As people leave, their dots collect here. The view zooms out as the population grows.</p>
-    <div id="exitZone"><canvas id="completedDots" class="population-field selectable-population" width="1200" height="620" tabindex="0" aria-label="Completed visits. Tap a dot or use the arrow keys to select a visit." aria-describedby="completedDotCaption"><p>Use the visit number field below to select a completed visit.</p></canvas></div>
-    <p class="zone-empty" id="exitEmpty">No completed visits yet.</p>
-    <div class="population-selection">
-      <label for="completedVisitNumber">Find a completed visit by number</label>
-      <div><input id="completedVisitNumber" type="number" inputmode="numeric" min="1" max="1722" step="1" placeholder="Visit number"><button id="findCompletedVisit" type="button">Find visit</button></div>
-      <p id="completedSelection" role="status" class="duration-caption"></p>
-    </div>
-  </section>
-  <div class="ward-totals"><span><strong id="visitsSoFar">0</strong> arrived</span><span><strong id="visitsDeparted">0</strong> left A&amp;E</span><span id="cohortStatus"></span></div>
 </section>
 <section class="ward-results" aria-labelledby="resultsTitle">
   <header class="results-heading">
