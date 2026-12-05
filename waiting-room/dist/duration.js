@@ -6,12 +6,12 @@
   const colors = Object.freeze(["#47776b", "#b7a36c", "#bd755e", "#735a89", "#aab8b6"]);
   const bandForMinutes = minutes => minutes > 720 ? 3 : minutes > 480 ? 2 : minutes > 240 ? 1 : 0;
 
-  function layout(count, width, height) {
+  function layout(count, width, height, maxPitch = 60) {
     const padding = 12;
     const w = width - 2 * padding, h = height - 2 * padding;
     const columns = Math.max(1, Math.ceil(Math.sqrt(count * w / h)));
     const rows = Math.max(1, Math.ceil(count / columns));
-    const pitch = Math.min(60, w / columns, h / rows);
+    const pitch = Math.min(maxPitch, w / columns, h / rows);
     return { columns, rows, pitch, left: padding, top: padding, radius: pitch * .36 };
   }
 
@@ -110,12 +110,15 @@
       });
     }
     return {
-      set(next, selectedId = null, animate = false) {
+      set(next, selectedId = null, animate = false, referenceCount = null) {
         const oldCount = items.length;
         const previous = positions;
         if (frame !== null) { window.cancelAnimationFrame?.(frame); frame = null; }
         items = next; selection = selectedId;
-        grid = layout(items.length, canvas.width, canvas.height);
+        // Monthly comparisons anchor the grid to a constant reference population.
+        // The weekly replay keeps its existing growing-population zoom.
+        grid = layout(Math.max(items.length, referenceCount ?? 0), canvas.width, canvas.height,
+          referenceCount === null ? 60 : 90);
         const motion = animate && items.length > oldCount && items.length-oldCount <= 12 &&
           typeof window.requestAnimationFrame === "function" &&
           !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
