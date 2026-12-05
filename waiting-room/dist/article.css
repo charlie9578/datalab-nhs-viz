@@ -430,3 +430,10 @@
   .article-replay .story-clock-controls #storySkip { flex:1 1 42%; }
   .story-clock-state { flex-direction:column; gap:3px; }
 }
+
+/* Monthly marks retain the same size and spacing throughout a site's history. */
+.article-page .explorer .population-scale { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin:0 0 8px; }
+.article-page .explorer .population-scale label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.8rem; color:#53605a; }
+.article-page .explorer .population-scale select { min-width:0; max-width:100%; font-size:.8rem; }
+.article-page .explorer .population-scale .duration-caption { flex:1 1 100%; margin:0; }
+.article-page .explorer #seats[hidden] { display:none; }
