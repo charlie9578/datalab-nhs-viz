@@ -155,7 +155,7 @@ function visitTimes(visit) {
 }
 
 function storySceneTime(visit, index) {
-  const times = [...visitTimes(visit), visit.departure + recentExitMinutes];
+  const times = [...visitTimes(visit), stories[visit.id]?.followUpMinute ?? (visit.departure + recentExitMinutes)];
   if (index === 0 || index === 3 || index === storyStages.length) return times[index];
   return Math.floor((times[index] + times[index + 1]) / 2);
 }
@@ -256,6 +256,7 @@ function openStoryConclusion() {
   const patientStay = duration(selected.departure - selected.arrival);
   const total = publishedBands.reduce((sum, count) => sum + count, 0);
   el("storyConclusionTitle").textContent = "After leaving A&E · " + firstName;
+  el("storyFollowUpTime").textContent = timeLabel(storySceneTime(selected, storyStages.length)) + " · outside A&E";
   el("storyFinalPassage").textContent = storyPassage;
   el("storyFinalPassage").hidden = !storyPassage;
   el("storyAfter").textContent = story.after;
@@ -303,6 +304,7 @@ function renderStoryClock() {
   el("storyWaitComparison").textContent = "Since this account: " + elapsedSecondsLabel(storyWaitReal) +
     " of your time · " + elapsedSecondsLabel(simulatedSeconds-storyWaitStart) + " in the simulation";
   el("storyContinue").textContent = storyTransition ? "Pause clock" : storyWaitReal > 0 ? "Resume clock" : "Let time pass";
+  el("storySkip").textContent = minute >= selected.departure ? "Skip to follow-up" : "Skip to next account";
 }
 
 function passageSummary(skipped = 0) {
