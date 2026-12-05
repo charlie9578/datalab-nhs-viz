@@ -1,5 +1,5 @@
 /* Feature layout: readable at phone width, independent of interactive widgets. */
-.article-page,.article-replay { --paper:#faf9f6; --ink:#202825; --ink-muted:#53605a; --accent:#326358; --rule:#d9dfd8; background:var(--paper); color:var(--ink); }
+.article-page,.article-replay { --paper:#faf9f6; --ink:#202825; --ink-muted:#53605a; --accent:#326358; --rule:#d9dfd8; background:var(--paper); color:var(--ink); color-scheme:light; }
 .publication-mast { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px max(20px,calc((100% - 1100px)/2)); border-bottom:1px solid var(--rule); }
 .publication-brand { font:700 1.24rem/1.2 system-ui,sans-serif; letter-spacing:-.045em; color:var(--ink); text-decoration:none; white-space:nowrap; }
 .publication-brand span { font-weight:400; font-size:.78rem; letter-spacing:0; color:var(--ink-muted); }
@@ -43,7 +43,7 @@
 .article-explore { margin:25px auto 55px; max-width:1060px; padding:0; border-block:1px solid var(--rule); }
 .article-explore > summary { padding:16px 0; color:var(--accent); font:650 .96rem/1.4 system-ui,sans-serif; }
 .national-status { color:var(--ink-muted); font-size:.9rem; padding:12px 0; }
-.article-page .explorer { color:var(--text); background:var(--card); margin-bottom:16px; box-shadow:none; }
+.article-page .explorer { color-scheme:dark; color:var(--text); background:var(--card); margin-bottom:16px; box-shadow:none; }
 .article-page .explorer a { color:var(--teal)!important; }
 .article-method { border-top:1px solid var(--rule); padding-top:25px; font:400 .95rem/1.65 system-ui,sans-serif; color:var(--ink-muted); }
 .article-method h2 { font:650 1.15rem/1.4 system-ui,sans-serif; letter-spacing:0; color:var(--ink); }
@@ -53,7 +53,7 @@
 .article-replay .ward-intro h1 { color:var(--ink); }
 .article-replay .ward-intro .ward-note,.article-replay .ward-hero-stat span { color:var(--ink-muted); }
 .article-replay .ward-intro .chapter-label,.article-replay .ward-hero-stat strong { color:var(--accent); }
-.article-replay .ward-experience,.article-replay .ward-results { color:var(--text); }
+.article-replay .ward-experience,.article-replay .ward-results,.article-replay .story-dialog { color-scheme:dark; color:var(--text); }
 .article-replay .ward-source { color:var(--ink-muted); }
 .article-replay .ward-source a { color:var(--accent); }
 .article-replay .site-footer,.article-replay .site-footer strong { color:var(--ink-muted); }
