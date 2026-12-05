@@ -319,6 +319,15 @@ function renderStory(story, step) {
   }
 }
 
+// A time-specific glimpse is revealed only once its moment has occurred.
+// Keeping the timestamp makes it a recollection, not a claim about the current clock.
+function glimpseAt(glimpse, at) {
+  if (!glimpse) return "";
+  if (!Number.isInteger(glimpse.at)) return glimpse.text;
+  if (at < glimpse.at) return glimpse.beforeText || "";
+  return timeLabel(glimpse.at) + "\n\n" + glimpse.text;
+}
+
 function renderVisit() {
   const story = selected && stories[selected.id];
   for (const choice of el("storyChoices").children) {
@@ -340,8 +349,8 @@ function renderVisit() {
   }
   const glimpse = glimpses[selected.id];
   const glimpseText = el("visitGlimpse");
-  glimpseText.hidden = !glimpse;
-  glimpseText.textContent = glimpse?.text ?? "";
+  glimpseText.hidden = !glimpse || step < 0;
+  glimpseText.textContent = step < 0 ? "" : glimpseAt(glimpse, minute);
   renderStory(story, step);
   const facts = [
     ["Age group", selected.age],
