@@ -1,0 +1,38 @@
+/* Three-act editorial additions. Scoped to the article; existing explorer unchanged. */
+.article-page .act-evidence { margin-block:30px 44px; }
+.tail-head,.tail-row { display:grid; grid-template-columns:1.2fr .8fr .8fr .9fr; align-items:center; gap:8px; padding:12px 0; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+.tail-head { font-size:.75rem; font-weight:650; color:var(--ink-muted); }
+.tail-row { font-size:clamp(.78rem,2vw,1rem); }
+.tail-head > :not(:first-child),.tail-row > :not(:first-child) { text-align:right; }
+.tail-row i { display:inline-block; width:.58em; height:.58em; border-radius:50%; margin-right:.45em; }
+.tail-row strong { font:400 clamp(1.35rem,4vw,2.25rem)/1 Georgia,serif; letter-spacing:-.05em; color:var(--accent); }
+.volume-scatter,#act-days { width:100%; height:auto; display:block; overflow:visible; color:var(--ink); font:11px system-ui,sans-serif; }
+.volume-scatter text,#act-days text { fill:var(--ink-muted); }
+.act-grid { stroke:var(--rule); stroke-width:1; }
+.act-axis { stroke:var(--ink-muted); stroke-width:1; }
+.act-point { fill:var(--accent); fill-opacity:.62; stroke:var(--paper); stroke-width:1; }
+.act-point-focus { fill:#9e4e3e; fill-opacity:1; r:6.5; }
+.volume-scatter .act-point-label { fill:var(--ink); font-size:10px; paint-order:stroke; stroke:var(--paper); stroke-width:3px; stroke-linejoin:round; }
+.act-correlation,.act-fixed { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.act-correlation > div,.act-fixed > div { display:flex; flex-direction:column; gap:5px; border-top:1px solid var(--rule); padding:10px 0; }
+.act-correlation strong,.act-fixed strong { color:var(--accent); font:400 clamp(1.6rem,4vw,2.4rem)/1 Georgia,serif; font-variant-numeric:tabular-nums; }
+.act-correlation span,.act-fixed span { color:var(--ink-muted); font-size:.78rem; }
+.act-fixed { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.act-fixed-band,.act-stagebar { display:flex; height:30px; overflow:hidden; border-radius:3px; }
+.act-fixed-band > span { min-width:0; }
+.act-small { color:var(--ink-muted); font-size:.8rem; line-height:1.55; margin:10px 0; }
+.act-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:20px 0; }
+.act-switch button { border:1px solid var(--rule); background:transparent; color:var(--ink); min-height:42px; border-radius:3px; padding:8px; font:600 .83rem/1.4 system-ui,sans-serif; cursor:pointer; }
+.act-switch button[aria-pressed="true"] { background:var(--accent); color:white; border-color:var(--accent); }
+.act-switch button:focus-visible,.act-detail summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+#act-scenario-content h4 { font:650 1rem/1.4 system-ui,sans-serif; color:var(--ink); margin:18px 0 8px; }
+#act-scenario-description,.act-research { font:400 .94rem/1.6 system-ui,sans-serif; color:var(--ink); margin:0 0 12px; }
+.act-stagebar > span { text-align:center; color:white; line-height:30px; font-weight:650; }
+.act-stage-0 { background:#787d79; }.act-stage-1 { background:#326358; }.act-stage-2 { background:#a56e48; }
+.act-stage-key { display:flex; flex-wrap:wrap; gap:8px 14px; font-size:.78rem; margin:8px 0; color:var(--ink-muted); }
+.act-stage-key i { width:9px; height:9px; display:inline-block; margin-right:5px; border-radius:2px; }
+.act-research { border-left:2px solid var(--rule); padding-left:12px; margin-top:18px; }
+.act-detail { margin-top:14px; font-size:.82rem; }.act-detail summary { cursor:pointer; color:var(--accent); }
+.act-table-wrap { overflow-x:auto; }.act-table-wrap table { width:100%; border-collapse:collapse; margin-top:10px; }.act-table-wrap th,.act-table-wrap td { padding:6px 4px; border-bottom:1px solid var(--rule); text-align:left; }.act-table-wrap td { text-align:right; font-variant-numeric:tabular-nums; }
+.article-copy .act-personal { border-left:2px solid var(--accent); padding-left:18px; margin:24px 0; }
+@media(max-width:520px) { .act-fixed { grid-template-columns:repeat(2,minmax(0,1fr)); }.volume-scatter .act-point-label { display:none; }.tail-row i { display:none; } }
