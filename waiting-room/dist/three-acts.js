@@ -288,6 +288,7 @@
     get("act-scenario-description").textContent=s.description;
     get("act-research").innerHTML=s.research;
     get("act-need").textContent=s.need;
+    get("act-queue-example").hidden=key!=="surge";
     const plot=get("act-days"), baseline=167, scale=1.8;
     plot.replaceChildren();
     [0,20,40,60,80].forEach(v=>{

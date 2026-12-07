@@ -53,7 +53,7 @@
   </figure>
 <figure class="article-chart act-evidence" aria-labelledby="long-stays-title">
     <h3 id="long-stays-title">The longest visits have grown fastest</h3>
-    <p class="chart-subtitle">2008 and 2025 · 25 continuously observed comparison site series · Type 1 emergency departments</p>
+    <p class="chart-subtitle">2008 and 2025 · 25 matched comparison site series · Type 1 emergency departments</p>
     <div class="tail-comparison" role="table" aria-label="Share exceeding each duration threshold">
       <div class="tail-head" role="row"><span role="columnheader">Total visit</span><span role="columnheader">2008</span><span role="columnheader">2025</span><span role="columnheader">Change</span></div>
       <div class="tail-row" role="row"><span role="rowheader"><i style="background:var(--duration-1)"></i>Over 4h</span><span role="cell">2.4%</span><span role="cell">34.8%</span><strong role="cell">15×</strong></div>
@@ -166,11 +166,26 @@
       <p id="act-scenario-description">Longer visits are spread fairly evenly. Reduced staffing or treatment capacity could slow throughput even without an increase in attendance volume.</p>
       <p class="act-small">Visits lasting over 8 hours, grouped by the day they began (constructed counts)</p>
       <svg id="act-days" viewBox="0 0 600 205" role="img" aria-label="Constructed daily counts of visits lasting over eight hours"></svg>
+      <div class="act-stage-key"><span><i style="background:var(--duration-2)"></i>Over 8–12h</span><span><i style="background:var(--duration-3)"></i>Over 12h</span></div>
       <p class="act-small" id="act-day-counts"></p>
       <h4>One possible ten-hour visit</h4>
       <div class="act-stagebar" id="act-stagebar" aria-hidden="true"></div>
       <div class="act-stage-key" id="act-stage-key"></div>
       <p class="act-small">The same total duration can be made up of different stages of care. Times and clinical stages here are invented.</p>
+<div id="act-queue-example" class="act-queue-example" hidden>
+        <h4>Why a surge can matter</h4>
+        <p>Suppose capacity is fixed at ten visits per hour. Both of these twelve-hour shifts receive 120 arrivals, but the second has a four-hour surge followed by quieter hours.</p>
+        <svg viewBox="0 0 600 181" role="img" aria-label="Toy queue: steady arrivals have no backlog. Surging arrivals create a peak backlog of twenty people after eight hours, clearing by the end of the shift.">
+          <title>Backlog at the end of each hour</title>
+          <line x1="40" x2="590" y1="142" y2="142" class="act-grid"/><text x="32" y="146" text-anchor="end">0</text><line x1="40" x2="590" y1="91" y2="91" class="act-grid"/><text x="32" y="95" text-anchor="end">10</text><line x1="40" x2="590" y1="40" y2="40" class="act-grid"/><text x="32" y="44" text-anchor="end">20</text>
+          <text x="44" y="158" text-anchor="middle">1</text><text x="178.39999999999998" y="158" text-anchor="middle">4</text><text x="357.59999999999997" y="158" text-anchor="middle">8</text><text x="536.8" y="158" text-anchor="middle">12</text>
+          <text x="40" y="15">People in backlog</text><text x="315" y="178" text-anchor="middle">Hour of shift</text>
+          <polyline points="44,142 88.8,142 133.6,142 178.39999999999998,142 223.2,142 268,142 312.79999999999995,142 357.59999999999997,142 402.4,142 447.2,142 492,142 536.8,142" fill="none" stroke="#326358" stroke-width="2.5" stroke-dasharray="5 3"/><polyline points="44,142 88.8,142 133.6,142 178.39999999999998,142 223.2,116.5 268,91 312.79999999999995,65.5 357.59999999999997,40 402.4,65.5 447.2,91 492,116.5 536.8,142" fill="none" stroke="#9e4e3e" stroke-width="2.5" />
+          <text x="357.59999999999997" y="33" text-anchor="middle">20 people</text>
+        </svg>
+        <div class="act-stage-key"><span><i style="background:#326358"></i>Steady: no backlog</span><span><i style="background:#9e4e3e"></i>Surge: peak 20</span></div>
+        <p class="act-small">Toy hourly flow model: backlog = max(0, previous backlog + arrivals − 10). No priority, service-time variation or initial backlog. It does not predict the observed Glasgow duration bands; it illustrates how a queue can arise with unchanged total demand.</p>
+      </div>
       <p id="act-research" class="act-research"><a href="https://www.bmj.com/content/319/7203/155">Bagust and colleagues (1999)</a> used a stochastic hospital-bed model to show how shortages become more frequent as spare capacity shrinks. This is a mechanism, not an estimated threshold for Glasgow.</p>
       <p class="act-small"><strong>What would we need to know?</strong> <span id="act-need">Staffed treatment spaces, shift-level resources, arrival and care-stage timestamps.</span></p>
     </div>
