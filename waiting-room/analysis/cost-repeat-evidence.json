@@ -1,0 +1,523 @@
+{
+  "cost": {
+    "scope": "same 12 Cost Book board aggregates; excludes Borders and Tayside",
+    "annual": [
+      {
+        "year": 2019,
+        "label": "2019/20",
+        "n": 1459029,
+        "net": 225298765.4,
+        "rate": 154.4169207054829,
+        "gri": {
+          "n": 95068,
+          "net": 16206845,
+          "rate": 170.4763432490428,
+          "row": 497
+        },
+        "source": "https://publichealthscotland.scot/media/19849/costs_d044_2020.xlsx",
+        "sha256": "25a5c5bd1dd99a168f41c7007f840d9a4226c7638187c724f9a3a20741c05e38",
+        "boardRows": [
+          {
+            "board": "SAA20",
+            "name": "NHS Ayrshire & Arran",
+            "row": 478,
+            "attendances": 119346,
+            "net_gbp": 18105859,
+            "rate": 151.70897223199773
+          },
+          {
+            "board": "SFA20",
+            "name": "NHS Fife",
+            "row": 489,
+            "attendances": 94470,
+            "net_gbp": 13878558,
+            "rate": 146.9096856144808
+          },
+          {
+            "board": "SGA20",
+            "name": "NHS Greater Glasgow & Clyde",
+            "row": 494,
+            "attendances": 366723,
+            "net_gbp": 58181882,
+            "rate": 158.65348505547783
+          },
+          {
+            "board": "SHA20",
+            "name": "NHS Highland",
+            "row": 500,
+            "attendances": 107729,
+            "net_gbp": 16627122.639999997,
+            "rate": 154.34212366215223
+          },
+          {
+            "board": "SLA20",
+            "name": "NHS Lanarkshire",
+            "row": 519,
+            "attendances": 211985,
+            "net_gbp": 26444132,
+            "rate": 124.74529801636908
+          },
+          {
+            "board": "SNA20",
+            "name": "NHS Grampian",
+            "row": 523,
+            "attendances": 154112,
+            "net_gbp": 25875171,
+            "rate": 167.89848292151163
+          },
+          {
+            "board": "SRA01",
+            "name": "NHS Orkney",
+            "row": 539,
+            "attendances": 7309,
+            "net_gbp": 2019419.44,
+            "rate": 276.292165822958
+          },
+          {
+            "board": "SSA20",
+            "name": "NHS Lothian",
+            "row": 541,
+            "attendances": 238481,
+            "net_gbp": 37274380,
+            "rate": 156.29916010080467
+          },
+          {
+            "board": "SVA20",
+            "name": "NHS Forth Valley",
+            "row": 548,
+            "attendances": 89779,
+            "net_gbp": 13301468.55,
+            "rate": 148.1579049666403
+          },
+          {
+            "board": "SWA01",
+            "name": "NHS Western Isles",
+            "row": 551,
+            "attendances": 10334,
+            "net_gbp": 2212738.77,
+            "rate": 214.1221956647958
+          },
+          {
+            "board": "SYA20",
+            "name": "NHS Dumfries & Galloway",
+            "row": 555,
+            "attendances": 50928,
+            "net_gbp": 8648178,
+            "rate": 169.8118520263902
+          },
+          {
+            "board": "SZA01",
+            "name": "NHS Shetland",
+            "row": 562,
+            "attendances": 7833,
+            "net_gbp": 2729856,
+            "rate": 348.5070854078897
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "label": "2022/23",
+        "n": 1336259,
+        "net": 323017582.97,
+        "rate": 241.73276510766254,
+        "gri": {
+          "n": 81301,
+          "net": 22337986,
+          "rate": 274.75659585983,
+          "row": 445
+        },
+        "source": "https://publichealthscotland.scot/media/33978/d044-22_23.xlsx",
+        "sha256": "bec8a5ba92eda002f38b4aaaf5f1c27591dcf938687042ac2a148c84a95b5867",
+        "boardRows": [
+          {
+            "board": "SAA20",
+            "name": "NHS Ayrshire & Arran",
+            "row": 431,
+            "attendances": 99548,
+            "net_gbp": 22589008.77,
+            "rate": 226.915746875879
+          },
+          {
+            "board": "SFA20",
+            "name": "NHS Fife",
+            "row": 437,
+            "attendances": 96624,
+            "net_gbp": 24165481,
+            "rate": 250.098122619639
+          },
+          {
+            "board": "SGA20",
+            "name": "NHS Greater Glasgow & Clyde",
+            "row": 442,
+            "attendances": 334599,
+            "net_gbp": 75226464,
+            "rate": 224.825728708095
+          },
+          {
+            "board": "SHA20",
+            "name": "NHS Highland",
+            "row": 448,
+            "attendances": 95646,
+            "net_gbp": 24884935.57,
+            "rate": 260.177483323924
+          },
+          {
+            "board": "SLA20",
+            "name": "NHS Lanarkshire",
+            "row": 466,
+            "attendances": 195700,
+            "net_gbp": 36650862,
+            "rate": 187.280848237098
+          },
+          {
+            "board": "SNA20",
+            "name": "NHS Grampian",
+            "row": 470,
+            "attendances": 122983,
+            "net_gbp": 33489053.999999996,
+            "rate": 272.306367546734
+          },
+          {
+            "board": "SRA01",
+            "name": "NHS Orkney",
+            "row": 479,
+            "attendances": 6169,
+            "net_gbp": 2784716.0100000002,
+            "rate": 451.404767385314
+          },
+          {
+            "board": "SSA20",
+            "name": "NHS Lothian",
+            "row": 481,
+            "attendances": 235871,
+            "net_gbp": 63521723,
+            "rate": 269.307049192143
+          },
+          {
+            "board": "SVA20",
+            "name": "NHS Forth Valley",
+            "row": 488,
+            "attendances": 80139,
+            "net_gbp": 19903957.009999998,
+            "rate": 248.367923358165
+          },
+          {
+            "board": "SWA01",
+            "name": "NHS Western Isles",
+            "row": 491,
+            "attendances": 8515,
+            "net_gbp": 3179373.97,
+            "rate": 373.385081620669
+          },
+          {
+            "board": "SYA20",
+            "name": "NHS Dumfries & Galloway",
+            "row": 495,
+            "attendances": 52050,
+            "net_gbp": 12553336.639999999,
+            "rate": 241.178417675312
+          },
+          {
+            "board": "SZA01",
+            "name": "NHS Shetland",
+            "row": 498,
+            "attendances": 8415,
+            "net_gbp": 4068671,
+            "rate": 483.50219845514
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "label": "2023/24",
+        "n": 1373015,
+        "net": 362464984.92,
+        "rate": 263.99200658405044,
+        "gri": {
+          "n": 83186,
+          "net": 23048427,
+          "rate": 277.070985502368,
+          "row": 443
+        },
+        "source": "https://publichealthscotland.scot/media/31617/d044-23_24.xlsx",
+        "sha256": "e7dc623adc8676e3be8ba47aad9ecdf4cad3e03c305f92fe58b8e770eaa135f1",
+        "boardRows": [
+          {
+            "board": "SAA20",
+            "name": "NHS Ayrshire & Arran",
+            "row": 429,
+            "attendances": 101158,
+            "net_gbp": 24584598.46,
+            "rate": 243.031677771407
+          },
+          {
+            "board": "SFA20",
+            "name": "NHS Fife",
+            "row": 435,
+            "attendances": 99920,
+            "net_gbp": 27619220,
+            "rate": 276.413330664532
+          },
+          {
+            "board": "SGA20",
+            "name": "NHS Greater Glasgow & Clyde",
+            "row": 440,
+            "attendances": 343198,
+            "net_gbp": 86719514,
+            "rate": 252.680709095041
+          },
+          {
+            "board": "SHA20",
+            "name": "NHS Highland",
+            "row": 446,
+            "attendances": 102816,
+            "net_gbp": 27443697.049999997,
+            "rate": 266.920489515251
+          },
+          {
+            "board": "SLA20",
+            "name": "NHS Lanarkshire",
+            "row": 464,
+            "attendances": 201100,
+            "net_gbp": 42973969,
+            "rate": 213.694525111885
+          },
+          {
+            "board": "SNA20",
+            "name": "NHS Grampian",
+            "row": 468,
+            "attendances": 125471,
+            "net_gbp": 37562107,
+            "rate": 299.368834232612
+          },
+          {
+            "board": "SRA01",
+            "name": "NHS Orkney",
+            "row": 477,
+            "attendances": 8333,
+            "net_gbp": 3381072.52,
+            "rate": 405.744932197288
+          },
+          {
+            "board": "SSA20",
+            "name": "NHS Lothian",
+            "row": 479,
+            "attendances": 234119,
+            "net_gbp": 66870441.00000001,
+            "rate": 285.625861207335
+          },
+          {
+            "board": "SVA20",
+            "name": "NHS Forth Valley",
+            "row": 486,
+            "attendances": 85362,
+            "net_gbp": 22833726.96,
+            "rate": 267.492876924158
+          },
+          {
+            "board": "SWA01",
+            "name": "NHS Western Isles",
+            "row": 489,
+            "attendances": 8938,
+            "net_gbp": 4264035.87,
+            "rate": 477.068233385545
+          },
+          {
+            "board": "SYA20",
+            "name": "NHS Dumfries & Galloway",
+            "row": 493,
+            "attendances": 53730,
+            "net_gbp": 14440895.06,
+            "rate": 268.767821701098
+          },
+          {
+            "board": "SZA01",
+            "name": "NHS Shetland",
+            "row": 496,
+            "attendances": 8870,
+            "net_gbp": 3771708,
+            "rate": 425.220744081172
+          }
+        ]
+      }
+    ]
+  },
+  "repeat": {
+    "period": "202511–202610",
+    "url": "https://www.opendata.nhs.scot/dataset/997acaa5-afe0-49d9-b333-dcf84584603d/resource/0ca3b959-b758-4532-bb55-aa86da28679e/download/opendata_monthly_ae_multiple_attendances_202610.csv",
+    "sha256": "4c947e7f7a30f550edcef67b4015bfc8fcd00c18e54c32ee806090fa16a1af17",
+    "fields": [
+      "OneAttendance",
+      "TwoAttendances",
+      "ThreeAttendances",
+      "FourAttendances",
+      "FivePlusAttendances"
+    ],
+    "rows": [
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000015",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "57608",
+        "TwoAttendances": "14209",
+        "ThreeAttendances": "4238",
+        "FourAttendances": "1567",
+        "FivePlusAttendances": "1569"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000016",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "18695",
+        "TwoAttendances": "4900",
+        "ThreeAttendances": "1614",
+        "FourAttendances": "686",
+        "FivePlusAttendances": "740"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000017",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "26950",
+        "TwoAttendances": "7537",
+        "ThreeAttendances": "2558",
+        "FourAttendances": "1118",
+        "FivePlusAttendances": "1275"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000019",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "40749",
+        "TwoAttendances": "8736",
+        "ThreeAttendances": "2496",
+        "FourAttendances": "895",
+        "FivePlusAttendances": "995"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000020",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "67971",
+        "TwoAttendances": "14647",
+        "ThreeAttendances": "4136",
+        "FourAttendances": "1441",
+        "FivePlusAttendances": "1512"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000022",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "38667",
+        "TwoAttendances": "9128",
+        "ThreeAttendances": "2882",
+        "FourAttendances": "1079",
+        "FivePlusAttendances": "1209"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000024",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "130698",
+        "TwoAttendances": "36259",
+        "ThreeAttendances": "11767",
+        "FourAttendances": "4672",
+        "FivePlusAttendances": "5132"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000025",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "3937",
+        "TwoAttendances": "1162",
+        "ThreeAttendances": "399",
+        "FourAttendances": "169",
+        "FivePlusAttendances": "205"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000026",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "4047",
+        "TwoAttendances": "1209",
+        "ThreeAttendances": "421",
+        "FourAttendances": "168",
+        "FivePlusAttendances": "221"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000028",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "3445",
+        "TwoAttendances": "905",
+        "ThreeAttendances": "274",
+        "FourAttendances": "101",
+        "FivePlusAttendances": "101"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000029",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "45374",
+        "TwoAttendances": "9930",
+        "ThreeAttendances": "2968",
+        "FourAttendances": "1089",
+        "FivePlusAttendances": "1116"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000030",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "61127",
+        "TwoAttendances": "11520",
+        "ThreeAttendances": "3158",
+        "FourAttendances": "1089",
+        "FivePlusAttendances": "1006"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000031",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "197270",
+        "TwoAttendances": "48916",
+        "ThreeAttendances": "15575",
+        "FourAttendances": "6059",
+        "FivePlusAttendances": "6716"
+      },
+      {
+        "YearEnd": "202610",
+        "Country": "S92000003",
+        "HBT": "S08000032",
+        "DepartmentType": "Type 1",
+        "OneAttendance": "104920",
+        "TwoAttendances": "28449",
+        "ThreeAttendances": "9463",
+        "FourAttendances": "3815",
+        "FivePlusAttendances": "4076"
+      }
+    ],
+    "counts": [
+      801458,
+      197507,
+      61949,
+      23948,
+      25873
+    ],
+    "total": 1110735,
+    "more": 309277
+  }
+}
