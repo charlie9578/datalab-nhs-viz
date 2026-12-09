@@ -24,11 +24,11 @@ def main():
         if "HospitalCode" in r:k=(norm(r["HospitalName"]),norm(r["Postcode"]));code=r["HospitalCode"]
         else:k=(norm(r["TreatmentLocationName"]),norm(r["TreatmentLocationPostcode"]));code=r["TreatmentLocationCode"]
         codes.setdefault(k,set()).add(code)
-    b={}
+    b={};duplicates=set()
     for r in raw["beds"]:
         if r["SpecialtyName"]!="All Acute" or not "2021Q2"<=r["Quarter"]<="2026Q2":continue
         key=r["Location"],r["Quarter"]
-        if key in b:raise ValueError("duplicate bed "+str(key))
+        if key in b:duplicates.add(key);continue
         try:
             a,o=float(r["AllStaffedBeddays"]),float(r["TotalOccupiedBeddays"])
             if a>0 and o>=0:b[key]=(100*o/a,float(r["AverageAvailableStaffedBeds"]),r["QuarterQF"])
@@ -42,7 +42,7 @@ def main():
         if not all(m in s["data"] for m in ["202104","202606"]):continue
         if "children" in s["name"].lower():excluded.append([s["name"],"specialist children"]);continue
         matches=codes.get((norm(s["name"]),norm(s["postcode"])),set())
-        matches=[k for k in matches if all((k,q) in b for q in quarters)]
+        matches=[k for k in matches if all((k,q) in b and (k,q) not in duplicates for q in quarters)]
         if len(matches)!=1:excluded.append([s["name"],"no unique complete bed series",list(matches)]);continue
         code=matches[0];p=[]
         for q in quarters:
@@ -64,6 +64,6 @@ def main():
         quarter_means=[statistics.mean([s["quarters"][j][k] for s in rows]) for j in range(len(quarters))]
         grand=statistics.mean(site_means)
         return [r[k]-site_means[i]-(quarter_means[j]-grand if twoway else 0) for i,s in enumerate(rows) for j,r in enumerate(s["quarters"])]
-    result={"sources":sources,"quarters":quarters,"rows":rows,"excluded":excluded,"pooledWithin":corr(demean(1,False),demean(4,False)),"pooledTwoWay":corr(demean(1,True),demean(4,True))}
+    result={"sources":sources,"quarters":quarters,"rows":rows,"excluded":excluded,"duplicateBedKeys":sorted(duplicates),"pooledWithin":corr(demean(1,False),demean(4,False)),"pooledTwoWay":corr(demean(1,True),demean(4,True))}
     print("QUARTERLY_JSON="+json.dumps(result,separators=(",",":")),flush=True)
 if __name__=="__main__":main()
