@@ -48,3 +48,5 @@
 .appendix-factor { margin:34px 0; }.appendix-factor>h2 { max-width:680px; margin:0 auto 18px; font:400 2rem/1.2 Georgia,serif; }
 @media(max-width:540px) { .story-covers { grid-template-columns:1fr; gap:14px; }.story-cover { display:grid; grid-template-columns:42% minmax(0,1fr); align-items:center; gap:12px; }.story-cover>span { padding:8px 0; }.evidence-bar-row { grid-template-columns:minmax(65px,88px) minmax(0,1fr) minmax(44px,auto); font-size:.75rem; gap:6px; }.reader-header,.reader-footer { padding-inline:12px; }.reader-scroll { padding-inline:14px; }.human-reader { width:calc(100% - 12px); }.explorer-tabs button { padding:9px 10px; font-size:.79rem; } }
 @media(prefers-reduced-motion:reduce) { .reader-scroll { scroll-behavior:auto; } }
+
+.evidence-trend svg { display:block;width:100%;height:auto;font:11px system-ui,sans-serif; }.evidence-trend svg text { fill:var(--ink-muted); }.care-timeline div:first-child { color:#202825; }.evidence-panel .evidence-measure:last-of-type { margin-bottom:14px; }
