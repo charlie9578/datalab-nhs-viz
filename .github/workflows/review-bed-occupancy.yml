@@ -1,0 +1,13 @@
+name: Inspect acute bed capacity
+on:
+  push:
+    branches: ['review/bed-occupancy']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 waiting-room/analysis/inspect_bed_occupancy.py
