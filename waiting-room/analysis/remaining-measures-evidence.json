@@ -1,0 +1,1101 @@
+{
+  "staffing": {
+    "raw": [
+      {
+        "year": 2019,
+        "url": "https://publichealthscotland.scot/media/19849/costs_d044_2020.xlsx",
+        "sha256": "25a5c5bd1dd99a168f41c7007f840d9a4226c7638187c724f9a3a20741c05e38",
+        "rows": [
+          {
+            "row": 478,
+            "board": "SAA20",
+            "name": "NHS Ayrshire & Arran",
+            "n": 119346,
+            "medical": 54.33,
+            "nursing": 152.37,
+            "unit": 151.70897223199773
+          },
+          {
+            "row": 484,
+            "board": "SBA20",
+            "name": "NHS Borders",
+            "n": 26995,
+            "medical": 10.129999999999999,
+            "nursing": 39.459999999999994,
+            "unit": 250.0936099277644
+          },
+          {
+            "row": 489,
+            "board": "SFA20",
+            "name": "NHS Fife",
+            "n": 94470,
+            "medical": 16.69,
+            "nursing": 79.67,
+            "unit": 146.9096856144808
+          },
+          {
+            "row": 494,
+            "board": "SGA20",
+            "name": "NHS Greater Glasgow & Clyde",
+            "n": 366723,
+            "medical": 223.13,
+            "nursing": 424.79999999999995,
+            "unit": 158.65348505547783
+          },
+          {
+            "row": 500,
+            "board": "SHA20",
+            "name": "NHS Highland",
+            "n": 107729,
+            "medical": 44.84,
+            "nursing": 113.28999999999999,
+            "unit": 154.34212366215223
+          },
+          {
+            "row": 519,
+            "board": "SLA20",
+            "name": "NHS Lanarkshire",
+            "n": 211985,
+            "medical": 84.65,
+            "nursing": 204.51,
+            "unit": 124.74529801636908
+          },
+          {
+            "row": 523,
+            "board": "SNA20",
+            "name": "NHS Grampian",
+            "n": 154112,
+            "medical": 75.01,
+            "nursing": 185.68999999999997,
+            "unit": 167.89848292151163
+          },
+          {
+            "row": 539,
+            "board": "SRA01",
+            "name": "NHS Orkney",
+            "n": 7309,
+            "medical": 2.31,
+            "nursing": 14.74,
+            "unit": 276.292165822958
+          },
+          {
+            "row": 541,
+            "board": "SSA20",
+            "name": "NHS Lothian",
+            "n": 238481,
+            "medical": "-",
+            "nursing": "-",
+            "unit": 156.29916010080467
+          },
+          {
+            "row": 545,
+            "board": "STA20",
+            "name": "NHS Tayside",
+            "n": 78751,
+            "medical": 39.980000000000004,
+            "nursing": 71.35,
+            "unit": 135.42185991289
+          },
+          {
+            "row": 548,
+            "board": "SVA20",
+            "name": "NHS Forth Valley",
+            "n": 89779,
+            "medical": 37.36,
+            "nursing": 89.08999999999999,
+            "unit": 148.1579049666403
+          },
+          {
+            "row": 551,
+            "board": "SWA01",
+            "name": "NHS Western Isles",
+            "n": 10334,
+            "medical": 0.9,
+            "nursing": 14.32,
+            "unit": 214.1221956647958
+          },
+          {
+            "row": 555,
+            "board": "SYA20",
+            "name": "NHS Dumfries & Galloway",
+            "n": 50928,
+            "medical": 25.130000000000003,
+            "nursing": 64.34,
+            "unit": 169.8118520263902
+          },
+          {
+            "row": 562,
+            "board": "SZA01",
+            "name": "NHS Shetland",
+            "n": 7833,
+            "medical": 1.81,
+            "nursing": 22.21,
+            "unit": 348.5070854078897
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "url": "https://publichealthscotland.scot/media/33978/d044-22_23.xlsx",
+        "sha256": "bec8a5ba92eda002f38b4aaaf5f1c27591dcf938687042ac2a148c84a95b5867",
+        "rows": [
+          {
+            "row": 431,
+            "board": "SAA20",
+            "name": "NHS Ayrshire & Arran",
+            "n": 99548,
+            "medical": 64.83,
+            "nursing": 173.29,
+            "unit": 226.915746875879
+          },
+          {
+            "row": 437,
+            "board": "SFA20",
+            "name": "NHS Fife",
+            "n": 96624,
+            "medical": 36.75,
+            "nursing": 90.87,
+            "unit": 250.098122619639
+          },
+          {
+            "row": 442,
+            "board": "SGA20",
+            "name": "NHS Greater Glasgow & Clyde",
+            "n": 334599,
+            "medical": 240.68,
+            "nursing": 491.37,
+            "unit": 224.825728708095
+          },
+          {
+            "row": 448,
+            "board": "SHA20",
+            "name": "NHS Highland",
+            "n": 95646,
+            "medical": 59.05,
+            "nursing": 152.95,
+            "unit": 260.177483323924
+          },
+          {
+            "row": 466,
+            "board": "SLA20",
+            "name": "NHS Lanarkshire",
+            "n": 195700,
+            "medical": 103.07,
+            "nursing": 267.16,
+            "unit": 187.280848237098
+          },
+          {
+            "row": 470,
+            "board": "SNA20",
+            "name": "NHS Grampian",
+            "n": 122983,
+            "medical": 76.93,
+            "nursing": 224.17,
+            "unit": 272.306367546734
+          },
+          {
+            "row": 479,
+            "board": "SRA01",
+            "name": "NHS Orkney",
+            "n": 6169,
+            "medical": 1.39,
+            "nursing": 17.59,
+            "unit": 451.404767385314
+          },
+          {
+            "row": 481,
+            "board": "SSA20",
+            "name": "NHS Lothian",
+            "n": 235871,
+            "medical": 150.28,
+            "nursing": 315.84,
+            "unit": 269.307049192143
+          },
+          {
+            "row": 485,
+            "board": "STA20",
+            "name": "NHS Tayside",
+            "n": 86188,
+            "medical": 45.16,
+            "nursing": 59.92,
+            "unit": "-"
+          },
+          {
+            "row": 488,
+            "board": "SVA20",
+            "name": "NHS Forth Valley",
+            "n": 80139,
+            "medical": 42.41,
+            "nursing": 156.84,
+            "unit": 248.367923358165
+          },
+          {
+            "row": 491,
+            "board": "SWA01",
+            "name": "NHS Western Isles",
+            "n": 8515,
+            "medical": 8.21,
+            "nursing": 11.66,
+            "unit": 373.385081620669
+          },
+          {
+            "row": 495,
+            "board": "SYA20",
+            "name": "NHS Dumfries & Galloway",
+            "n": 52050,
+            "medical": 33.87,
+            "nursing": 74.06,
+            "unit": 241.178417675312
+          },
+          {
+            "row": 498,
+            "board": "SZA01",
+            "name": "NHS Shetland",
+            "n": 8415,
+            "medical": 2.67,
+            "nursing": 21.8,
+            "unit": 483.50219845514
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "url": "https://publichealthscotland.scot/media/31617/d044-23_24.xlsx",
+        "sha256": "e7dc623adc8676e3be8ba47aad9ecdf4cad3e03c305f92fe58b8e770eaa135f1",
+        "rows": [
+          {
+            "row": 429,
+            "board": "SAA20",
+            "name": "NHS Ayrshire & Arran",
+            "n": 101158,
+            "medical": 66.97,
+            "nursing": 163.44,
+            "unit": 243.031677771407
+          },
+          {
+            "row": 435,
+            "board": "SFA20",
+            "name": "NHS Fife",
+            "n": 99920,
+            "medical": 37.4,
+            "nursing": 90.8,
+            "unit": 276.413330664532
+          },
+          {
+            "row": 440,
+            "board": "SGA20",
+            "name": "NHS Greater Glasgow & Clyde",
+            "n": 343198,
+            "medical": 257.73,
+            "nursing": 544.08,
+            "unit": 252.680709095041
+          },
+          {
+            "row": 446,
+            "board": "SHA20",
+            "name": "NHS Highland",
+            "n": 102816,
+            "medical": 54.39,
+            "nursing": 163.34,
+            "unit": 266.920489515251
+          },
+          {
+            "row": 464,
+            "board": "SLA20",
+            "name": "NHS Lanarkshire",
+            "n": 201100,
+            "medical": 112.32,
+            "nursing": 309.72,
+            "unit": 213.694525111885
+          },
+          {
+            "row": 468,
+            "board": "SNA20",
+            "name": "NHS Grampian",
+            "n": 125471,
+            "medical": 86.12,
+            "nursing": 242.66,
+            "unit": 299.368834232612
+          },
+          {
+            "row": 477,
+            "board": "SRA01",
+            "name": "NHS Orkney",
+            "n": 8333,
+            "medical": 2.06,
+            "nursing": 16.31,
+            "unit": 405.744932197288
+          },
+          {
+            "row": 479,
+            "board": "SSA20",
+            "name": "NHS Lothian",
+            "n": 234119,
+            "medical": 167.94,
+            "nursing": 349.55,
+            "unit": 285.625861207335
+          },
+          {
+            "row": 483,
+            "board": "STA20",
+            "name": "NHS Tayside",
+            "n": 80456,
+            "medical": 50.04,
+            "nursing": 96.12,
+            "unit": 177.277110470319
+          },
+          {
+            "row": 486,
+            "board": "SVA20",
+            "name": "NHS Forth Valley",
+            "n": 85362,
+            "medical": 51.25,
+            "nursing": 149.26,
+            "unit": 267.492876924158
+          },
+          {
+            "row": 489,
+            "board": "SWA01",
+            "name": "NHS Western Isles",
+            "n": 8938,
+            "medical": 4.97,
+            "nursing": 24.59,
+            "unit": 477.068233385545
+          },
+          {
+            "row": 493,
+            "board": "SYA20",
+            "name": "NHS Dumfries & Galloway",
+            "n": 53730,
+            "medical": 34.5,
+            "nursing": 85.08,
+            "unit": 268.767821701098
+          },
+          {
+            "row": 496,
+            "board": "SZA01",
+            "name": "NHS Shetland",
+            "n": 8870,
+            "medical": 1.9,
+            "nursing": 21.77,
+            "unit": 425.220744081172
+          }
+        ]
+      }
+    ],
+    "cohort": [
+      "SAA20",
+      "SFA20",
+      "SGA20",
+      "SHA20",
+      "SLA20",
+      "SNA20",
+      "SRA01",
+      "SVA20",
+      "SWA01",
+      "SYA20",
+      "SZA01"
+    ],
+    "summary": [
+      {
+        "year": 2019,
+        "n": 1220548,
+        "medicalWTE": 566.1599999999999,
+        "nursingWTE": 1365.0299999999997,
+        "perMedical": 2155.8358061325425,
+        "perNursing": 894.154707222552
+      },
+      {
+        "year": 2022,
+        "n": 1100388,
+        "medicalWTE": 669.8599999999999,
+        "nursingWTE": 1681.76,
+        "perMedical": 1642.7134028005855,
+        "perNursing": 654.3073922557321
+      },
+      {
+        "year": 2023,
+        "n": 1138896,
+        "medicalWTE": 709.6099999999999,
+        "nursingWTE": 1811.05,
+        "perMedical": 1604.9604712447685,
+        "perNursing": 628.8595013942188
+      }
+    ]
+  },
+  "inpatient": {
+    "raw": {
+      "url": "https://publichealthscotland.scot/media/41529/inpatient-and-daycase-stays-by-nhs-board-of-treatment-to-march-2026.csv",
+      "sha256": "9bfeea396eb94b8253504aa9da6e67d8d7afcbc518ea946da8b385e6f14eacee",
+      "rows": [
+        {
+          "quarter_date": "30/06/2021",
+          "quarter_name": "Apr - Jun-21",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "9375",
+          "los": "73642",
+          "avlos": "7.855146666666666"
+        },
+        {
+          "quarter_date": "30/09/2021",
+          "quarter_name": "Jul - Sep-21",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "9009",
+          "los": "76906",
+          "avlos": "8.536574536574536"
+        },
+        {
+          "quarter_date": "31/12/2021",
+          "quarter_name": "Oct - Dec-21",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8888",
+          "los": "83071",
+          "avlos": "9.34642214221422"
+        },
+        {
+          "quarter_date": "31/03/2022",
+          "quarter_name": "Jan - Mar-22",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8198",
+          "los": "78306",
+          "avlos": "9.551841912661624"
+        },
+        {
+          "quarter_date": "30/06/2022",
+          "quarter_name": "Apr - Jun-22",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8869",
+          "los": "83022",
+          "avlos": "9.360920058631187"
+        },
+        {
+          "quarter_date": "30/09/2022",
+          "quarter_name": "Jul - Sep-22",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8601",
+          "los": "81005",
+          "avlos": "9.418090919660504"
+        },
+        {
+          "quarter_date": "31/12/2022",
+          "quarter_name": "Oct - Dec-22",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8728",
+          "los": "84730",
+          "avlos": "9.707836846929425"
+        },
+        {
+          "quarter_date": "31/03/2023",
+          "quarter_name": "Jan - Mar-23",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8671",
+          "los": "86788",
+          "avlos": "10.008995502248876"
+        },
+        {
+          "quarter_date": "30/06/2023",
+          "quarter_name": "Apr - Jun-23",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "9056",
+          "los": "85220",
+          "avlos": "9.410335689045937"
+        },
+        {
+          "quarter_date": "30/09/2023",
+          "quarter_name": "Jul - Sep-23",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "9542",
+          "los": "82420",
+          "avlos": "8.637602179836513"
+        },
+        {
+          "quarter_date": "31/12/2023",
+          "quarter_name": "Oct - Dec-23",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8930",
+          "los": "84782",
+          "avlos": "9.494064949608063"
+        },
+        {
+          "quarter_date": "31/03/2024",
+          "quarter_name": "Jan - Mar-24",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8523",
+          "los": "87318",
+          "avlos": "10.244984160506863"
+        },
+        {
+          "quarter_date": "30/06/2024",
+          "quarter_name": "Apr - Jun-24",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "9034",
+          "los": "86034",
+          "avlos": "9.52335620987381"
+        },
+        {
+          "quarter_date": "30/09/2024",
+          "quarter_name": "Jul - Sep-24",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8682",
+          "los": "82994",
+          "avlos": "9.559318129463255"
+        },
+        {
+          "quarter_date": "31/12/2024",
+          "quarter_name": "Oct - Dec-24",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8839",
+          "los": "85959",
+          "avlos": "9.724968887883245"
+        },
+        {
+          "quarter_date": "31/03/2025",
+          "quarter_name": "Jan - Mar-25",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8330",
+          "los": "85329",
+          "avlos": "10.243577430972389"
+        },
+        {
+          "quarter_date": "30/06/2025",
+          "quarter_name": "Apr - Jun-25",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8835",
+          "los": "81206",
+          "avlos": "9.191397849462366"
+        },
+        {
+          "quarter_date": "30/09/2025",
+          "quarter_name": "Jul - Sep-25",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8679",
+          "los": "84169",
+          "avlos": "9.698006682797557"
+        },
+        {
+          "quarter_date": "31/12/2025",
+          "quarter_name": "Oct - Dec-25",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8510",
+          "los": "87730",
+          "avlos": "10.309048178613397"
+        },
+        {
+          "quarter_date": "31/03/2026",
+          "quarter_name": "Jan - Mar-26",
+          "hb_code": "S08000031",
+          "hb_name": "NHS Greater Glasgow & Clyde",
+          "loc_code": "G107H",
+          "loc_name": "Glasgow Royal Infirmary",
+          "measure": "Emergency Inpatients",
+          "stays": "8070",
+          "los": "82755",
+          "avlos": "10.254646840148698"
+        },
+        {
+          "quarter_date": "30/06/2021",
+          "quarter_name": "Apr - Jun-21",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "125278",
+          "los": "896921",
+          "avlos": "7.159445393444979"
+        },
+        {
+          "quarter_date": "30/09/2021",
+          "quarter_name": "Jul - Sep-21",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "121622",
+          "los": "918632",
+          "avlos": "7.553172945684169"
+        },
+        {
+          "quarter_date": "31/12/2021",
+          "quarter_name": "Oct - Dec-21",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "117864",
+          "los": "987432",
+          "avlos": "8.37772347790674"
+        },
+        {
+          "quarter_date": "31/03/2022",
+          "quarter_name": "Jan - Mar-22",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "112135",
+          "los": "958565",
+          "avlos": "8.548312302135818"
+        },
+        {
+          "quarter_date": "30/06/2022",
+          "quarter_name": "Apr - Jun-22",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "116389",
+          "los": "1024854",
+          "avlos": "8.805419756162523"
+        },
+        {
+          "quarter_date": "30/09/2022",
+          "quarter_name": "Jul - Sep-22",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "116080",
+          "los": "1018033",
+          "avlos": "8.770098208132323"
+        },
+        {
+          "quarter_date": "31/12/2022",
+          "quarter_name": "Oct - Dec-22",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "117017",
+          "los": "1049355",
+          "avlos": "8.967543177487032"
+        },
+        {
+          "quarter_date": "31/03/2023",
+          "quarter_name": "Jan - Mar-23",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "118173",
+          "los": "1076470",
+          "avlos": "9.109271999526118"
+        },
+        {
+          "quarter_date": "30/06/2023",
+          "quarter_name": "Apr - Jun-23",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "122766",
+          "los": "1037736",
+          "avlos": "8.452959288402326"
+        },
+        {
+          "quarter_date": "30/09/2023",
+          "quarter_name": "Jul - Sep-23",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "124162",
+          "los": "998930",
+          "avlos": "8.0453762020586"
+        },
+        {
+          "quarter_date": "31/12/2023",
+          "quarter_name": "Oct - Dec-23",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "122250",
+          "los": "1043683",
+          "avlos": "8.537284253578733"
+        },
+        {
+          "quarter_date": "31/03/2024",
+          "quarter_name": "Jan - Mar-24",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "120847",
+          "los": "1064279",
+          "avlos": "8.806830124041143"
+        },
+        {
+          "quarter_date": "30/06/2024",
+          "quarter_name": "Apr - Jun-24",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "122161",
+          "los": "1034081",
+          "avlos": "8.464902874076014"
+        },
+        {
+          "quarter_date": "30/09/2024",
+          "quarter_name": "Jul - Sep-24",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "121259",
+          "los": "1036774",
+          "avlos": "8.550078757040714"
+        },
+        {
+          "quarter_date": "31/12/2024",
+          "quarter_name": "Oct - Dec-24",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "118925",
+          "los": "1030406",
+          "avlos": "8.664334664704645"
+        },
+        {
+          "quarter_date": "31/03/2025",
+          "quarter_name": "Jan - Mar-25",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "114787",
+          "los": "1032434",
+          "avlos": "8.994346049639768"
+        },
+        {
+          "quarter_date": "30/06/2025",
+          "quarter_name": "Apr - Jun-25",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "121964",
+          "los": "1002856",
+          "avlos": "8.222557475976517"
+        },
+        {
+          "quarter_date": "30/09/2025",
+          "quarter_name": "Jul - Sep-25",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "123604",
+          "los": "994758",
+          "avlos": "8.047943432251383"
+        },
+        {
+          "quarter_date": "31/12/2025",
+          "quarter_name": "Oct - Dec-25",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "122765",
+          "los": "1041381",
+          "avlos": "8.482719016006191"
+        },
+        {
+          "quarter_date": "31/03/2026",
+          "quarter_name": "Jan - Mar-26",
+          "hb_code": "scot",
+          "hb_name": "Scotland",
+          "loc_code": "scot",
+          "loc_name": "Scotland",
+          "measure": "Emergency Inpatients",
+          "stays": "122279",
+          "los": "1004277",
+          "avlos": "8.212996507985835"
+        }
+      ]
+    },
+    "summary": [
+      {
+        "loc": "scot",
+        "years": [
+          {
+            "fy": 2021,
+            "quarters": 4,
+            "n": 476899,
+            "los": 3761550,
+            "mean": 7.887519160241477
+          },
+          {
+            "fy": 2022,
+            "quarters": 4,
+            "n": 467659,
+            "los": 4168712,
+            "mean": 8.91399930291088
+          },
+          {
+            "fy": 2023,
+            "quarters": 4,
+            "n": 490025,
+            "los": 4144628,
+            "mean": 8.45799295954288
+          },
+          {
+            "fy": 2024,
+            "quarters": 4,
+            "n": 477132,
+            "los": 4133695,
+            "mean": 8.663629771216351
+          },
+          {
+            "fy": 2025,
+            "quarters": 4,
+            "n": 490612,
+            "los": 4043272,
+            "mean": 8.24128231677986
+          }
+        ]
+      },
+      {
+        "loc": "G107H",
+        "years": [
+          {
+            "fy": 2021,
+            "quarters": 4,
+            "n": 35470,
+            "los": 311925,
+            "mean": 8.794051310967014
+          },
+          {
+            "fy": 2022,
+            "quarters": 4,
+            "n": 34869,
+            "los": 335545,
+            "mean": 9.623017580085463
+          },
+          {
+            "fy": 2023,
+            "quarters": 4,
+            "n": 36051,
+            "los": 339740,
+            "mean": 9.423871737261102
+          },
+          {
+            "fy": 2024,
+            "quarters": 4,
+            "n": 34885,
+            "los": 340316,
+            "mean": 9.755367636519994
+          },
+          {
+            "fy": 2025,
+            "quarters": 4,
+            "n": 34094,
+            "los": 335860,
+            "mean": 9.851000175984044
+          }
+        ]
+      }
+    ]
+  },
+  "population": {
+    "source": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/scpop",
+    "release": "2026-11-26",
+    "attendanceSource": "waiting-room/dist/attendance-profile.js",
+    "rates": [
+      {
+        "year": 2018,
+        "attendances": 1371463,
+        "pop": 5392100,
+        "per1000": 254.34672947460174
+      },
+      {
+        "year": 2019,
+        "attendances": 1439423,
+        "pop": 5411200,
+        "per1000": 266.0080943228859
+      },
+      {
+        "year": 2020,
+        "attendances": 1090880,
+        "pop": 5408900,
+        "per1000": 201.68241232043485
+      },
+      {
+        "year": 2021,
+        "attendances": 1248541,
+        "pop": 5412900,
+        "per1000": 230.66027452936504
+      },
+      {
+        "year": 2022,
+        "attendances": 1342503,
+        "pop": 5447000,
+        "per1000": 246.46649531852395
+      },
+      {
+        "year": 2023,
+        "attendances": 1336329,
+        "pop": 5511800,
+        "per1000": 242.44874632606408
+      },
+      {
+        "year": 2024,
+        "attendances": 1403376,
+        "pop": 5543300,
+        "per1000": 253.1661645590172
+      },
+      {
+        "year": 2025,
+        "attendances": 1408987,
+        "pop": 5545500,
+        "per1000": 254.07754034802994
+      }
+    ]
+  },
+  "cpi": {
+    "source": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
+    "basePeriod": "2019/20",
+    "baseMonths": [
+      107.6,
+      107.9,
+      107.9,
+      107.9,
+      108.4,
+      108.5,
+      108.3,
+      108.5,
+      108.5,
+      108.2,
+      108.6,
+      108.6
+    ],
+    "endPeriod": "2023/24",
+    "endMonths": [
+      130.4,
+      131.3,
+      131.5,
+      130.9,
+      131.3,
+      132,
+      132,
+      131.7,
+      132.2,
+      131.5,
+      132.3,
+      133
+    ],
+    "baseMean": 108.24166666666663,
+    "endMean": 131.675,
+    "baseNominal": 154.4169207054829,
+    "endNominal": 263.99200658405044,
+    "endReal": 217.01108623
+  },
+  "delayedDischarges": {
+    "source": "https://www.publichealthscotland.scot/publications/delayed-discharges-in-nhs-scotland-annual/delayed-discharges-in-nhs-scotland-annual-summary-of-occupied-bed-days-and-census-figures-data-to-march-2026/",
+    "additionalSource": "https://publichealthscotland.scot/publications/delayed-discharges-in-nhs-scotland-annual/delayed-discharges-in-nhs-scotland-annual-annual-summary-of-occupied-bed-days-and-census-figures-data-to-march-2023",
+    "values": {
+      "2019/20": 542204,
+      "2021/22": 540302,
+      "2022/23": 661705,
+      "2023/24": 666190,
+      "2024/25": 720119,
+      "2025/26": 705952
+    }
+  }
+}
