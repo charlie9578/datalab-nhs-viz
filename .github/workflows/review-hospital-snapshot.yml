@@ -1,0 +1,19 @@
+name: Hospital snapshot research
+on:
+  push:
+    branches: ['review/hospital-snapshot']
+    paths: ['waiting-room/analysis/hospital_snapshot.py','.github/workflows/review-hospital-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl
+      - run: python waiting-room/analysis/hospital_snapshot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hospital-snapshot
+          path: hospital-snapshot.json
