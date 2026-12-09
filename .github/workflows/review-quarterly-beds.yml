@@ -1,0 +1,14 @@
+name: Quarterly bed comparison
+on:
+  push:
+    branches: ['review/quarterly-bed-comparison']
+    paths: ['waiting-room/analysis/quarterly_bed_comparison.py','.github/workflows/review-quarterly-beds.yml']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python waiting-room/analysis/quarterly_bed_comparison.py
