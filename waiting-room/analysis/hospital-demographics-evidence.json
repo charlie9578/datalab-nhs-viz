@@ -1,0 +1,257 @@
+{
+  "sourceReviewCommit": "ef287f9d84b9818d34e4c30682dfe275fbd48f73",
+  "month": "202610",
+  "sources": {
+    "activity": {
+      "url": "https://www.opendata.nhs.scot/dataset/997acaa5-afe0-49d9-b333-dcf84584603d/resource/37ba17b1-c323-492c-87d5-e986aae9ab59/download/monthly_ae_activity_202610.csv",
+      "sha256": "c2edb7e144ef4d19da64092fac41c96f29b199e075bccdb838ad303769fc78af"
+    },
+    "referral": {
+      "url": "https://www.opendata.nhs.scot/dataset/997acaa5-afe0-49d9-b333-dcf84584603d/resource/235407ca-1676-472e-9e4d-6e7230934a95/download/opendata_monthly_ae_referral_202610.csv",
+      "sha256": "e4e92a64faa12b8de8a4d9f54872c3b3b595ffcdeea3a89531f2e9d57844dfc7"
+    }
+  },
+  "rows": [
+    {
+      "name": "University Hospital Crosshouse",
+      "child": false,
+      "n": 5367,
+      "p": 46.021986212036516,
+      "under18": 23.719023663126514,
+      "age75": 14.011552077510714
+    },
+    {
+      "name": "University Hospital Ayr",
+      "child": false,
+      "n": 3069,
+      "p": 47.05115672857608,
+      "under18": 14.07624633431085,
+      "age75": 16.878462039752364
+    },
+    {
+      "name": "Borders General Hospital",
+      "child": false,
+      "n": 3134,
+      "p": 35.70516911295469,
+      "under18": 14.709636247606893,
+      "age75": 21.825143586470965
+    },
+    {
+      "name": "Lorn & Islands Hospital",
+      "child": false,
+      "n": 818,
+      "p": 14.425427872860636,
+      "under18": 10.513447432762836,
+      "age75": 19.070904645476773
+    },
+    {
+      "name": "Inverclyde Royal Hospital",
+      "child": false,
+      "n": 2574,
+      "p": 28.865578865578865,
+      "under18": 11.4996114996115,
+      "age75": 19.19191919191919
+    },
+    {
+      "name": "Royal Alexandra Hospital",
+      "child": false,
+      "n": 5358,
+      "p": 42.40388204553938,
+      "under18": 8.137364688316536,
+      "age75": 15.808137364688317
+    },
+    {
+      "name": "Victoria Hospital (NHS Fife)",
+      "child": false,
+      "n": 6478,
+      "p": 46.603890089533806,
+      "under18": 19.450447669033654,
+      "age75": 14.711330657610374
+    },
+    {
+      "name": "Glasgow Royal Infirmary",
+      "child": false,
+      "n": 8000,
+      "p": 54.9375,
+      "under18": 5.3375,
+      "age75": 11.0625
+    },
+    {
+      "name": "Queen Elizabeth University Hospital",
+      "child": false,
+      "n": 8919,
+      "p": 57.405538737526626,
+      "under18": 2.646036551182868,
+      "age75": 14.911985648615316
+    },
+    {
+      "name": "Royal Hospital for Children Glasgow",
+      "child": true,
+      "n": 6603,
+      "p": 10.934423746781766,
+      "under18": 99.84855368771771,
+      "age75": 0
+    },
+    {
+      "name": "Caithness General Hospital",
+      "child": false,
+      "n": 924,
+      "p": 29.97835497835498,
+      "under18": 15.476190476190476,
+      "age75": 21.103896103896105
+    },
+    {
+      "name": "Raigmore Hospital",
+      "child": false,
+      "n": 3659,
+      "p": 38.64443837113966,
+      "under18": 16.99918010385351,
+      "age75": 15.168078710030063
+    },
+    {
+      "name": "Belford Hospital",
+      "child": false,
+      "n": 886,
+      "p": 22.460496613995485,
+      "under18": 10.835214446952596,
+      "age75": 15.801354401805868
+    },
+    {
+      "name": "University Hospital Monklands",
+      "child": false,
+      "n": 5459,
+      "p": 50.2289796666056,
+      "under18": 13.33577578311046,
+      "age75": 14.526470049459608
+    },
+    {
+      "name": "University Hospital Hairmyres",
+      "child": false,
+      "n": 5635,
+      "p": 58.31410825199645,
+      "under18": 13.806566104702751,
+      "age75": 16.78793256433008
+    },
+    {
+      "name": "University Hospital Wishaw",
+      "child": false,
+      "n": 6184,
+      "p": 47.83311772315653,
+      "under18": 17.78783958602846,
+      "age75": 14.828589909443727
+    },
+    {
+      "name": "Aberdeen Royal Infirmary",
+      "child": false,
+      "n": 6118,
+      "p": 54.23340961098398,
+      "under18": 3.350768224910101,
+      "age75": 17.554756456358287
+    },
+    {
+      "name": "Royal Aberdeen Children's Hospital",
+      "child": true,
+      "n": 1601,
+      "p": 16.42723297938788,
+      "under18": 98.93816364772017,
+      "age75": 0
+    },
+    {
+      "name": "Dr Gray's Hospital",
+      "child": false,
+      "n": 2403,
+      "p": 36.28797336662505,
+      "under18": 19.350811485642947,
+      "age75": 18.476903870162296
+    },
+    {
+      "name": "Balfour Hospital",
+      "child": false,
+      "n": 672,
+      "p": 9.523809523809524,
+      "under18": 15.327380952380953,
+      "age75": 18.601190476190474
+    },
+    {
+      "name": "St John's Hospital",
+      "child": false,
+      "n": 6031,
+      "p": 36.97562593268115,
+      "under18": 20.195655778477864,
+      "age75": 11.308240756093516
+    },
+    {
+      "name": "Royal Infirmary of Edinburgh",
+      "child": false,
+      "n": 11924,
+      "p": 52.7339818852734,
+      "under18": 2.9100972827910097,
+      "age75": 14.709828916470983
+    },
+    {
+      "name": "Royal Hospital for Children and Young People (Edinburgh)",
+      "child": true,
+      "n": 4729,
+      "p": 7.422288010150138,
+      "under18": 97.65278071473884,
+      "age75": 0.02114611968703743
+    },
+    {
+      "name": "Ninewells Hospital",
+      "child": false,
+      "n": 5506,
+      "p": 15.310570286959681,
+      "under18": 19.487831456592808,
+      "age75": 14.565928078459862
+    },
+    {
+      "name": "Perth Royal Infirmary",
+      "child": false,
+      "n": 2041,
+      "p": 10.142087212150907,
+      "under18": 18.5203331700147,
+      "age75": 14.64968152866242
+    },
+    {
+      "name": "Forth Valley Royal Hospital",
+      "child": false,
+      "n": 5773,
+      "p": 54.65096137190369,
+      "under18": 17.30469426641261,
+      "age75": 16.90628789191062
+    },
+    {
+      "name": "Western Isles Hospital",
+      "child": false,
+      "n": 545,
+      "p": 7.522935779816514,
+      "under18": 17.24770642201835,
+      "age75": 18.165137614678898
+    },
+    {
+      "name": "Galloway Community Hospital",
+      "child": false,
+      "n": 1266,
+      "p": 12.164296998420221,
+      "under18": 14.849921011058452,
+      "age75": 18.246445497630333
+    },
+    {
+      "name": "Dumfries & Galloway Royal Infirmary",
+      "child": false,
+      "n": 3484,
+      "p": 36.76808266360505,
+      "under18": 16.791044776119403,
+      "age75": 17.766934557979333
+    },
+    {
+      "name": "Gilbert Bain Hospital",
+      "child": false,
+      "n": 732,
+      "p": 11.748633879781421,
+      "under18": 15.027322404371585,
+      "age75": 18.715846994535518
+    }
+  ],
+  "method": "Age profiles from referral categories aggregated to treatment location, verified against episode counts for all 30 Type 1 sites. Specialist children's hospitals classified by published site names; other departments may treat children. Separate site-level age and duration distributions do not identify within-site individual age-duration association."
+}
