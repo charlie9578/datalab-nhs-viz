@@ -2377,7 +2377,32 @@
     "between": 0.5990772788618157,
     "within": 0.03043103526387612,
     "pairs": 2520,
-    "withinDefinition": "log episode volume ratio versus change in over-four-hour share, same calendar month prior year; comparison years 2016–2025 excluding 2020–2022"
+    "withinDefinition": "log episode volume ratio versus change in over-four-hour share, same calendar month prior year; comparison years 2016–2025 excluding 2020–2022",
+    "specialistChildren": {
+      "definition": "Three specialist children's hospital series identified by explicit published hospital names; other sites may also treat children.",
+      "points": [
+        {
+          "name": "Royal Aberdeen Children's Hospital",
+          "board": "Grampian",
+          "n": 18781,
+          "p": 0.1645279804057292
+        },
+        {
+          "name": "Royal Hospital for Children Glasgow",
+          "board": "Greater Glasgow and Clyde",
+          "n": 74557,
+          "p": 0.08718161943211235
+        },
+        {
+          "name": "Royal Hospital for Children and Young People (Edinburgh)",
+          "board": "Lothian",
+          "n": 54548,
+          "p": 0.09454058810588839
+        }
+      ],
+      "rExcluding": 0.7005918827013413,
+      "nOther": 27
+    }
   },
   "comparisons": [
     {
