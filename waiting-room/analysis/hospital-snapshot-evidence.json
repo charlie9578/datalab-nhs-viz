@@ -1,0 +1,4365 @@
+{
+  "sources": {
+    "hospitals": {
+      "url": "https://www.opendata.nhs.scot/dataset/cbd1802e-0e04-4282-88eb-d7bdcfb120f0/resource/c698f450-eeed-41a0-88f7-c1e40a568acc/download/hospitals.csv",
+      "sha256": "7a123530cb16dd71aad2a12f5178b35e8c8959b81a576240cd6163a3a7e3cd13"
+    },
+    "sites": {
+      "url": "https://www.opendata.nhs.scot/dataset/a877470a-06a9-492f-b9e8-992f758894d0/resource/1a4e3f48-3d9b-4769-80e9-3ef6d27852fe/download/ae_hospital_site_list_09_09_2025.csv",
+      "sha256": "daf58bb958f48543eabe3dd83e7e165ca89a2ecc72acca0f60988611c67c9bee"
+    },
+    "cost": {
+      "url": "https://publichealthscotland.scot/media/31617/d044-23_24.xlsx",
+      "sha256": "e7dc623adc8676e3be8ba47aad9ecdf4cad3e03c305f92fe58b8e770eaa135f1"
+    },
+    "stays": {
+      "url": "https://publichealthscotland.scot/media/41529/inpatient-and-daycase-stays-by-nhs-board-of-treatment-to-march-2026.csv",
+      "sha256": "9bfeea396eb94b8253504aa9da6e67d8d7afcbc518ea946da8b385e6f14eacee"
+    },
+    "beds": {
+      "url": "https://www.opendata.nhs.scot/dataset/554b0e7a-ccac-4bb6-82db-1a8b306fcb36/resource/f272bb7d-5320-4491-84c1-614a2c064007/download/beds_by_nhs_board_of_treatment_and_specialty.csv",
+      "sha256": "53da66fd2ebabab2e5dcb0a55d30b04ff8107aa752eac32096b43ef9207ad86e"
+    },
+    "activity": {
+      "url": "https://www.opendata.nhs.scot/dataset/997acaa5-afe0-49d9-b333-dcf84584603d/resource/37ba17b1-c323-492c-87d5-e986aae9ab59/download/monthly_ae_activity_202610.csv",
+      "sha256": "c2edb7e144ef4d19da64092fac41c96f29b199e075bccdb838ad303769fc78af"
+    },
+    "discharge": {
+      "url": "https://www.opendata.nhs.scot/dataset/997acaa5-afe0-49d9-b333-dcf84584603d/resource/c4622324-f59c-4011-a67b-83b59c59ca94/download/opendata_monthly_ae_discharge_202610.csv",
+      "sha256": "969f7a9d567239d368ee1290613976ba40bb15984e21b2759deea6f92c33e57e"
+    },
+    "referral": {
+      "url": "https://www.opendata.nhs.scot/dataset/997acaa5-afe0-49d9-b333-dcf84584603d/resource/235407ca-1676-472e-9e4d-6e7230934a95/download/opendata_monthly_ae_referral_202610.csv",
+      "sha256": "e4e92a64faa12b8de8a4d9f54872c3b3b595ffcdeea3a89531f2e9d57844dfc7"
+    }
+  },
+  "latest": "202610",
+  "recent": [
+    "202608",
+    "202609",
+    "202610"
+  ],
+  "year": [
+    "202511",
+    "202512",
+    "202601",
+    "202602",
+    "202603",
+    "202604",
+    "202605",
+    "202606",
+    "202607",
+    "202608",
+    "202609",
+    "202610"
+  ],
+  "bed_quarter": "2026Q2",
+  "profile_months": {
+    "referral": "202610",
+    "discharge": "202610"
+  },
+  "cost_year": "2023/24",
+  "stays_year": "2025/26",
+  "rows": [
+    {
+      "code": "A111H",
+      "hospital_code": "A111H",
+      "name": "University Hospital Crosshouse",
+      "child": false,
+      "month": [
+        5367,
+        46.021986212036516,
+        18.911868828023103,
+        11.142165082914104
+      ],
+      "three_month": [
+        16453,
+        45.25010636358111,
+        18.634899410441864,
+        10.776150246155716
+      ],
+      "twelve_month": [
+        64615,
+        39.883927880523096,
+        16.920219763212877,
+        10.57803915499497
+      ],
+      "factors": {
+        "volume": 5367,
+        "volume_12m": 64615,
+        "age75": 14.011552077510714,
+        "under18": 23.719023663126514,
+        "ambulance": 20.905533817775293,
+        "nhs24": 13.508477734302216,
+        "self_referral": 57.7976523197317,
+        "unknown_referral": 5.272964412148314,
+        "admitted": 20.607415688466556,
+        "home": 64.0581330352152,
+        "occupancy": 96.72342728673134,
+        "staffed_beds": 527.8901098901099,
+        "free_beds": 17.2967032967033,
+        "free_per_100_daily_visits": 9.770636389842458,
+        "cost_per_visit": 228.995734405799,
+        "visits_per_medical_wte": 1430.0522846101387,
+        "visits_per_nursing_wte": 670.5180132167982,
+        "emergency_stays": 25501,
+        "mean_inpatient_los": 8.637739696482491,
+        "free_per_100_daily_emergency_stays": 24.75705542251952
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 5367,
+          "episode_total": 5367,
+          "matches": true,
+          "age_categories": {
+            "18-24": 432,
+            "25-39": 947,
+            "40-64": 1393,
+            "65-74": 542,
+            "75 plus": 752,
+            "Under 18": 1273,
+            "": 28
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 5367,
+          "episode_total": 5367,
+          "matches": true,
+          "age_categories": {
+            "18-24": 432,
+            "25-39": 947,
+            "40-64": 1393,
+            "65-74": 542,
+            "75 plus": 752,
+            "Under 18": 1273,
+            "": 28
+          }
+        }
+      },
+      "cost_source": {
+        "row": 432,
+        "cost": 228.995734405799,
+        "medical": 43.99,
+        "nursing": 93.82,
+        "cost_attendances": 62908
+      }
+    },
+    {
+      "code": "A210H",
+      "hospital_code": "A210H",
+      "name": "University Hospital Ayr",
+      "child": false,
+      "month": [
+        3069,
+        47.05115672857608,
+        23.39524275008146,
+        15.02117953730857
+      ],
+      "three_month": [
+        9284,
+        45.26066350710901,
+        22.845756139595004,
+        14.045669969840587
+      ],
+      "twelve_month": [
+        35357,
+        42.526232429221935,
+        20.618265124303534,
+        13.086517521282914
+      ],
+      "factors": {
+        "volume": 3069,
+        "volume_12m": 35357,
+        "age75": 16.878462039752364,
+        "under18": 14.07624633431085,
+        "ambulance": 17.26946888237211,
+        "nhs24": 6.64711632453568,
+        "self_referral": 72.49918540241121,
+        "unknown_referral": 2.932551319648094,
+        "admitted": 15.966112740306288,
+        "home": 71.45650048875855,
+        "occupancy": 97.8001608785367,
+        "staffed_beds": 314.2087912087912,
+        "free_beds": 6.912087912087884,
+        "free_per_100_daily_visits": 7.135537765964527,
+        "cost_per_visit": 280.830439785905,
+        "visits_per_medical_wte": 1507.395786642761,
+        "visits_per_nursing_wte": 505.3343350864012,
+        "emergency_stays": 16989,
+        "mean_inpatient_los": 7.265877921007711,
+        "free_per_100_daily_emergency_stays": 14.850268337819045
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 3069,
+          "episode_total": 3069,
+          "matches": true,
+          "age_categories": {
+            "18-24": 286,
+            "25-39": 504,
+            "40-64": 938,
+            "65-74": 372,
+            "75 plus": 518,
+            "Under 18": 432,
+            "": 19
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 3069,
+          "episode_total": 3069,
+          "matches": true,
+          "age_categories": {
+            "18-24": 286,
+            "25-39": 504,
+            "40-64": 938,
+            "65-74": 372,
+            "75 plus": 518,
+            "Under 18": 432,
+            "": 19
+          }
+        }
+      },
+      "cost_source": {
+        "row": 433,
+        "cost": 280.830439785905,
+        "medical": 22.31,
+        "nursing": 66.55,
+        "cost_attendances": 33630
+      }
+    },
+    {
+      "code": "B120H",
+      "hospital_code": "B120H",
+      "name": "Borders General Hospital",
+      "child": false,
+      "month": [
+        3134,
+        35.70516911295469,
+        14.454371410338226,
+        10.051052967453733
+      ],
+      "three_month": [
+        9509,
+        34.125565253969924,
+        12.682721632137975,
+        8.21327163739615
+      ],
+      "twelve_month": [
+        36433,
+        33.587681497543436,
+        14.407268136030522,
+        9.993687041967448
+      ],
+      "factors": {
+        "volume": 3134,
+        "volume_12m": 36433,
+        "age75": 21.825143586470965,
+        "under18": 14.709636247606893,
+        "ambulance": 22.559029993618378,
+        "nhs24": 16.91129546904914,
+        "self_referral": 37.61965539246969,
+        "unknown_referral": 0.9891512444160817,
+        "admitted": 23.675813656668794,
+        "home": 73.22910019144862,
+        "occupancy": 94.61317741324238,
+        "staffed_beds": 202.978021978022,
+        "free_beds": 10.934065934065927,
+        "free_per_100_daily_visits": 10.954173595185859,
+        "emergency_stays": 7528,
+        "mean_inpatient_los": 9.603613177470775,
+        "free_per_100_daily_emergency_stays": 53.01453328817831
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 3134,
+          "episode_total": 3134,
+          "matches": true,
+          "age_categories": {
+            "18-24": 212,
+            "25-39": 474,
+            "40-64": 772,
+            "65-74": 425,
+            "75 plus": 684,
+            "Under 18": 461,
+            "": 106
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 3134,
+          "episode_total": 3134,
+          "matches": true,
+          "age_categories": {
+            "18-24": 212,
+            "25-39": 474,
+            "40-64": 772,
+            "65-74": 425,
+            "75 plus": 684,
+            "Under 18": 461,
+            "": 106
+          }
+        }
+      }
+    },
+    {
+      "code": "C121H",
+      "hospital_code": "C121H",
+      "name": "Lorn & Islands Hospital",
+      "child": false,
+      "month": [
+        818,
+        14.425427872860636,
+        0.8557457212713936,
+        0
+      ],
+      "three_month": [
+        2560,
+        12.5390625,
+        0.78125,
+        0.078125
+      ],
+      "twelve_month": [
+        9772,
+        9.506753990994678,
+        0.6651657797789603,
+        0.09209987720016373
+      ],
+      "factors": {
+        "volume": 818,
+        "volume_12m": 9772,
+        "age75": 19.070904645476773,
+        "under18": 10.513447432762836,
+        "ambulance": 10.635696821515893,
+        "nhs24": 3.9119804400977993,
+        "self_referral": 63.32518337408313,
+        "unknown_referral": 0,
+        "admitted": 19.070904645476773,
+        "home": 73.59413202933985,
+        "occupancy": 85.13859771721407,
+        "staffed_beds": 47.175824175824175,
+        "free_beds": 7.010989010989007,
+        "free_per_100_daily_visits": 26.18717753797572,
+        "cost_per_visit": 237.998983388704,
+        "visits_per_medical_wte": 50166.66666666667,
+        "visits_per_nursing_wte": 422.2783389450056,
+        "emergency_stays": 1858,
+        "mean_inpatient_los": 8.085037674919269,
+        "free_per_100_daily_emergency_stays": 137.72933202427276
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 818,
+          "episode_total": 818,
+          "matches": true,
+          "age_categories": {
+            "18-24": 43,
+            "25-39": 124,
+            "40-64": 221,
+            "65-74": 107,
+            "75 plus": 156,
+            "Under 18": 86,
+            "": 81
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 818,
+          "episode_total": 818,
+          "matches": true,
+          "age_categories": {
+            "18-24": 43,
+            "25-39": 124,
+            "40-64": 221,
+            "65-74": 107,
+            "75 plus": 156,
+            "Under 18": 86,
+            "": 81
+          }
+        }
+      },
+      "cost_source": {
+        "row": 450,
+        "cost": 237.998983388704,
+        "medical": 0.15,
+        "nursing": 17.82,
+        "cost_attendances": 7525
+      }
+    },
+    {
+      "code": "C313H",
+      "hospital_code": "C313H",
+      "name": "Inverclyde Royal Hospital",
+      "child": false,
+      "month": [
+        2574,
+        28.865578865578865,
+        9.945609945609945,
+        4.156954156954157
+      ],
+      "three_month": [
+        7804,
+        29.03639159405433,
+        8.80317785750897,
+        3.13941568426448
+      ],
+      "twelve_month": [
+        30147,
+        25.634391481739478,
+        6.474939463296514,
+        1.8376621222675555
+      ],
+      "factors": {
+        "volume": 2574,
+        "volume_12m": 30147,
+        "age75": 19.19191919191919,
+        "under18": 11.4996114996115,
+        "ambulance": 15.384615384615385,
+        "nhs24": 4.428904428904429,
+        "self_referral": 71.4063714063714,
+        "unknown_referral": 0,
+        "admitted": 19.65811965811966,
+        "home": 69.42501942501943,
+        "occupancy": 88.77437897762266,
+        "staffed_beds": 267.6373626373626,
+        "free_beds": 30.04395604395603,
+        "free_per_100_daily_visits": 36.37524117173832,
+        "cost_per_visit": 251.422661989543,
+        "visits_per_medical_wte": 1619.3997856377277,
+        "visits_per_nursing_wte": 655.7725694444445,
+        "emergency_stays": 7982,
+        "mean_inpatient_los": 9.308443998997745,
+        "free_per_100_daily_emergency_stays": 137.38466494667944
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 2574,
+          "episode_total": 2574,
+          "matches": true,
+          "age_categories": {
+            "18-24": 180,
+            "25-39": 484,
+            "40-64": 751,
+            "65-74": 365,
+            "75 plus": 494,
+            "Under 18": 296,
+            "": 4
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 2574,
+          "episode_total": 2574,
+          "matches": true,
+          "age_categories": {
+            "18-24": 180,
+            "25-39": 484,
+            "40-64": 751,
+            "65-74": 365,
+            "75 plus": 494,
+            "Under 18": 296,
+            "": 4
+          }
+        }
+      },
+      "cost_source": {
+        "row": 441,
+        "cost": 251.422661989543,
+        "medical": 18.66,
+        "nursing": 46.08,
+        "cost_attendances": 30218
+      }
+    },
+    {
+      "code": "C418H",
+      "hospital_code": "C418H",
+      "name": "Royal Alexandra Hospital",
+      "child": false,
+      "month": [
+        5358,
+        42.40388204553938,
+        16.610675625233295,
+        5.673758865248227
+      ],
+      "three_month": [
+        16001,
+        38.3851009311918,
+        13.667895756515218,
+        4.468470720579964
+      ],
+      "twelve_month": [
+        60209,
+        35.8202262120281,
+        11.38534106196748,
+        2.7603846601006494
+      ],
+      "factors": {
+        "volume": 5358,
+        "volume_12m": 60209,
+        "age75": 15.808137364688317,
+        "under18": 8.137364688316536,
+        "ambulance": 22.69503546099291,
+        "nhs24": 10.638297872340425,
+        "self_referral": 60.71295259425159,
+        "unknown_referral": 0.01866368047779022,
+        "admitted": 22.82568122433744,
+        "home": 64.85628966032101,
+        "occupancy": 90.04224254603618,
+        "staffed_beds": 535.8901098901099,
+        "free_beds": 53.36263736263737,
+        "free_per_100_daily_visits": 32.3495866687084,
+        "cost_per_visit": 237.572957956432,
+        "visits_per_medical_wte": 1737.8274948483956,
+        "visits_per_nursing_wte": 673.0589442480904,
+        "emergency_stays": 21605,
+        "mean_inpatient_los": 8.632862763249248,
+        "free_per_100_daily_emergency_stays": 90.15210662977385
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 5358,
+          "episode_total": 5358,
+          "matches": true,
+          "age_categories": {
+            "18-24": 557,
+            "25-39": 1255,
+            "40-64": 1657,
+            "65-74": 584,
+            "75 plus": 847,
+            "Under 18": 436,
+            "": 22
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 5358,
+          "episode_total": 5358,
+          "matches": true,
+          "age_categories": {
+            "18-24": 557,
+            "25-39": 1255,
+            "40-64": 1657,
+            "65-74": 584,
+            "75 plus": 847,
+            "Under 18": 436,
+            "": 22
+          }
+        }
+      },
+      "cost_source": {
+        "row": 442,
+        "cost": 237.572957956432,
+        "medical": 33.97,
+        "nursing": 87.71,
+        "cost_attendances": 59034
+      }
+    },
+    {
+      "code": "F704H",
+      "hospital_code": "F704H",
+      "name": "Victoria Hospital (NHS Fife)",
+      "child": false,
+      "month": [
+        6478,
+        46.603890089533806,
+        16.93423896264279,
+        5.680765668416178
+      ],
+      "three_month": [
+        19791,
+        41.336971350613915,
+        12.657268455358496,
+        3.284321156081047
+      ],
+      "twelve_month": [
+        75715,
+        38.28963877699267,
+        11.191969887076537,
+        3.3216667767285215
+      ],
+      "factors": {
+        "volume": 6478,
+        "volume_12m": 75715,
+        "age75": 14.711330657610374,
+        "under18": 19.450447669033654,
+        "ambulance": 24.51373880827416,
+        "nhs24": 15.9771534424205,
+        "self_referral": 53.99814757641247,
+        "unknown_referral": 0.015436863229391787,
+        "admitted": 30.580426057425132,
+        "home": 63.19851806112998,
+        "occupancy": 87.625,
+        "staffed_beds": 518.6813186813187,
+        "free_beds": 64.18681318681314,
+        "free_per_100_daily_visits": 30.942596332545463,
+        "cost_per_visit": 323.294005415188,
+        "visits_per_medical_wte": 2042.43553008596,
+        "visits_per_nursing_wte": 932.9973821989528,
+        "emergency_stays": 32466,
+        "mean_inpatient_los": 7.031787100351137,
+        "free_per_100_daily_emergency_stays": 72.16222144146737
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 6478,
+          "episode_total": 6478,
+          "matches": true,
+          "age_categories": {
+            "18-24": 582,
+            "25-39": 1189,
+            "40-64": 1807,
+            "65-74": 665,
+            "75 plus": 953,
+            "Under 18": 1260,
+            "": 22
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 6478,
+          "episode_total": 6478,
+          "matches": true,
+          "age_categories": {
+            "18-24": 582,
+            "25-39": 1189,
+            "40-64": 1807,
+            "65-74": 665,
+            "75 plus": 953,
+            "Under 18": 1260,
+            "": 22
+          }
+        }
+      },
+      "cost_source": {
+        "row": 436,
+        "cost": 323.294005415188,
+        "medical": 34.9,
+        "nursing": 76.4,
+        "cost_attendances": 71281
+      }
+    },
+    {
+      "code": "G107H",
+      "hospital_code": "G107H",
+      "name": "Glasgow Royal Infirmary",
+      "child": false,
+      "month": [
+        8000,
+        54.9375,
+        23.5,
+        7.225
+      ],
+      "three_month": [
+        23037,
+        49.69831141207622,
+        18.891348699917526,
+        5.209011590050788
+      ],
+      "twelve_month": [
+        86241,
+        48.888579677879434,
+        18.577010934474323,
+        5.672475968506859
+      ],
+      "factors": {
+        "volume": 8000,
+        "volume_12m": 86241,
+        "age75": 11.0625,
+        "under18": 5.3375,
+        "ambulance": 20.325,
+        "nhs24": 13.325,
+        "self_referral": 61.05,
+        "unknown_referral": 0,
+        "admitted": 23.4,
+        "home": 57.7125,
+        "occupancy": 92.88487684186029,
+        "staffed_beds": 897.1758241758242,
+        "free_beds": 63.835164835164846,
+        "free_per_100_daily_visits": 27.017120818213108,
+        "cost_per_visit": 277.070985502368,
+        "visits_per_medical_wte": 1195.8884416331225,
+        "visits_per_nursing_wte": 548.1056862357515,
+        "emergency_stays": 34094,
+        "mean_inpatient_los": 9.851000175984044,
+        "free_per_100_daily_emergency_stays": 68.33998699136261
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 8000,
+          "episode_total": 8000,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1263,
+            "25-39": 2189,
+            "40-64": 2407,
+            "65-74": 757,
+            "75 plus": 885,
+            "Under 18": 427,
+            "": 72
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 8000,
+          "episode_total": 8000,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1263,
+            "25-39": 2189,
+            "40-64": 2407,
+            "65-74": 757,
+            "75 plus": 885,
+            "Under 18": 427,
+            "": 72
+          }
+        }
+      },
+      "cost_source": {
+        "row": 443,
+        "cost": 277.070985502368,
+        "medical": 69.56,
+        "nursing": 151.77,
+        "cost_attendances": 83186
+      }
+    },
+    {
+      "code": "G405H",
+      "hospital_code": "G405H",
+      "name": "Queen Elizabeth University Hospital",
+      "child": false,
+      "month": [
+        8919,
+        57.405538737526626,
+        25.49613185334679,
+        11.335351496804574
+      ],
+      "three_month": [
+        27221,
+        55.64453914257375,
+        22.68469196576173,
+        9.158370375812792
+      ],
+      "twelve_month": [
+        104192,
+        51.673832923832926,
+        18.29123157248157,
+        6.811463452088452
+      ],
+      "factors": {
+        "volume": 8919,
+        "volume_12m": 104192,
+        "age75": 14.911985648615316,
+        "under18": 2.646036551182868,
+        "ambulance": 23.365848189258884,
+        "nhs24": 12.34443323242516,
+        "self_referral": 56.32918488619801,
+        "unknown_referral": 0.022424038569346338,
+        "admitted": 27.211570803901783,
+        "home": 61.01580894719139,
+        "occupancy": 94.64537729333694,
+        "staffed_beds": 1463.868131868132,
+        "free_beds": 78.38461538461547,
+        "free_per_100_daily_visits": 27.459291131166164,
+        "cost_per_visit": 285.697895036847,
+        "visits_per_medical_wte": 1117.1707982715488,
+        "visits_per_nursing_wte": 571.1196372514823,
+        "emergency_stays": 49044,
+        "mean_inpatient_los": 10.974329173803115,
+        "free_per_100_daily_emergency_stays": 58.33615654388844
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 8919,
+          "episode_total": 8919,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1098,
+            "25-39": 2238,
+            "40-64": 2886,
+            "65-74": 1063,
+            "75 plus": 1330,
+            "Under 18": 236,
+            "": 68
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 8919,
+          "episode_total": 8919,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1098,
+            "25-39": 2238,
+            "40-64": 2886,
+            "65-74": 1063,
+            "75 plus": 1330,
+            "Under 18": 236,
+            "": 68
+          }
+        }
+      },
+      "cost_source": {
+        "row": 444,
+        "cost": 285.697895036847,
+        "medical": 87.94,
+        "nursing": 172.02,
+        "cost_attendances": 98244
+      }
+    },
+    {
+      "code": "G513H",
+      "hospital_code": "G513H",
+      "name": "Royal Hospital for Children Glasgow",
+      "child": true,
+      "month": [
+        6603,
+        10.934423746781766,
+        0.6815084052703316,
+        0.28774799333636225
+      ],
+      "three_month": [
+        19780,
+        10.419615773508594,
+        0.41456016177957533,
+        0.09605662285136501
+      ],
+      "twelve_month": [
+        78473,
+        11.393727778981306,
+        0.31093497126400166,
+        0.024212149401705046
+      ],
+      "factors": {
+        "volume": 6603,
+        "volume_12m": 78473,
+        "age75": 0,
+        "under18": 99.84855368771771,
+        "ambulance": 4.725124943207633,
+        "nhs24": 16.431924882629108,
+        "self_referral": 67.01499318491595,
+        "unknown_referral": 0,
+        "admitted": 19.203392397395124,
+        "home": 77.25276389519915,
+        "cost_per_visit": 192.793466269513,
+        "visits_per_medical_wte": 1523.4453781512605,
+        "visits_per_nursing_wte": 838.335260115607
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 6603,
+          "episode_total": 6603,
+          "matches": true,
+          "age_categories": {
+            "Under 18": 6593,
+            "": 10
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 6603,
+          "episode_total": 6603,
+          "matches": true,
+          "age_categories": {
+            "Under 18": 6593,
+            "": 10
+          }
+        }
+      },
+      "cost_source": {
+        "row": 445,
+        "cost": 192.793466269513,
+        "medical": 47.6,
+        "nursing": 86.5,
+        "cost_attendances": 72516
+      }
+    },
+    {
+      "code": "H103H",
+      "hospital_code": "H103H",
+      "name": "Caithness General Hospital",
+      "child": false,
+      "month": [
+        924,
+        29.97835497835498,
+        17.64069264069264,
+        13.528138528138529
+      ],
+      "three_month": [
+        2814,
+        28.00284292821606,
+        15.209665955934613,
+        11.762615493958778
+      ],
+      "twelve_month": [
+        10590,
+        28.328611898016998,
+        15.38243626062323,
+        11.624173748819642
+      ],
+      "factors": {
+        "volume": 924,
+        "volume_12m": 10590,
+        "age75": 21.103896103896105,
+        "under18": 15.476190476190476,
+        "ambulance": 18.72294372294372,
+        "nhs24": 5.627705627705628,
+        "self_referral": 57.03463203463203,
+        "unknown_referral": 0,
+        "admitted": 9.848484848484848,
+        "home": 80.51948051948052,
+        "occupancy": 100,
+        "staffed_beds": 50.065934065934066,
+        "free_beds": 0,
+        "free_per_100_daily_visits": 0,
+        "cost_per_visit": 381.52659284977,
+        "visits_per_medical_wte": 1469.9310344827586,
+        "visits_per_nursing_wte": 463.54936929099614,
+        "emergency_stays": 1449,
+        "mean_inpatient_los": 15.950310559006212,
+        "free_per_100_daily_emergency_stays": 0
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 924,
+          "episode_total": 924,
+          "matches": true,
+          "age_categories": {
+            "18-24": 79,
+            "25-39": 127,
+            "40-64": 237,
+            "65-74": 116,
+            "75 plus": 195,
+            "Under 18": 143,
+            "": 27
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 924,
+          "episode_total": 924,
+          "matches": true,
+          "age_categories": {
+            "18-24": 79,
+            "25-39": 127,
+            "40-64": 237,
+            "65-74": 116,
+            "75 plus": 195,
+            "Under 18": 143,
+            "": 27
+          }
+        }
+      },
+      "cost_source": {
+        "row": 453,
+        "cost": 381.52659284977,
+        "medical": 7.25,
+        "nursing": 22.99,
+        "cost_attendances": 10657
+      }
+    },
+    {
+      "code": "H202H",
+      "hospital_code": "H202H",
+      "name": "Raigmore Hospital",
+      "child": false,
+      "month": [
+        3659,
+        38.64443837113966,
+        12.79037988521454,
+        5.274665209073517
+      ],
+      "three_month": [
+        11439,
+        40.01223883206574,
+        12.710901302561412,
+        5.393828131829705
+      ],
+      "twelve_month": [
+        42538,
+        38.0248248624759,
+        12.059805350510132,
+        5.413982791856693
+      ],
+      "factors": {
+        "volume": 3659,
+        "volume_12m": 42538,
+        "age75": 15.168078710030063,
+        "under18": 16.99918010385351,
+        "ambulance": 21.508608909538125,
+        "nhs24": 10.22137195955179,
+        "self_referral": 54.19513528286417,
+        "unknown_referral": 0,
+        "admitted": 20.49740366220279,
+        "home": 76.79693905438644,
+        "occupancy": 95.89305682626816,
+        "staffed_beds": 432.3956043956044,
+        "free_beds": 17.758241758241752,
+        "free_per_100_daily_visits": 15.23757168122206,
+        "cost_per_visit": 241.280226331769,
+        "visits_per_medical_wte": 1499.3604213694507,
+        "visits_per_nursing_wte": 698.5626643295356,
+        "emergency_stays": 15147,
+        "mean_inpatient_los": 10.445104641183072,
+        "free_per_100_daily_emergency_stays": 42.792356517846706
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 3659,
+          "episode_total": 3659,
+          "matches": true,
+          "age_categories": {
+            "18-24": 291,
+            "25-39": 593,
+            "40-64": 994,
+            "65-74": 354,
+            "75 plus": 555,
+            "Under 18": 622,
+            "": 250
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 3659,
+          "episode_total": 3659,
+          "matches": true,
+          "age_categories": {
+            "18-24": 291,
+            "25-39": 593,
+            "40-64": 994,
+            "65-74": 354,
+            "75 plus": 555,
+            "Under 18": 622,
+            "": 250
+          }
+        }
+      },
+      "cost_source": {
+        "row": 455,
+        "cost": 241.280226331769,
+        "medical": 26.58,
+        "nursing": 57.05,
+        "cost_attendances": 39853
+      }
+    },
+    {
+      "code": "H212H",
+      "hospital_code": "H212H",
+      "name": "Belford Hospital",
+      "child": false,
+      "month": [
+        886,
+        22.460496613995485,
+        9.029345372460497,
+        5.191873589164786
+      ],
+      "three_month": [
+        2992,
+        19.15106951871658,
+        5.447860962566845,
+        2.6737967914438503
+      ],
+      "twelve_month": [
+        10643,
+        18.227943249083904,
+        4.434839800808043,
+        1.9167527952644932
+      ],
+      "factors": {
+        "volume": 886,
+        "volume_12m": 10643,
+        "age75": 15.801354401805868,
+        "under18": 10.835214446952596,
+        "ambulance": 11.173814898419865,
+        "nhs24": 4.063205417607223,
+        "self_referral": 73.58916478555305,
+        "unknown_referral": 0.11286681715575621,
+        "admitted": 8.352144469525959,
+        "home": 83.63431151241535,
+        "occupancy": 99.88644965934898,
+        "staffed_beds": 29.032967032967033,
+        "free_beds": 0.03296703296703285,
+        "free_per_100_daily_visits": 0.11305991762629887,
+        "cost_per_visit": 343.752656659279,
+        "visits_per_medical_wte": 4638.317757009346,
+        "visits_per_nursing_wte": 399.9194198227236,
+        "emergency_stays": 1270,
+        "mean_inpatient_los": 8.84251968503937,
+        "free_per_100_daily_emergency_stays": 0.9474777191312591
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 886,
+          "episode_total": 886,
+          "matches": true,
+          "age_categories": {
+            "18-24": 71,
+            "25-39": 132,
+            "40-64": 230,
+            "65-74": 84,
+            "75 plus": 140,
+            "Under 18": 96,
+            "": 133
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 886,
+          "episode_total": 886,
+          "matches": true,
+          "age_categories": {
+            "18-24": 71,
+            "25-39": 132,
+            "40-64": 230,
+            "65-74": 84,
+            "75 plus": 140,
+            "Under 18": 96,
+            "": 133
+          }
+        }
+      },
+      "cost_source": {
+        "row": 457,
+        "cost": 343.752656659279,
+        "medical": 2.14,
+        "nursing": 24.82,
+        "cost_attendances": 9926
+      }
+    },
+    {
+      "code": "L106H",
+      "hospital_code": "L106H",
+      "name": "University Hospital Monklands",
+      "child": false,
+      "month": [
+        5459,
+        50.2289796666056,
+        22.861329913903646,
+        10.331562557244917
+      ],
+      "three_month": [
+        16893,
+        51.55389806428698,
+        21.58882377316048,
+        8.364411294619073
+      ],
+      "twelve_month": [
+        65145,
+        49.111980965538415,
+        19.957018957709725,
+        8.201703891319365
+      ],
+      "factors": {
+        "volume": 5459,
+        "volume_12m": 65145,
+        "age75": 14.526470049459608,
+        "under18": 13.33577578311046,
+        "ambulance": 13.299139036453562,
+        "nhs24": 11.998534530133725,
+        "self_referral": 50.39384502656164,
+        "unknown_referral": 3.9384502656164133,
+        "admitted": 32.99139036453563,
+        "home": 64.38908224949624,
+        "occupancy": 94.12694889862954,
+        "staffed_beds": 396.1098901098901,
+        "free_beds": 23.263736263736234,
+        "free_per_100_daily_visits": 13.034405919508368,
+        "cost_per_visit": 209.757952931936,
+        "visits_per_medical_wte": 1783.9396389113447,
+        "visits_per_nursing_wte": 699.2184199408533,
+        "emergency_stays": 20295,
+        "mean_inpatient_los": 6.436511456023651,
+        "free_per_100_daily_emergency_stays": 41.83919061967838
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 5459,
+          "episode_total": 5459,
+          "matches": true,
+          "age_categories": {
+            "18-24": 434,
+            "25-39": 1045,
+            "40-64": 1772,
+            "65-74": 643,
+            "75 plus": 793,
+            "Under 18": 728,
+            "": 44
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 5459,
+          "episode_total": 5459,
+          "matches": true,
+          "age_categories": {
+            "18-24": 434,
+            "25-39": 1045,
+            "40-64": 1772,
+            "65-74": 643,
+            "75 plus": 793,
+            "Under 18": 728,
+            "": 44
+          }
+        }
+      },
+      "cost_source": {
+        "row": 465,
+        "cost": 209.757952931936,
+        "medical": 37.11,
+        "nursing": 94.68,
+        "cost_attendances": 66202
+      }
+    },
+    {
+      "code": "L302H",
+      "hospital_code": "L302H",
+      "name": "University Hospital Hairmyres",
+      "child": false,
+      "month": [
+        5635,
+        58.31410825199645,
+        29.547471162377995,
+        14.445430346051465
+      ],
+      "three_month": [
+        17048,
+        56.25879868606288,
+        28.490145471609573,
+        14.277334584702018
+      ],
+      "twelve_month": [
+        65575,
+        53.26725123903927,
+        24.33701868089973,
+        12.257720167746855
+      ],
+      "factors": {
+        "volume": 5635,
+        "volume_12m": 65575,
+        "age75": 16.78793256433008,
+        "under18": 13.806566104702751,
+        "ambulance": 12.422360248447205,
+        "nhs24": 13.46938775510204,
+        "self_referral": 53.558118899733806,
+        "unknown_referral": 0.1419698314108252,
+        "admitted": 25.643300798580302,
+        "home": 70.71872227151731,
+        "occupancy": 92.74429797028667,
+        "staffed_beds": 420.13186813186815,
+        "free_beds": 30.48351648351644,
+        "free_per_100_daily_visits": 16.96756922071445,
+        "cost_per_visit": 229.728116836108,
+        "visits_per_medical_wte": 1725.2783057290253,
+        "visits_per_nursing_wte": 542.6765735758818,
+        "emergency_stays": 15925,
+        "mean_inpatient_los": 8.382731554160125,
+        "free_per_100_daily_emergency_stays": 69.86802836096389
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 5635,
+          "episode_total": 5635,
+          "matches": true,
+          "age_categories": {
+            "18-24": 418,
+            "25-39": 964,
+            "40-64": 1727,
+            "65-74": 753,
+            "75 plus": 946,
+            "Under 18": 778,
+            "": 49
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 5635,
+          "episode_total": 5635,
+          "matches": true,
+          "age_categories": {
+            "18-24": 418,
+            "25-39": 964,
+            "40-64": 1727,
+            "65-74": 753,
+            "75 plus": 946,
+            "Under 18": 778,
+            "": 49
+          }
+        }
+      },
+      "cost_source": {
+        "row": 466,
+        "cost": 229.728116836108,
+        "medical": 36.83,
+        "nursing": 117.09,
+        "cost_attendances": 63542
+      }
+    },
+    {
+      "code": "L308H",
+      "hospital_code": "L308H",
+      "name": "University Hospital Wishaw",
+      "child": false,
+      "month": [
+        6184,
+        47.83311772315653,
+        29.31759379042691,
+        16.041397153945667
+      ],
+      "three_month": [
+        18763,
+        46.831530139103556,
+        28.177796727602196,
+        15.594521132015137
+      ],
+      "twelve_month": [
+        72128,
+        44.83279724933452,
+        25.809671694764862,
+        14.302351375332742
+      ],
+      "factors": {
+        "volume": 6184,
+        "volume_12m": 72128,
+        "age75": 14.828589909443727,
+        "under18": 17.78783958602846,
+        "ambulance": 10.042043984476066,
+        "nhs24": 12.96895213454075,
+        "self_referral": 51.746442432082794,
+        "unknown_referral": 0.21021992238033635,
+        "admitted": 38.098318240620955,
+        "home": 59.152652005174645,
+        "occupancy": 96.84309644166915,
+        "staffed_beds": 443.4725274725275,
+        "free_beds": 14,
+        "free_per_100_daily_visits": 7.0846273291925455,
+        "cost_per_visit": 203.068964067493,
+        "visits_per_medical_wte": 1859.197498697238,
+        "visits_per_nursing_wte": 728.4941296579888,
+        "emergency_stays": 20578,
+        "mean_inpatient_los": 8.21280007775294,
+        "free_per_100_daily_emergency_stays": 24.832345223053746
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 6184,
+          "episode_total": 6184,
+          "matches": true,
+          "age_categories": {
+            "18-24": 459,
+            "25-39": 1136,
+            "40-64": 1776,
+            "65-74": 742,
+            "75 plus": 917,
+            "Under 18": 1100,
+            "": 54
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 6184,
+          "episode_total": 6184,
+          "matches": true,
+          "age_categories": {
+            "18-24": 459,
+            "25-39": 1136,
+            "40-64": 1776,
+            "65-74": 742,
+            "75 plus": 917,
+            "Under 18": 1100,
+            "": 54
+          }
+        }
+      },
+      "cost_source": {
+        "row": 467,
+        "cost": 203.068964067493,
+        "medical": 38.38,
+        "nursing": 97.95,
+        "cost_attendances": 71356
+      }
+    },
+    {
+      "code": "N101H",
+      "hospital_code": "N101H",
+      "name": "Aberdeen Royal Infirmary",
+      "child": false,
+      "month": [
+        6118,
+        54.23340961098398,
+        23.27558025498529,
+        8.417783589408304
+      ],
+      "three_month": [
+        17832,
+        53.73485868102288,
+        24.02422611036339,
+        7.957604306864065
+      ],
+      "twelve_month": [
+        63256,
+        56.77248008094094,
+        28.157012773491843,
+        10.340521057291008
+      ],
+      "factors": {
+        "volume": 6118,
+        "volume_12m": 63256,
+        "age75": 17.554756456358287,
+        "under18": 3.350768224910101,
+        "ambulance": 28.14645308924485,
+        "nhs24": 14.024190912062766,
+        "self_referral": 43.33115397188624,
+        "unknown_referral": 0.032690421706440015,
+        "admitted": 25.596600196142532,
+        "home": 70.33344230140568,
+        "occupancy": 94.89578254509995,
+        "staffed_beds": 721.2307692307693,
+        "free_beds": 36.81318681318692,
+        "free_per_100_daily_visits": 21.241958370452167,
+        "cost_per_visit": 356.172107201829,
+        "visits_per_medical_wte": 1198.8470741788124,
+        "visits_per_nursing_wte": 448.02048613933823,
+        "emergency_stays": 33737,
+        "mean_inpatient_los": 8.122536087974627,
+        "free_per_100_daily_emergency_stays": 39.82812101494865
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 6118,
+          "episode_total": 6118,
+          "matches": true,
+          "age_categories": {
+            "18-24": 906,
+            "25-39": 1254,
+            "40-64": 1784,
+            "65-74": 661,
+            "75 plus": 1074,
+            "Under 18": 205,
+            "": 234
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 6118,
+          "episode_total": 6118,
+          "matches": true,
+          "age_categories": {
+            "18-24": 906,
+            "25-39": 1254,
+            "40-64": 1784,
+            "65-74": 661,
+            "75 plus": 1074,
+            "Under 18": 205,
+            "": 234
+          }
+        }
+      },
+      "cost_source": {
+        "row": 469,
+        "cost": 356.172107201829,
+        "medical": 45.97,
+        "nursing": 123.01,
+        "cost_attendances": 55111
+      }
+    },
+    {
+      "code": "N121H",
+      "hospital_code": "N121H",
+      "name": "Royal Aberdeen Children's Hospital",
+      "child": true,
+      "month": [
+        1601,
+        16.42723297938788,
+        0.6870705808869456,
+        0.12492192379762648
+      ],
+      "three_month": [
+        5133,
+        16.05299045392558,
+        0.46756282875511396,
+        0.058445353594389245
+      ],
+      "twelve_month": [
+        19585,
+        16.538166964513657,
+        0.9446004595353586,
+        0.07658922644881287
+      ],
+      "factors": {
+        "volume": 1601,
+        "volume_12m": 19585,
+        "age75": 0,
+        "under18": 98.93816364772017,
+        "ambulance": 7.495315427857589,
+        "nhs24": 21.36164896939413,
+        "self_referral": 58.151155527795126,
+        "unknown_referral": 0.24984384759525297,
+        "admitted": 11.805121798875703,
+        "home": 87.38288569643973,
+        "cost_per_visit": 272.700936741066,
+        "visits_per_medical_wte": 1700.4916420845625,
+        "visits_per_nursing_wte": 470.7131192161132
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 1601,
+          "episode_total": 1601,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1,
+            "25-39": 2,
+            "Under 18": 1584,
+            "": 14
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 1601,
+          "episode_total": 1601,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1,
+            "25-39": 2,
+            "Under 18": 1584,
+            "": 14
+          }
+        }
+      },
+      "cost_source": {
+        "row": 470,
+        "cost": 272.700936741066,
+        "medical": 10.17,
+        "nursing": 36.74,
+        "cost_attendances": 17294
+      }
+    },
+    {
+      "code": "N411H",
+      "hospital_code": "N411H",
+      "name": "Dr Gray's Hospital",
+      "child": false,
+      "month": [
+        2403,
+        36.28797336662505,
+        14.481897627965044,
+        8.489388264669163
+      ],
+      "three_month": [
+        7657,
+        36.72456575682382,
+        14.953637194723782,
+        7.992686430716991
+      ],
+      "twelve_month": [
+        29565,
+        37.906308134618634,
+        14.635548790799932,
+        7.1097581599864705
+      ],
+      "factors": {
+        "volume": 2403,
+        "volume_12m": 29565,
+        "age75": 18.476903870162296,
+        "under18": 19.350811485642947,
+        "ambulance": 18.476903870162296,
+        "nhs24": 10.403662089055347,
+        "self_referral": 56.30461922596754,
+        "unknown_referral": 0.08322929671244278,
+        "admitted": 21.0153974198918,
+        "home": 76.57095297544736,
+        "occupancy": 96.87126345157434,
+        "staffed_beds": 110.28571428571428,
+        "free_beds": 3.450549450549431,
+        "free_per_100_daily_visits": 4.259937593270903,
+        "cost_per_visit": 284.619234406192,
+        "visits_per_medical_wte": 1031.1664860960634,
+        "visits_per_nursing_wte": 905.2948636651871,
+        "emergency_stays": 5035,
+        "mean_inpatient_los": 10.854021847070506,
+        "free_per_100_daily_emergency_stays": 25.01391359385387
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 2403,
+          "episode_total": 2403,
+          "matches": true,
+          "age_categories": {
+            "18-24": 190,
+            "25-39": 368,
+            "40-64": 611,
+            "65-74": 265,
+            "75 plus": 444,
+            "Under 18": 465,
+            "": 60
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 2403,
+          "episode_total": 2403,
+          "matches": true,
+          "age_categories": {
+            "18-24": 190,
+            "25-39": 368,
+            "40-64": 611,
+            "65-74": 265,
+            "75 plus": 444,
+            "Under 18": 465,
+            "": 60
+          }
+        }
+      },
+      "cost_source": {
+        "row": 476,
+        "cost": 284.619234406192,
+        "medical": 27.69,
+        "nursing": 31.54,
+        "cost_attendances": 28553
+      }
+    },
+    {
+      "code": "R103H",
+      "hospital_code": "R103H",
+      "name": "Balfour Hospital",
+      "child": false,
+      "month": [
+        672,
+        9.523809523809524,
+        0.2976190476190476,
+        0.1488095238095238
+      ],
+      "three_month": [
+        2237,
+        8.091193562807332,
+        0.3129190880643719,
+        0.08940545373267769
+      ],
+      "twelve_month": [
+        8599,
+        6.942667752064193,
+        0.30236073962088617,
+        0.06977555529712758
+      ],
+      "factors": {
+        "volume": 672,
+        "volume_12m": 8599,
+        "age75": 18.601190476190474,
+        "under18": 15.327380952380953,
+        "ambulance": 12.202380952380953,
+        "nhs24": 4.761904761904762,
+        "self_referral": 62.5,
+        "unknown_referral": 0.1488095238095238,
+        "admitted": 19.196428571428573,
+        "home": 77.23214285714286,
+        "occupancy": 97.20213769254951,
+        "staffed_beds": 34.956043956043956,
+        "free_beds": 0.9780219780219781,
+        "free_per_100_daily_visits": 4.1513899520644495,
+        "cost_per_visit": 405.744932197288,
+        "visits_per_medical_wte": 4045.145631067961,
+        "visits_per_nursing_wte": 510.913549969344,
+        "emergency_stays": 1575,
+        "mean_inpatient_los": 9.21968253968254,
+        "free_per_100_daily_emergency_stays": 22.66527123669981
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 672,
+          "episode_total": 672,
+          "matches": true,
+          "age_categories": {
+            "18-24": 42,
+            "25-39": 108,
+            "40-64": 167,
+            "65-74": 90,
+            "75 plus": 125,
+            "Under 18": 103,
+            "": 37
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 672,
+          "episode_total": 672,
+          "matches": true,
+          "age_categories": {
+            "18-24": 42,
+            "25-39": 108,
+            "40-64": 167,
+            "65-74": 90,
+            "75 plus": 125,
+            "Under 18": 103,
+            "": 37
+          }
+        }
+      },
+      "cost_source": {
+        "row": 478,
+        "cost": 405.744932197288,
+        "medical": 2.06,
+        "nursing": 16.31,
+        "cost_attendances": 8333
+      }
+    },
+    {
+      "code": "S308H",
+      "hospital_code": "S308H",
+      "name": "St John's Hospital",
+      "child": false,
+      "month": [
+        6031,
+        36.97562593268115,
+        10.263637870999835,
+        4.9742994528270605
+      ],
+      "three_month": [
+        18471,
+        34.32948946997997,
+        10.362189377943803,
+        4.877916734340317
+      ],
+      "twelve_month": [
+        70222,
+        33.59203668366039,
+        11.24576343596024,
+        6.112044658369172
+      ],
+      "factors": {
+        "volume": 6031,
+        "volume_12m": 70222,
+        "age75": 11.308240756093516,
+        "under18": 20.195655778477864,
+        "ambulance": 13.26479854087216,
+        "nhs24": 16.54783617973802,
+        "self_referral": 44.51998010280219,
+        "unknown_referral": 12.800530591941635,
+        "admitted": 15.917758249046592,
+        "home": 70.58530923561598,
+        "occupancy": 84.21456232506422,
+        "staffed_beds": 286.6043956043956,
+        "free_beds": 45.24175824175825,
+        "free_per_100_daily_visits": 23.51576679422654,
+        "cost_per_visit": 265.829562088852,
+        "visits_per_medical_wte": 1172.2348563158982,
+        "visits_per_nursing_wte": 780.7904158633985,
+        "emergency_stays": 13830,
+        "mean_inpatient_los": 5.946637744034708,
+        "free_per_100_daily_emergency_stays": 119.4016034580026
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 6031,
+          "episode_total": 6031,
+          "matches": true,
+          "age_categories": {
+            "18-24": 549,
+            "25-39": 1252,
+            "40-64": 1688,
+            "65-74": 550,
+            "75 plus": 682,
+            "Under 18": 1218,
+            "": 92
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 6031,
+          "episode_total": 6031,
+          "matches": true,
+          "age_categories": {
+            "18-24": 549,
+            "25-39": 1252,
+            "40-64": 1688,
+            "65-74": 550,
+            "75 plus": 682,
+            "Under 18": 1218,
+            "": 92
+          }
+        }
+      },
+      "cost_source": {
+        "row": 480,
+        "cost": 265.829562088852,
+        "medical": 48.37,
+        "nursing": 72.62,
+        "cost_attendances": 56701
+      }
+    },
+    {
+      "code": "S314H",
+      "hospital_code": "S314H",
+      "name": "Royal Infirmary of Edinburgh",
+      "child": false,
+      "month": [
+        11924,
+        52.7339818852734,
+        17.87990607178799,
+        8.126467628312646
+      ],
+      "three_month": [
+        36428,
+        53.178873394092456,
+        17.832436587240583,
+        7.458548369386186
+      ],
+      "twelve_month": [
+        136829,
+        46.63265828150465,
+        15.261384647991289,
+        6.97512954125222
+      ],
+      "factors": {
+        "volume": 11924,
+        "volume_12m": 136829,
+        "age75": 14.709828916470983,
+        "under18": 2.9100972827910097,
+        "ambulance": 21.024823884602483,
+        "nhs24": 12.562898356256289,
+        "self_referral": 45.85709493458571,
+        "unknown_referral": 4.6293190204629315,
+        "admitted": 25.847031197584702,
+        "home": 69.29721569942973,
+        "occupancy": 90.53419393726298,
+        "staffed_beds": 875.0989010989011,
+        "free_beds": 82.83516483516485,
+        "free_per_100_daily_visits": 22.096803429708007,
+        "cost_per_visit": 324.605827816751,
+        "visits_per_medical_wte": 1241.5865876098958,
+        "visits_per_nursing_wte": 567.267631947688,
+        "emergency_stays": 30611,
+        "mean_inpatient_los": 9.275456535232433,
+        "free_per_100_daily_emergency_stays": 98.77114489835408
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 11924,
+          "episode_total": 11924,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1531,
+            "25-39": 2771,
+            "40-64": 3495,
+            "65-74": 1220,
+            "75 plus": 1754,
+            "Under 18": 347,
+            "": 806
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 11924,
+          "episode_total": 11924,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1531,
+            "25-39": 2771,
+            "40-64": 3495,
+            "65-74": 1220,
+            "75 plus": 1754,
+            "Under 18": 347,
+            "": 806
+          }
+        }
+      },
+      "cost_source": {
+        "row": 481,
+        "cost": 324.605827816751,
+        "medical": 97.82,
+        "nursing": 214.1,
+        "cost_attendances": 121452
+      }
+    },
+    {
+      "code": "S319H",
+      "hospital_code": "S319H",
+      "name": "Royal Hospital for Children and Young People (Edinburgh)",
+      "child": true,
+      "month": [
+        4729,
+        7.422288010150138,
+        0.3171917953055614,
+        0.04229223937407486
+      ],
+      "three_month": [
+        14335,
+        7.23404255319149,
+        0.2650854551796303,
+        0.027903732124171608
+      ],
+      "twelve_month": [
+        57009,
+        10.350997210966689,
+        0.4823799750916522,
+        0.022803417004332648
+      ],
+      "factors": {
+        "volume": 4729,
+        "volume_12m": 57009,
+        "age75": 0.02114611968703743,
+        "under18": 97.65278071473884,
+        "ambulance": 4.250370057094523,
+        "nhs24": 9.600338337914993,
+        "self_referral": 65.06661027701416,
+        "unknown_referral": 9.832945654472404,
+        "admitted": 13.00486360752802,
+        "home": 83.06195813068302,
+        "cost_per_visit": 221.091591323303,
+        "visits_per_medical_wte": 2573.1494252873563,
+        "visits_per_nursing_wte": 890.7528250835588
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 4729,
+          "episode_total": 4729,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1,
+            "75 plus": 1,
+            "Under 18": 4618,
+            "": 109
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 4729,
+          "episode_total": 4729,
+          "matches": true,
+          "age_categories": {
+            "18-24": 1,
+            "75 plus": 1,
+            "Under 18": 4618,
+            "": 109
+          }
+        }
+      },
+      "cost_source": {
+        "row": 482,
+        "cost": 221.091591323303,
+        "medical": 21.75,
+        "nursing": 62.83,
+        "cost_attendances": 55966
+      }
+    },
+    {
+      "code": "T101H",
+      "hospital_code": "T101H",
+      "name": "Ninewells Hospital",
+      "child": false,
+      "month": [
+        5506,
+        15.310570286959681,
+        1.1623683254631312,
+        0.0726480203414457
+      ],
+      "three_month": [
+        16854,
+        13.62881215141806,
+        0.8959297496143349,
+        0.08899964400142399
+      ],
+      "twelve_month": [
+        65002,
+        13.25189994154026,
+        0.8368973262361158,
+        0.07076705332143626
+      ],
+      "factors": {
+        "volume": 5506,
+        "volume_12m": 65002,
+        "age75": 14.565928078459862,
+        "under18": 19.487831456592808,
+        "ambulance": 28.205593897566292,
+        "nhs24": 11.932437341082455,
+        "self_referral": 47.38467126770796,
+        "unknown_referral": 0,
+        "admitted": 37.92226661823465,
+        "home": 52.74246276788958,
+        "occupancy": 85.01995773655787,
+        "staffed_beds": 702.032967032967,
+        "free_beds": 105.16483516483515,
+        "free_per_100_daily_visits": 59.05228275309196,
+        "cost_per_visit": 167.979538256981,
+        "visits_per_medical_wte": 1607.7456968350914,
+        "visits_per_nursing_wte": 913.4227129337539,
+        "emergency_stays": 41475,
+        "mean_inpatient_los": 5.998529234478601,
+        "free_per_100_daily_emergency_stays": 92.5501261848459
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 5506,
+          "episode_total": 5506,
+          "matches": true,
+          "age_categories": {
+            "18-24": 722,
+            "25-39": 998,
+            "40-64": 1349,
+            "65-74": 554,
+            "75 plus": 802,
+            "Under 18": 1073,
+            "": 8
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 5506,
+          "episode_total": 5506,
+          "matches": true,
+          "age_categories": {
+            "18-24": 722,
+            "25-39": 998,
+            "40-64": 1349,
+            "65-74": 554,
+            "75 plus": 802,
+            "Under 18": 1073,
+            "": 8
+          }
+        }
+      },
+      "cost_source": {
+        "row": 484,
+        "cost": 167.979538256981,
+        "medical": 36.02,
+        "nursing": 63.4,
+        "cost_attendances": 57911
+      }
+    },
+    {
+      "code": "T202H",
+      "hospital_code": "T202H",
+      "name": "Perth Royal Infirmary",
+      "child": false,
+      "month": [
+        2041,
+        10.142087212150907,
+        1.02890739833415,
+        0.34296913277804997
+      ],
+      "three_month": [
+        6637,
+        12.385113756215157,
+        1.009492240470092,
+        0.15067048365225252
+      ],
+      "twelve_month": [
+        25774,
+        12.372933964460309,
+        0.9660898579964305,
+        0.10863661053775123
+      ],
+      "factors": {
+        "volume": 2041,
+        "volume_12m": 25774,
+        "age75": 14.64968152866242,
+        "under18": 18.5203331700147,
+        "ambulance": 9.26016658500735,
+        "nhs24": 1.8128368446839784,
+        "self_referral": 74.47329740323372,
+        "unknown_referral": 0.04899559039686428,
+        "admitted": 12.150906418422341,
+        "home": 74.13032827045566,
+        "occupancy": 73.73263236950807,
+        "staffed_beds": 234.1098901098901,
+        "free_beds": 61.49450549450549,
+        "free_per_100_daily_visits": 87.08580160430863,
+        "cost_per_visit": 201.159643379907,
+        "visits_per_medical_wte": 1608.0599144079886,
+        "visits_per_nursing_wte": 689.0281173594133,
+        "emergency_stays": 7995,
+        "mean_inpatient_los": 6.505065666041276,
+        "free_per_100_daily_emergency_stays": 280.7441464101877
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 2041,
+          "episode_total": 2041,
+          "matches": true,
+          "age_categories": {
+            "18-24": 199,
+            "25-39": 396,
+            "40-64": 567,
+            "65-74": 201,
+            "75 plus": 299,
+            "Under 18": 378,
+            "": 1
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 2041,
+          "episode_total": 2041,
+          "matches": true,
+          "age_categories": {
+            "18-24": 199,
+            "25-39": 396,
+            "40-64": 567,
+            "65-74": 201,
+            "75 plus": 299,
+            "Under 18": 378,
+            "": 1
+          }
+        }
+      },
+      "cost_source": {
+        "row": 485,
+        "cost": 201.159643379907,
+        "medical": 14.02,
+        "nursing": 32.72,
+        "cost_attendances": 22545
+      }
+    },
+    {
+      "code": "V217H",
+      "hospital_code": "V217H",
+      "name": "Forth Valley Royal Hospital",
+      "child": false,
+      "month": [
+        5773,
+        54.65096137190369,
+        24.42404295860038,
+        9.613719036895894
+      ],
+      "three_month": [
+        17467,
+        54.03331997480964,
+        24.537699662220188,
+        9.78988950592546
+      ],
+      "twelve_month": [
+        66625,
+        52.93808630393996,
+        24.4562851782364,
+        10.497560975609757
+      ],
+      "factors": {
+        "volume": 5773,
+        "volume_12m": 66625,
+        "age75": 16.90628789191062,
+        "under18": 17.30469426641261,
+        "ambulance": 28.425428719902996,
+        "nhs24": 20.82106357179976,
+        "self_referral": 43.51290490213061,
+        "unknown_referral": 0,
+        "admitted": 31.33552745539581,
+        "home": 58.11536462844275,
+        "occupancy": 76.40310778162099,
+        "staffed_beds": 632.2307692307693,
+        "free_beds": 149.1868131868133,
+        "free_per_100_daily_visits": 81.73086200853562,
+        "cost_per_visit": 282.378940203262,
+        "visits_per_medical_wte": 1339.4892359645419,
+        "visits_per_nursing_wte": 611.7698091382302,
+        "emergency_stays": 34716,
+        "mean_inpatient_los": 5.970820371010485,
+        "free_per_100_daily_emergency_stays": 156.8532861308528
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 5773,
+          "episode_total": 5773,
+          "matches": true,
+          "age_categories": {
+            "18-24": 515,
+            "25-39": 1026,
+            "40-64": 1633,
+            "65-74": 620,
+            "75 plus": 976,
+            "Under 18": 999,
+            "": 4
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 5773,
+          "episode_total": 5773,
+          "matches": true,
+          "age_categories": {
+            "18-24": 515,
+            "25-39": 1026,
+            "40-64": 1633,
+            "65-74": 620,
+            "75 plus": 976,
+            "Under 18": 999,
+            "": 4
+          }
+        }
+      },
+      "cost_source": {
+        "row": 488,
+        "cost": 282.378940203262,
+        "medical": 47.38,
+        "nursing": 103.74,
+        "cost_attendances": 63465
+      }
+    },
+    {
+      "code": "W107H",
+      "hospital_code": "W107H",
+      "name": "Western Isles Hospital",
+      "child": false,
+      "month": [
+        545,
+        7.522935779816514,
+        0.1834862385321101,
+        0
+      ],
+      "three_month": [
+        1744,
+        6.708715596330276,
+        0.286697247706422,
+        0
+      ],
+      "twelve_month": [
+        6550,
+        7.694656488549619,
+        0.3053435114503817,
+        0.015267175572519083
+      ],
+      "factors": {
+        "volume": 545,
+        "volume_12m": 6550,
+        "age75": 18.165137614678898,
+        "under18": 17.24770642201835,
+        "ambulance": 17.61467889908257,
+        "nhs24": 6.238532110091743,
+        "self_referral": 63.85321100917431,
+        "unknown_referral": 0,
+        "admitted": 22.38532110091743,
+        "home": 71.92660550458716,
+        "occupancy": 94.49210706932053,
+        "staffed_beds": 64.04395604395604,
+        "free_beds": 3.5274725274725256,
+        "free_per_100_daily_visits": 19.656907977518653,
+        "cost_per_visit": 567.36916112057,
+        "visits_per_medical_wte": 1302.6209677419356,
+        "visits_per_nursing_wte": 314.8635477582846,
+        "emergency_stays": 2038,
+        "mean_inpatient_los": 11.035328753680078,
+        "free_per_100_daily_emergency_stays": 63.176029073968195
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 545,
+          "episode_total": 545,
+          "matches": true,
+          "age_categories": {
+            "18-24": 34,
+            "25-39": 78,
+            "40-64": 148,
+            "65-74": 69,
+            "75 plus": 99,
+            "Under 18": 94,
+            "": 23
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 545,
+          "episode_total": 545,
+          "matches": true,
+          "age_categories": {
+            "18-24": 34,
+            "25-39": 78,
+            "40-64": 148,
+            "65-74": 69,
+            "75 plus": 99,
+            "Under 18": 94,
+            "": 23
+          }
+        }
+      },
+      "cost_source": {
+        "row": 491,
+        "cost": 567.36916112057,
+        "medical": 4.96,
+        "nursing": 20.52,
+        "cost_attendances": 6461
+      }
+    },
+    {
+      "code": "Y144H",
+      "hospital_code": "Y144H",
+      "name": "Galloway Community Hospital",
+      "child": false,
+      "month": [
+        1266,
+        12.164296998420221,
+        1.9747235387045814,
+        0.7109004739336493
+      ],
+      "three_month": [
+        3901,
+        12.76595744680851,
+        2.0763906690592155,
+        0.6664957703153037
+      ],
+      "twelve_month": [
+        15128,
+        15.501057641459544,
+        2.809360126916975,
+        0.8857747223691169
+      ],
+      "factors": {
+        "volume": 1266,
+        "volume_12m": 15128,
+        "age75": 18.246445497630333,
+        "under18": 14.849921011058452,
+        "ambulance": 11.532385466034755,
+        "nhs24": 2.211690363349131,
+        "self_referral": 62.7172195892575,
+        "unknown_referral": 2.448657187993681,
+        "admitted": 7.5829383886255926,
+        "home": 83.80726698262244,
+        "occupancy": 17.916666666666668,
+        "staffed_beds": 2.6373626373626373,
+        "free_beds": 2.1648351648351647,
+        "free_per_100_daily_visits": 5.223194309656498,
+        "cost_per_visit": 191.286708943089,
+        "visits_per_medical_wte": 4850.157728706625,
+        "visits_per_nursing_wte": 604.8387096774193,
+        "emergency_stays": 124,
+        "mean_inpatient_los": 24.991935483870968,
+        "free_per_100_daily_emergency_stays": 637.2297057780928
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 1266,
+          "episode_total": 1266,
+          "matches": true,
+          "age_categories": {
+            "18-24": 87,
+            "25-39": 209,
+            "40-64": 345,
+            "65-74": 176,
+            "75 plus": 231,
+            "Under 18": 188,
+            "": 30
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 1266,
+          "episode_total": 1266,
+          "matches": true,
+          "age_categories": {
+            "18-24": 87,
+            "25-39": 209,
+            "40-64": 345,
+            "65-74": 176,
+            "75 plus": 231,
+            "Under 18": 188,
+            "": 30
+          }
+        }
+      },
+      "cost_source": {
+        "row": 494,
+        "cost": 191.286708943089,
+        "medical": 3.17,
+        "nursing": 25.42,
+        "cost_attendances": 15375
+      }
+    },
+    {
+      "code": "Y146H",
+      "hospital_code": "Y146H",
+      "name": "Dumfries & Galloway Royal Infirmary",
+      "child": false,
+      "month": [
+        3484,
+        36.76808266360505,
+        12.80137772675086,
+        6.027554535017222
+      ],
+      "three_month": [
+        10670,
+        33.0834114339269,
+        11.312089971883786,
+        5.3983130271790065
+      ],
+      "twelve_month": [
+        41082,
+        31.339759505379487,
+        10.661603622024245,
+        4.817194878535612
+      ],
+      "factors": {
+        "volume": 3484,
+        "volume_12m": 41082,
+        "age75": 17.766934557979333,
+        "under18": 16.791044776119403,
+        "ambulance": 22.2158438576349,
+        "nhs24": 0.4305396096440873,
+        "self_referral": 59.55797933409874,
+        "unknown_referral": 0.0574052812858783,
+        "admitted": 21.814006888633756,
+        "home": 73.42135476463835,
+        "occupancy": 93.51338949162542,
+        "staffed_beds": 335.2637362637363,
+        "free_beds": 21.747252747252787,
+        "free_per_100_daily_visits": 19.321715721598917,
+        "cost_per_visit": 299.826930256811,
+        "visits_per_medical_wte": 1224.2259814873923,
+        "visits_per_nursing_wte": 642.8930606771706,
+        "emergency_stays": 14257,
+        "mean_inpatient_los": 8.984498842673775,
+        "free_per_100_daily_emergency_stays": 55.67613981024948
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 3484,
+          "episode_total": 3484,
+          "matches": true,
+          "age_categories": {
+            "18-24": 272,
+            "25-39": 571,
+            "40-64": 962,
+            "65-74": 424,
+            "75 plus": 619,
+            "Under 18": 585,
+            "": 51
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 3484,
+          "episode_total": 3484,
+          "matches": true,
+          "age_categories": {
+            "18-24": 272,
+            "25-39": 571,
+            "40-64": 962,
+            "65-74": 424,
+            "75 plus": 619,
+            "Under 18": 585,
+            "": 51
+          }
+        }
+      },
+      "cost_source": {
+        "row": 495,
+        "cost": 299.826930256811,
+        "medical": 31.33,
+        "nursing": 59.66,
+        "cost_attendances": 38355
+      }
+    },
+    {
+      "code": "Z102H",
+      "hospital_code": "Z102H",
+      "name": "Gilbert Bain Hospital",
+      "child": false,
+      "month": [
+        732,
+        11.748633879781421,
+        0.6830601092896175,
+        0.1366120218579235
+      ],
+      "three_month": [
+        2283,
+        16.075339465615418,
+        1.4892685063512923,
+        0.3504161191414805
+      ],
+      "twelve_month": [
+        9060,
+        15.8719646799117,
+        1.3686534216335542,
+        0.16556291390728478
+      ],
+      "factors": {
+        "volume": 732,
+        "volume_12m": 9060,
+        "age75": 18.715846994535518,
+        "under18": 15.027322404371585,
+        "ambulance": 10.519125683060109,
+        "nhs24": 5.737704918032787,
+        "self_referral": 61.74863387978142,
+        "unknown_referral": 0,
+        "admitted": 13.797814207650273,
+        "home": 84.15300546448087,
+        "occupancy": 71.58948685857321,
+        "staffed_beds": 43.9010989010989,
+        "free_beds": 12.47252747252747,
+        "free_per_100_daily_visits": 50.248041142080865,
+        "cost_per_visit": 425.220744081172,
+        "visits_per_medical_wte": 4668.421052631579,
+        "visits_per_nursing_wte": 407.44143316490585,
+        "emergency_stays": 1535,
+        "mean_inpatient_los": 7.297719869706841,
+        "free_per_100_daily_emergency_stays": 296.5780148190571
+      },
+      "quality": {
+        "referral": {
+          "date": "202610",
+          "count": 732,
+          "episode_total": 732,
+          "matches": true,
+          "age_categories": {
+            "18-24": 56,
+            "25-39": 119,
+            "40-64": 199,
+            "65-74": 80,
+            "75 plus": 137,
+            "Under 18": 110,
+            "": 31
+          }
+        },
+        "discharge": {
+          "date": "202610",
+          "count": 732,
+          "episode_total": 732,
+          "matches": true,
+          "age_categories": {
+            "18-24": 56,
+            "25-39": 119,
+            "40-64": 199,
+            "65-74": 80,
+            "75 plus": 137,
+            "Under 18": 110,
+            "": 31
+          }
+        }
+      },
+      "cost_source": {
+        "row": 497,
+        "cost": 425.220744081172,
+        "medical": 1.9,
+        "nursing": 21.77,
+        "cost_attendances": 8870
+      }
+    }
+  ],
+  "stats": [
+    {
+      "factor": "admitted",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": 0.5378644652566342,
+      "rho": 0.6369299221357063
+    },
+    {
+      "factor": "admitted",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": 0.5333499819486492,
+      "rho": 0.6289210233592881
+    },
+    {
+      "factor": "admitted",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": 0.5170200217887025,
+      "rho": 0.6040044493882091
+    },
+    {
+      "factor": "admitted",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": 0.36761874494085106,
+      "rho": 0.3846496106785317
+    },
+    {
+      "factor": "admitted",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.4920948790231214,
+      "rho": 0.6184371184371185
+    },
+    {
+      "factor": "admitted",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.487315564850807,
+      "rho": 0.6153846153846154
+    },
+    {
+      "factor": "admitted",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.47166928790833146,
+      "rho": 0.590964590964591
+    },
+    {
+      "factor": "admitted",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.29985112041281103,
+      "rho": 0.31868131868131866
+    },
+    {
+      "factor": "age75",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": 0.21833610844533033,
+      "rho": -0.13972633304840065
+    },
+    {
+      "factor": "age75",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": 0.22564443908044066,
+      "rho": -0.09878740744186287
+    },
+    {
+      "factor": "age75",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": 0.20685937523879447,
+      "rho": -0.1366114147957293
+    },
+    {
+      "factor": "age75",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": 0.317099511348306,
+      "rho": 0.1303815782903866
+    },
+    {
+      "factor": "age75",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.3836017895102544,
+      "rho": -0.45115995115995117
+    },
+    {
+      "factor": "age75",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.3643717266652781,
+      "rho": -0.40293040293040294
+    },
+    {
+      "factor": "age75",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.33980138478062505,
+      "rho": -0.3962148962148962
+    },
+    {
+      "factor": "age75",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.03325593656920493,
+      "rho": -0.13614163614163613
+    },
+    {
+      "factor": "ambulance",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": 0.5771038729444653,
+      "rho": 0.5581757508342603
+    },
+    {
+      "factor": "ambulance",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": 0.556808350543391,
+      "rho": 0.5434927697441602
+    },
+    {
+      "factor": "ambulance",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": 0.5565505009551596,
+      "rho": 0.52880978865406
+    },
+    {
+      "factor": "ambulance",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": 0.3779080579692093,
+      "rho": 0.3842046718576196
+    },
+    {
+      "factor": "ambulance",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.4563641772947761,
+      "rho": 0.44505494505494503
+    },
+    {
+      "factor": "ambulance",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.4294920931387754,
+      "rho": 0.43101343101343104
+    },
+    {
+      "factor": "ambulance",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.44528205177053953,
+      "rho": 0.4249084249084249
+    },
+    {
+      "factor": "ambulance",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.22514162569622653,
+      "rho": 0.20085470085470086
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "all",
+      "outcome": "month4",
+      "n": 29,
+      "r": -0.13737203519322655,
+      "rho": 0.06059113300492611
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 29,
+      "r": -0.14349383316922087,
+      "rho": 0.07980295566502463
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 29,
+      "r": -0.13713618229853552,
+      "rho": 0.06748768472906404
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 29,
+      "r": -0.08746392776454616,
+      "rho": 0.06354679802955665
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 26,
+      "r": -0.2649148937613791,
+      "rho": -0.11247863247863248
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 26,
+      "r": -0.27218886511510154,
+      "rho": -0.0817094017094017
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 26,
+      "r": -0.2530468403269836,
+      "rho": -0.06803418803418804
+    },
+    {
+      "factor": "cost_per_visit",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 26,
+      "r": -0.18472025494244926,
+      "rho": -0.09538461538461539
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "all",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.6809843476884458,
+      "rho": 0.7533577533577533
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.66521778498903,
+      "rho": 0.7234432234432234
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.6502759326955285,
+      "rho": 0.7008547008547008
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.30554761905899547,
+      "rho": 0.351037851037851
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.6809843476884458,
+      "rho": 0.7533577533577533
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.66521778498903,
+      "rho": 0.7234432234432234
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.6502759326955285,
+      "rho": 0.7008547008547008
+    },
+    {
+      "factor": "emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.30554761905899547,
+      "rho": 0.351037851037851
+    },
+    {
+      "factor": "free_beds",
+      "group": "all",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.3743718729039127,
+      "rho": 0.5470085470085471
+    },
+    {
+      "factor": "free_beds",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.3696971887930323,
+      "rho": 0.518925518925519
+    },
+    {
+      "factor": "free_beds",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.35719419401788327,
+      "rho": 0.4822954822954823
+    },
+    {
+      "factor": "free_beds",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.020573167382961107,
+      "rho": 0.05616605616605617
+    },
+    {
+      "factor": "free_beds",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.3743718729039127,
+      "rho": 0.5470085470085471
+    },
+    {
+      "factor": "free_beds",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.3696971887930323,
+      "rho": 0.518925518925519
+    },
+    {
+      "factor": "free_beds",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.35719419401788327,
+      "rho": 0.4822954822954823
+    },
+    {
+      "factor": "free_beds",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.020573167382961107,
+      "rho": 0.05616605616605617
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "all",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.4244654499887655,
+      "rho": -0.1623931623931624
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.38463965359346336,
+      "rho": -0.16544566544566544
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.35586584577275926,
+      "rho": -0.19352869352869354
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.4318465496930868,
+      "rho": -0.45848595848595847
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.4244654499887655,
+      "rho": -0.1623931623931624
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.38463965359346336,
+      "rho": -0.16544566544566544
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.35586584577275926,
+      "rho": -0.19352869352869354
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.4318465496930868,
+      "rho": -0.45848595848595847
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "all",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.11902265212458207,
+      "rho": 0.08180708180708181
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.09138930976691763,
+      "rho": 0.06593406593406594
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.09332856572711395,
+      "rho": 0.03540903540903541
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.31290415221258777,
+      "rho": -0.34493284493284493
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.11902265212458207,
+      "rho": 0.08180708180708181
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.09138930976691763,
+      "rho": 0.06593406593406594
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.09332856572711395,
+      "rho": 0.03540903540903541
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.31290415221258777,
+      "rho": -0.34493284493284493
+    },
+    {
+      "factor": "home",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": -0.6001477989956836,
+      "rho": -0.6774193548387096
+    },
+    {
+      "factor": "home",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": -0.5752615404790756,
+      "rho": -0.6382647385984427
+    },
+    {
+      "factor": "home",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": -0.5480227872658122,
+      "rho": -0.6093437152391546
+    },
+    {
+      "factor": "home",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": -0.375607765754886,
+      "rho": -0.4229143492769744
+    },
+    {
+      "factor": "home",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.5306771309018428,
+      "rho": -0.6452991452991453
+    },
+    {
+      "factor": "home",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.5005941832379035,
+      "rho": -0.5976800976800977
+    },
+    {
+      "factor": "home",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.47534494811804756,
+      "rho": -0.5695970695970696
+    },
+    {
+      "factor": "home",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.2645442326927441,
+      "rho": -0.29914529914529914
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "all",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.24582420550875098,
+      "rho": -0.14590964590964592
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.24353045077089777,
+      "rho": -0.14835164835164835
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.20421233764732377,
+      "rho": -0.14590964590964592
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.09399247084846708,
+      "rho": -0.059218559218559216
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.24582420550875098,
+      "rho": -0.14590964590964592
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.24353045077089777,
+      "rho": -0.14835164835164835
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.20421233764732377,
+      "rho": -0.14590964590964592
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.09399247084846708,
+      "rho": -0.059218559218559216
+    },
+    {
+      "factor": "nhs24",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": 0.4464528847269227,
+      "rho": 0.4932146829810901
+    },
+    {
+      "factor": "nhs24",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": 0.4429903871986372,
+      "rho": 0.48698553948832035
+    },
+    {
+      "factor": "nhs24",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": 0.4626152071546594,
+      "rho": 0.5132369299221357
+    },
+    {
+      "factor": "nhs24",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": 0.33160800863645895,
+      "rho": 0.3419354838709677
+    },
+    {
+      "factor": "nhs24",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.6885158655591157,
+      "rho": 0.6800976800976801
+    },
+    {
+      "factor": "nhs24",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.683889163834122,
+      "rho": 0.6965811965811965
+    },
+    {
+      "factor": "nhs24",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.6915068189947035,
+      "rho": 0.699023199023199
+    },
+    {
+      "factor": "nhs24",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.5394488023328119,
+      "rho": 0.5695970695970696
+    },
+    {
+      "factor": "occupancy",
+      "group": "all",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.37049946236801806,
+      "rho": 0.14346764346764346
+    },
+    {
+      "factor": "occupancy",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.34082269068704985,
+      "rho": 0.15445665445665446
+    },
+    {
+      "factor": "occupancy",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.30645961349381445,
+      "rho": 0.17216117216117216
+    },
+    {
+      "factor": "occupancy",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.3769953477428417,
+      "rho": 0.43162393162393164
+    },
+    {
+      "factor": "occupancy",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.37049946236801806,
+      "rho": 0.14346764346764346
+    },
+    {
+      "factor": "occupancy",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.34082269068704985,
+      "rho": 0.15445665445665446
+    },
+    {
+      "factor": "occupancy",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.30645961349381445,
+      "rho": 0.17216117216117216
+    },
+    {
+      "factor": "occupancy",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.3769953477428417,
+      "rho": 0.43162393162393164
+    },
+    {
+      "factor": "self_referral",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": -0.5036268529309254,
+      "rho": -0.5942157953281424
+    },
+    {
+      "factor": "self_referral",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": -0.5133384790015243,
+      "rho": -0.6137931034482759
+    },
+    {
+      "factor": "self_referral",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": -0.5357808074427536,
+      "rho": -0.614238042269188
+    },
+    {
+      "factor": "self_referral",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": -0.47856049571360765,
+      "rho": -0.546607341490545
+    },
+    {
+      "factor": "self_referral",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.467758884928233,
+      "rho": -0.5476190476190477
+    },
+    {
+      "factor": "self_referral",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.4784979182689371,
+      "rho": -0.5781440781440782
+    },
+    {
+      "factor": "self_referral",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.5041514237396357,
+      "rho": -0.5818070818070818
+    },
+    {
+      "factor": "self_referral",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.4469676106400272,
+      "rho": -0.5079365079365079
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "all",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.6959198154761581,
+      "rho": 0.7887667887667887
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.6877825034615901,
+      "rho": 0.757020757020757
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.6643480780944861,
+      "rho": 0.7338217338217338
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.2879033593972861,
+      "rho": 0.38522588522588525
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.6959198154761581,
+      "rho": 0.7887667887667887
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.6877825034615901,
+      "rho": 0.757020757020757
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.6643480780944861,
+      "rho": 0.7338217338217338
+    },
+    {
+      "factor": "staffed_beds",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.2879033593972861,
+      "rho": 0.38522588522588525
+    },
+    {
+      "factor": "under18",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": -0.465324490102166,
+      "rho": -0.4447163515016685
+    },
+    {
+      "factor": "under18",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": -0.4639074660240547,
+      "rho": -0.43804226918798667
+    },
+    {
+      "factor": "under18",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": -0.43551811807128976,
+      "rho": -0.38731924360400444
+    },
+    {
+      "factor": "under18",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": -0.36314590297294924,
+      "rho": -0.26985539488320354
+    },
+    {
+      "factor": "under18",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": -0.3396959637806693,
+      "rho": -0.315018315018315
+    },
+    {
+      "factor": "under18",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": -0.33370647281685456,
+      "rho": -0.2973137973137973
+    },
+    {
+      "factor": "under18",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": -0.330482488358058,
+      "rho": -0.27289377289377287
+    },
+    {
+      "factor": "under18",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": -0.015402212238664663,
+      "rho": -0.029304029304029304
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": 0.008546394126126587,
+      "rho": 0.10721420868135714
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": 0.013974210185666336,
+      "rho": 0.14008114368938418
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": 0.015675252212727885,
+      "rho": 0.15912129914231019
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": 0.06660465033359723,
+      "rho": 0.267468850410151
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.15396777739858927,
+      "rho": 0.19966161711167993
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.1605255949307311,
+      "rho": 0.23262755389335918
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.14100687390811115,
+      "rho": 0.2282735622429487
+    },
+    {
+      "factor": "unknown_referral",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.18067773390891992,
+      "rho": 0.39994523303056134
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "all",
+      "outcome": "month4",
+      "n": 29,
+      "r": -0.2588606333557773,
+      "rho": -0.43842364532019706
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 29,
+      "r": -0.27325527000202887,
+      "rho": -0.41921182266009854
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 29,
+      "r": -0.3084626201662087,
+      "rho": -0.45320197044334976
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 29,
+      "r": -0.25030725946284293,
+      "rho": -0.3753694581280788
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 26,
+      "r": -0.3139051722518116,
+      "rho": -0.414017094017094
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 26,
+      "r": -0.3297970878647406,
+      "rho": -0.4064957264957265
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 26,
+      "r": -0.36128166257312877,
+      "rho": -0.42905982905982903
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 26,
+      "r": -0.2944666049133026,
+      "rho": -0.36
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "all",
+      "outcome": "month4",
+      "n": 29,
+      "r": 0.055799421978487494,
+      "rho": 0.03251231527093596
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 29,
+      "r": 0.04904339801241859,
+      "rho": 0.039901477832512314
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 29,
+      "r": 0.05697872226739245,
+      "rho": 0.061083743842364535
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 29,
+      "r": -0.03681958212131878,
+      "rho": 0.007389162561576354
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 26,
+      "r": 0.20865580225409416,
+      "rho": 0.16376068376068376
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 26,
+      "r": 0.20114610705937266,
+      "rho": 0.16376068376068376
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 26,
+      "r": 0.19422612750760235,
+      "rho": 0.15213675213675212
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 26,
+      "r": 0.053539693952828316,
+      "rho": 0.12957264957264958
+    },
+    {
+      "factor": "volume",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": 0.6757454760862517,
+      "rho": 0.7010011123470523
+    },
+    {
+      "factor": "volume",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": 0.6694710824579478,
+      "rho": 0.6711902113459399
+    },
+    {
+      "factor": "volume",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": 0.6524155129430119,
+      "rho": 0.6769744160177975
+    },
+    {
+      "factor": "volume",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": 0.3603362953890922,
+      "rho": 0.3939933259176863
+    },
+    {
+      "factor": "volume",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.7848147643818191,
+      "rho": 0.8553113553113553
+    },
+    {
+      "factor": "volume",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.7782607806773366,
+      "rho": 0.8229548229548229
+    },
+    {
+      "factor": "volume",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.7461475732556186,
+      "rho": 0.8015873015873016
+    },
+    {
+      "factor": "volume",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.4048244651867704,
+      "rho": 0.5054945054945055
+    },
+    {
+      "factor": "volume_12m",
+      "group": "all",
+      "outcome": "month4",
+      "n": 30,
+      "r": 0.6584906153085339,
+      "rho": 0.6938820912124583
+    },
+    {
+      "factor": "volume_12m",
+      "group": "all",
+      "outcome": "three_month4",
+      "n": 30,
+      "r": 0.6537270518373326,
+      "rho": 0.6631813125695217
+    },
+    {
+      "factor": "volume_12m",
+      "group": "all",
+      "outcome": "twelve_month4",
+      "n": 30,
+      "r": 0.633369218739872,
+      "rho": 0.6609566184649611
+    },
+    {
+      "factor": "volume_12m",
+      "group": "all",
+      "outcome": "twelve_month12",
+      "n": 30,
+      "r": 0.3502382223856351,
+      "rho": 0.38598442714126807
+    },
+    {
+      "factor": "volume_12m",
+      "group": "non_specialist_children",
+      "outcome": "month4",
+      "n": 27,
+      "r": 0.7760493949972126,
+      "rho": 0.8455433455433455
+    },
+    {
+      "factor": "volume_12m",
+      "group": "non_specialist_children",
+      "outcome": "three_month4",
+      "n": 27,
+      "r": 0.7712080326968225,
+      "rho": 0.811965811965812
+    },
+    {
+      "factor": "volume_12m",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month4",
+      "n": 27,
+      "r": 0.7347808250990898,
+      "rho": 0.7796092796092796
+    },
+    {
+      "factor": "volume_12m",
+      "group": "non_specialist_children",
+      "outcome": "twelve_month12",
+      "n": 27,
+      "r": 0.4018144434756913,
+      "rho": 0.4945054945054945
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor": "volume",
+      "all": {
+        "n": 27,
+        "r": 0.784814764381819,
+        "partial": null,
+        "loo": [
+          0.7672233663058292,
+          0.8339291258675205
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": 0.44062508214529306,
+        "partial": null,
+        "loo": [
+          0.3798082301458043,
+          0.5945734119321564
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": 0.682637573711,
+        "partial": null,
+        "loo": [
+          0.6192836478819135,
+          0.7583682814920477
+        ]
+      }
+    },
+    {
+      "factor": "nhs24",
+      "all": {
+        "n": 27,
+        "r": 0.6885158655591156,
+        "partial": 0.25269954076206363,
+        "loo": [
+          0.6580158030938728,
+          0.7407703028260311
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": 0.22156026363337014,
+        "partial": 0.07056116456740599,
+        "loo": [
+          0.10256017889584325,
+          0.29930375535120546
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": 0.5628347710362128,
+        "partial": 0.23507345054527748,
+        "loo": [
+          0.4631656814458281,
+          0.6251110967089932
+        ]
+      }
+    },
+    {
+      "factor": "admitted",
+      "all": {
+        "n": 27,
+        "r": 0.4920948790231214,
+        "partial": -0.09880322879247457,
+        "loo": [
+          0.4385247921286821,
+          0.6581480663469811
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": -0.07906249800323993,
+        "partial": -0.26754707823976637,
+        "loo": [
+          -0.17788332101530627,
+          0.4364627872119459
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": 0.30893999293529734,
+        "partial": -0.1415726728882976,
+        "loo": [
+          0.1746416681705833,
+          0.5652507465287547
+        ]
+      }
+    },
+    {
+      "factor": "age75",
+      "all": {
+        "n": 27,
+        "r": -0.3836017895102543,
+        "partial": 0.3085985246331816,
+        "loo": [
+          -0.45118197167391066,
+          -0.32553401911221275
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": -0.06893165776274877,
+        "partial": 0.24797421639620504,
+        "loo": [
+          -0.2027370547952302,
+          0.11984156949024614
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": -0.24678464601925598,
+        "partial": 0.37109814849603123,
+        "loo": [
+          -0.34375874441326026,
+          -0.17402867266017705
+        ]
+      }
+    },
+    {
+      "factor": "ambulance",
+      "all": {
+        "n": 27,
+        "r": 0.4563641772947759,
+        "partial": 0.029584126369580816,
+        "loo": [
+          0.40477097758474817,
+          0.5880214834062529
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": -0.21332632702580587,
+        "partial": -0.25400741942331406,
+        "loo": [
+          -0.318808471500852,
+          0.061293567648583853
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": 0.18642826985187733,
+        "partial": 0.001337229700654006,
+        "loo": [
+          -0.0019772709940410202,
+          0.36666753885731074
+        ]
+      }
+    },
+    {
+      "factor": "self_referral",
+      "all": {
+        "n": 27,
+        "r": -0.46775888492823303,
+        "partial": -0.020349749387968002,
+        "loo": [
+          -0.543669965355515,
+          -0.40497293302249077
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": 0.15153452019506017,
+        "partial": 0.27220534043749967,
+        "loo": [
+          0.050717591393233785,
+          0.22445560809918752
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": -0.36034525275504475,
+        "partial": -0.05893963366526906,
+        "loo": [
+          -0.47208357819628255,
+          -0.19948541931766614
+        ]
+      }
+    },
+    {
+      "factor": "occupancy",
+      "all": {
+        "n": 27,
+        "r": 0.37049946236801806,
+        "partial": 0.40941339267214283,
+        "loo": [
+          0.2827142894082922,
+          0.427668298644096
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": 0.17417328988988665,
+        "partial": 0.328884753515637,
+        "loo": [
+          -0.07428168744375033,
+          0.46992059566678374
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": 0.262936686099327,
+        "partial": 0.559928891190117,
+        "loo": [
+          -0.012593367537613084,
+          0.44105581823386447
+        ]
+      }
+    },
+    {
+      "factor": "free_per_100_daily_visits",
+      "all": {
+        "n": 27,
+        "r": -0.11902265212458207,
+        "partial": -0.47494534791869497,
+        "loo": [
+          -0.2798270027888308,
+          0.06073570961191021
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": -0.1514334003075407,
+        "partial": -0.2936581007787683,
+        "loo": [
+          -0.4984080434983207,
+          0.2950844349696037
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": -0.28111539168520056,
+        "partial": -0.5360002953568791,
+        "loo": [
+          -0.48701983476059313,
+          -0.010697987151422214
+        ]
+      }
+    },
+    {
+      "factor": "free_per_100_daily_emergency_stays",
+      "all": {
+        "n": 27,
+        "r": -0.42446544998876545,
+        "partial": -0.4327237157361547,
+        "loo": [
+          -0.4881979651165104,
+          -0.36475951950247
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": -0.06935859693769418,
+        "partial": -0.27855981880162445,
+        "loo": [
+          -0.27385489469686,
+          0.0963367315205063
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": -0.36120408249358854,
+        "partial": -0.562196627304332,
+        "loo": [
+          -0.4589307144754551,
+          -0.023057037241629202
+        ]
+      }
+    },
+    {
+      "factor": "cost_per_visit",
+      "all": {
+        "n": 26,
+        "r": -0.26491489376137906,
+        "partial": 0.35689163707533006,
+        "loo": [
+          -0.3561692123948699,
+          -0.07027247836657924
+        ]
+      },
+      "large": {
+        "n": 16,
+        "r": 0.4736033114410015,
+        "partial": 0.426080120422867,
+        "loo": [
+          0.15420406622000113,
+          0.5610495830276286
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 21,
+        "r": -0.21741797170036847,
+        "partial": 0.3507507324533379,
+        "loo": [
+          -0.3818806130195837,
+          0.3208416164401211
+        ]
+      }
+    },
+    {
+      "factor": "visits_per_medical_wte",
+      "all": {
+        "n": 26,
+        "r": -0.3139051722518115,
+        "partial": -0.018960315900939332,
+        "loo": [
+          -0.5695762174310027,
+          -0.30964336959483085
+        ]
+      },
+      "large": {
+        "n": 16,
+        "r": -0.13600980937345566,
+        "partial": -0.05978902563277079,
+        "loo": [
+          -0.21961452258519468,
+          -0.047291907461634926
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 21,
+        "r": -0.04741260793405777,
+        "partial": -0.11350090899439659,
+        "loo": [
+          -0.13415279808290864,
+          0.028694215073388363
+        ]
+      },
+      "medicalSensitivity": {
+        "n": 25,
+        "r": -0.5695762174310027,
+        "partial": -0.12667452737380366,
+        "loo": [
+          -0.655509025199727,
+          -0.5089772881705606
+        ]
+      }
+    },
+    {
+      "factor": "visits_per_nursing_wte",
+      "all": {
+        "n": 26,
+        "r": 0.20865580225409414,
+        "partial": -0.5213553531640022,
+        "loo": [
+          0.09668512058169709,
+          0.33380418942123796
+        ]
+      },
+      "large": {
+        "n": 16,
+        "r": -0.6830232878619485,
+        "partial": -0.720650624079384,
+        "loo": [
+          -0.8172170249924127,
+          -0.5370021056320416
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 21,
+        "r": -0.07445281792028559,
+        "partial": -0.5201761230444526,
+        "loo": [
+          -0.42048839574429936,
+          0.08958851014543018
+        ]
+      }
+    },
+    {
+      "factor": "mean_inpatient_los",
+      "all": {
+        "n": 27,
+        "r": -0.24582420550875095,
+        "partial": 0.05847232699009551,
+        "loo": [
+          -0.30791814597140194,
+          -0.03260845237611043
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": 0.2765482009563101,
+        "partial": 0.26867387382875907,
+        "loo": [
+          0.020033243840554334,
+          0.3919499227822594
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": -0.09697743890361582,
+        "partial": 0.45350958817023185,
+        "loo": [
+          -0.22900649455460076,
+          0.017492682259996638
+        ]
+      }
+    },
+    {
+      "factor": "staffed_beds",
+      "all": {
+        "n": 27,
+        "r": 0.6959198154761581,
+        "partial": 0.037678213129023794,
+        "loo": [
+          0.6756075556501108,
+          0.7739430377807491
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": 0.37226341756172815,
+        "partial": 0.0741642084395997,
+        "loo": [
+          0.2533828995895525,
+          0.6636030540394674
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": 0.5676805488340986,
+        "partial": 0.026202100353323043,
+        "loo": [
+          0.5134187502059518,
+          0.6864659837280265
+        ]
+      }
+    },
+    {
+      "factor": "emergency_stays",
+      "all": {
+        "n": 27,
+        "r": 0.6809843476884462,
+        "partial": -0.08884837348546011,
+        "loo": [
+          0.6551420558190724,
+          0.8380582604287016
+        ]
+      },
+      "large": {
+        "n": 17,
+        "r": 0.18845719200695707,
+        "partial": -0.17074130437319368,
+        "loo": [
+          0.0429530969236913,
+          0.7204465806037339
+        ]
+      },
+      "excludeSmallBeds": {
+        "n": 22,
+        "r": 0.5312320974374966,
+        "partial": -0.11169827194608331,
+        "loo": [
+          0.4555992220247644,
+          0.7692678214957528
+        ]
+      }
+    }
+  ],
+  "groupComparisons": [
+    {
+      "names": [
+        "Balfour Hospital",
+        "Western Isles Hospital",
+        "Lorn & Islands Hospital",
+        "Perth Royal Infirmary",
+        "Ninewells Hospital",
+        "Galloway Community Hospital",
+        "Gilbert Bain Hospital"
+      ],
+      "median": {
+        "volume": 818,
+        "nhs24": 4.761904761904762,
+        "admitted": 19.070904645476773,
+        "age75": 18.246445497630333,
+        "ambulance": 11.532385466034755,
+        "self_referral": 62.7172195892575,
+        "occupancy": 85.01995773655787,
+        "free_per_100_daily_visits": 26.18717753797572,
+        "free_per_100_daily_emergency_stays": 137.72933202427276,
+        "cost_per_visit": 237.998983388704,
+        "visits_per_medical_wte": 4045.145631067961,
+        "visits_per_nursing_wte": 510.913549969344,
+        "mean_inpatient_los": 8.085037674919269,
+        "staffed_beds": 47.175824175824175,
+        "emergency_stays": 1858
+      },
+      "p4": 12.372933964460309
+    },
+    {
+      "names": [
+        "Royal Infirmary of Edinburgh",
+        "Glasgow Royal Infirmary",
+        "University Hospital Monklands",
+        "Queen Elizabeth University Hospital",
+        "Forth Valley Royal Hospital",
+        "University Hospital Hairmyres",
+        "Aberdeen Royal Infirmary"
+      ],
+      "median": {
+        "volume": 6118,
+        "nhs24": 13.325,
+        "admitted": 25.847031197584702,
+        "age75": 14.911985648615316,
+        "ambulance": 21.024823884602483,
+        "self_referral": 50.39384502656164,
+        "occupancy": 92.88487684186029,
+        "free_per_100_daily_visits": 22.096803429708007,
+        "free_per_100_daily_emergency_stays": 68.33998699136261,
+        "cost_per_visit": 282.378940203262,
+        "visits_per_medical_wte": 1241.5865876098958,
+        "visits_per_nursing_wte": 567.267631947688,
+        "mean_inpatient_los": 8.382731554160125,
+        "staffed_beds": 721.2307692307693,
+        "emergency_stays": 33737
+      },
+      "p4": 51.673832923832926
+    }
+  ]
+}
