@@ -1,0 +1,1179 @@
+{
+  "sourceCommit": "6aa19f2a3019136990a039a2cd01d7511eed6a30",
+  "seasonal": {
+    "scope": "30 Type 1 site/board/department series with complete valid nested episode counts across 36 months",
+    "period": "2023–2025",
+    "sites": [
+      {
+        "name": "Aberdeen Royal Infirmary",
+        "board": "Grampian"
+      },
+      {
+        "name": "Balfour Hospital",
+        "board": "Orkney"
+      },
+      {
+        "name": "Belford Hospital",
+        "board": "Highland"
+      },
+      {
+        "name": "Borders General Hospital",
+        "board": "Borders"
+      },
+      {
+        "name": "Caithness General Hospital",
+        "board": "Highland"
+      },
+      {
+        "name": "Dr Gray's Hospital",
+        "board": "Grampian"
+      },
+      {
+        "name": "Dumfries & Galloway Royal Infirmary",
+        "board": "Dumfries and Galloway"
+      },
+      {
+        "name": "Forth Valley Royal Hospital",
+        "board": "Forth Valley"
+      },
+      {
+        "name": "Galloway Community Hospital",
+        "board": "Dumfries and Galloway"
+      },
+      {
+        "name": "Gilbert Bain Hospital",
+        "board": "Shetland"
+      },
+      {
+        "name": "Glasgow Royal Infirmary",
+        "board": "Greater Glasgow and Clyde"
+      },
+      {
+        "name": "Inverclyde Royal Hospital",
+        "board": "Greater Glasgow and Clyde"
+      },
+      {
+        "name": "Lorn & Islands Hospital",
+        "board": "Highland"
+      },
+      {
+        "name": "Ninewells Hospital",
+        "board": "Tayside"
+      },
+      {
+        "name": "Perth Royal Infirmary",
+        "board": "Tayside"
+      },
+      {
+        "name": "Queen Elizabeth University Hospital",
+        "board": "Greater Glasgow and Clyde"
+      },
+      {
+        "name": "Raigmore Hospital",
+        "board": "Highland"
+      },
+      {
+        "name": "Royal Aberdeen Children's Hospital",
+        "board": "Grampian"
+      },
+      {
+        "name": "Royal Alexandra Hospital",
+        "board": "Greater Glasgow and Clyde"
+      },
+      {
+        "name": "Royal Hospital for Children Glasgow",
+        "board": "Greater Glasgow and Clyde"
+      },
+      {
+        "name": "Royal Hospital for Children and Young People (Edinburgh)",
+        "board": "Lothian"
+      },
+      {
+        "name": "Royal Infirmary of Edinburgh",
+        "board": "Lothian"
+      },
+      {
+        "name": "St John's Hospital",
+        "board": "Lothian"
+      },
+      {
+        "name": "University Hospital Ayr",
+        "board": "Ayrshire and Arran"
+      },
+      {
+        "name": "University Hospital Crosshouse",
+        "board": "Ayrshire and Arran"
+      },
+      {
+        "name": "University Hospital Hairmyres",
+        "board": "Lanarkshire"
+      },
+      {
+        "name": "University Hospital Monklands",
+        "board": "Lanarkshire"
+      },
+      {
+        "name": "University Hospital Wishaw",
+        "board": "Lanarkshire"
+      },
+      {
+        "name": "Victoria Hospital (NHS Fife)",
+        "board": "Fife"
+      },
+      {
+        "name": "Western Isles Hospital",
+        "board": "Western Isles"
+      }
+    ],
+    "method": "Pooled calendar-month counts; daily rate divides by calendar days across three years; duration shares sum numerator and denominator.",
+    "rows": [
+      {
+        "name": "Jan",
+        "counts": [
+          317628,
+          116628,
+          47433,
+          23625
+        ],
+        "days": 93,
+        "daily": 3415.3548387096776,
+        "p4": 36.71842532774188,
+        "p12": 7.437946276776606
+      },
+      {
+        "name": "Feb",
+        "counts": [
+          307434,
+          108554,
+          38038,
+          16841
+        ],
+        "days": 85,
+        "daily": 3616.8705882352942,
+        "p4": 35.30969248684271,
+        "p12": 5.4779237169603885
+      },
+      {
+        "name": "Mar",
+        "counts": [
+          352365,
+          122326,
+          41478,
+          17133
+        ],
+        "days": 93,
+        "daily": 3788.8709677419356,
+        "p4": 34.71570672456118,
+        "p12": 4.8622876846451835
+      },
+      {
+        "name": "Apr",
+        "counts": [
+          340970,
+          116768,
+          37853,
+          15572
+        ],
+        "days": 90,
+        "daily": 3788.5555555555557,
+        "p4": 34.245828078716606,
+        "p12": 4.5669707012347125
+      },
+      {
+        "name": "May",
+        "counts": [
+          373274,
+          119992,
+          37582,
+          14526
+        ],
+        "days": 93,
+        "daily": 4013.6989247311826,
+        "p4": 32.145823175468955,
+        "p12": 3.8915113294791492
+      },
+      {
+        "name": "Jun",
+        "counts": [
+          357308,
+          116553,
+          36525,
+          14228
+        ],
+        "days": 90,
+        "daily": 3970.088888888889,
+        "p4": 32.61975662453681,
+        "p12": 3.9819987237901193
+      },
+      {
+        "name": "Jul",
+        "counts": [
+          349008,
+          111759,
+          33414,
+          13023
+        ],
+        "days": 93,
+        "daily": 3752.7741935483873,
+        "p4": 32.021902076743224,
+        "p12": 3.7314330903589603
+      },
+      {
+        "name": "Aug",
+        "counts": [
+          361567,
+          121192,
+          38259,
+          14887
+        ],
+        "days": 93,
+        "daily": 3887.8172043010754,
+        "p4": 33.51854566373591,
+        "p12": 4.117355842762199
+      },
+      {
+        "name": "Sep",
+        "counts": [
+          356034,
+          122176,
+          40358,
+          16303
+        ],
+        "days": 90,
+        "daily": 3955.9333333333334,
+        "p4": 34.31582376963998,
+        "p12": 4.579057056348551
+      },
+      {
+        "name": "Oct",
+        "counts": [
+          349811,
+          126489,
+          46387,
+          20796
+        ],
+        "days": 93,
+        "daily": 3761.4086021505377,
+        "p4": 36.159240275463034,
+        "p12": 5.944924544968568
+      },
+      {
+        "name": "Nov",
+        "counts": [
+          343439,
+          125513,
+          46083,
+          21030
+        ],
+        "days": 90,
+        "daily": 3815.988888888889,
+        "p4": 36.54593683303294,
+        "p12": 6.123358150938012
+      },
+      {
+        "name": "Dec",
+        "counts": [
+          339854,
+          129603,
+          48624,
+          22108
+        ],
+        "days": 93,
+        "daily": 3654.3440860215055,
+        "p4": 38.13490498861276,
+        "p12": 6.50514632754065
+      }
+    ]
+  },
+  "hourly": {
+    "source": "simulation-data/glasgow-royal-infirmary-2026-06-01/arrival-hour-by-weekday.csv (actual PHS aggregate, not synthetic ward output)",
+    "resource": "022c3b27-6a58-48dc-8038-8f1f93bb0e78",
+    "month": "202606",
+    "n": 7407,
+    "method": "Divide weekday-hour counts by calendar weekday occurrences; all counts reconcile with monthly episode total; no hourly duration information.",
+    "rows": [
+      {
+        "day": "Monday",
+        "occurrences": 5,
+        "hours": [
+          {
+            "hour": 0,
+            "n": 33,
+            "avg": 6.6
+          },
+          {
+            "hour": 1,
+            "n": 27,
+            "avg": 5.4
+          },
+          {
+            "hour": 2,
+            "n": 23,
+            "avg": 4.6
+          },
+          {
+            "hour": 3,
+            "n": 24,
+            "avg": 4.8
+          },
+          {
+            "hour": 4,
+            "n": 21,
+            "avg": 4.2
+          },
+          {
+            "hour": 5,
+            "n": 22,
+            "avg": 4.4
+          },
+          {
+            "hour": 6,
+            "n": 23,
+            "avg": 4.6
+          },
+          {
+            "hour": 7,
+            "n": 22,
+            "avg": 4.4
+          },
+          {
+            "hour": 8,
+            "n": 37,
+            "avg": 7.4
+          },
+          {
+            "hour": 9,
+            "n": 62,
+            "avg": 12.4
+          },
+          {
+            "hour": 10,
+            "n": 82,
+            "avg": 16.4
+          },
+          {
+            "hour": 11,
+            "n": 91,
+            "avg": 18.2
+          },
+          {
+            "hour": 12,
+            "n": 86,
+            "avg": 17.2
+          },
+          {
+            "hour": 13,
+            "n": 75,
+            "avg": 15
+          },
+          {
+            "hour": 14,
+            "n": 78,
+            "avg": 15.6
+          },
+          {
+            "hour": 15,
+            "n": 70,
+            "avg": 14
+          },
+          {
+            "hour": 16,
+            "n": 87,
+            "avg": 17.4
+          },
+          {
+            "hour": 17,
+            "n": 70,
+            "avg": 14
+          },
+          {
+            "hour": 18,
+            "n": 71,
+            "avg": 14.2
+          },
+          {
+            "hour": 19,
+            "n": 62,
+            "avg": 12.4
+          },
+          {
+            "hour": 20,
+            "n": 67,
+            "avg": 13.4
+          },
+          {
+            "hour": 21,
+            "n": 58,
+            "avg": 11.6
+          },
+          {
+            "hour": 22,
+            "n": 52,
+            "avg": 10.4
+          },
+          {
+            "hour": 23,
+            "n": 44,
+            "avg": 8.8
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "occurrences": 5,
+        "hours": [
+          {
+            "hour": 0,
+            "n": 46,
+            "avg": 9.2
+          },
+          {
+            "hour": 1,
+            "n": 26,
+            "avg": 5.2
+          },
+          {
+            "hour": 2,
+            "n": 20,
+            "avg": 4
+          },
+          {
+            "hour": 3,
+            "n": 22,
+            "avg": 4.4
+          },
+          {
+            "hour": 4,
+            "n": 17,
+            "avg": 3.4
+          },
+          {
+            "hour": 5,
+            "n": 16,
+            "avg": 3.2
+          },
+          {
+            "hour": 6,
+            "n": 20,
+            "avg": 4
+          },
+          {
+            "hour": 7,
+            "n": 24,
+            "avg": 4.8
+          },
+          {
+            "hour": 8,
+            "n": 55,
+            "avg": 11
+          },
+          {
+            "hour": 9,
+            "n": 77,
+            "avg": 15.4
+          },
+          {
+            "hour": 10,
+            "n": 99,
+            "avg": 19.8
+          },
+          {
+            "hour": 11,
+            "n": 85,
+            "avg": 17
+          },
+          {
+            "hour": 12,
+            "n": 81,
+            "avg": 16.2
+          },
+          {
+            "hour": 13,
+            "n": 81,
+            "avg": 16.2
+          },
+          {
+            "hour": 14,
+            "n": 75,
+            "avg": 15
+          },
+          {
+            "hour": 15,
+            "n": 83,
+            "avg": 16.6
+          },
+          {
+            "hour": 16,
+            "n": 75,
+            "avg": 15
+          },
+          {
+            "hour": 17,
+            "n": 87,
+            "avg": 17.4
+          },
+          {
+            "hour": 18,
+            "n": 64,
+            "avg": 12.8
+          },
+          {
+            "hour": 19,
+            "n": 68,
+            "avg": 13.6
+          },
+          {
+            "hour": 20,
+            "n": 91,
+            "avg": 18.2
+          },
+          {
+            "hour": 21,
+            "n": 63,
+            "avg": 12.6
+          },
+          {
+            "hour": 22,
+            "n": 46,
+            "avg": 9.2
+          },
+          {
+            "hour": 23,
+            "n": 54,
+            "avg": 10.8
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "occurrences": 4,
+        "hours": [
+          {
+            "hour": 0,
+            "n": 23,
+            "avg": 5.75
+          },
+          {
+            "hour": 1,
+            "n": 21,
+            "avg": 5.25
+          },
+          {
+            "hour": 2,
+            "n": 20,
+            "avg": 5
+          },
+          {
+            "hour": 3,
+            "n": 21,
+            "avg": 5.25
+          },
+          {
+            "hour": 4,
+            "n": 12,
+            "avg": 3
+          },
+          {
+            "hour": 5,
+            "n": 15,
+            "avg": 3.75
+          },
+          {
+            "hour": 6,
+            "n": 17,
+            "avg": 4.25
+          },
+          {
+            "hour": 7,
+            "n": 16,
+            "avg": 4
+          },
+          {
+            "hour": 8,
+            "n": 29,
+            "avg": 7.25
+          },
+          {
+            "hour": 9,
+            "n": 63,
+            "avg": 15.75
+          },
+          {
+            "hour": 10,
+            "n": 54,
+            "avg": 13.5
+          },
+          {
+            "hour": 11,
+            "n": 51,
+            "avg": 12.75
+          },
+          {
+            "hour": 12,
+            "n": 67,
+            "avg": 16.75
+          },
+          {
+            "hour": 13,
+            "n": 60,
+            "avg": 15
+          },
+          {
+            "hour": 14,
+            "n": 49,
+            "avg": 12.25
+          },
+          {
+            "hour": 15,
+            "n": 75,
+            "avg": 18.75
+          },
+          {
+            "hour": 16,
+            "n": 67,
+            "avg": 16.75
+          },
+          {
+            "hour": 17,
+            "n": 53,
+            "avg": 13.25
+          },
+          {
+            "hour": 18,
+            "n": 61,
+            "avg": 15.25
+          },
+          {
+            "hour": 19,
+            "n": 45,
+            "avg": 11.25
+          },
+          {
+            "hour": 20,
+            "n": 43,
+            "avg": 10.75
+          },
+          {
+            "hour": 21,
+            "n": 39,
+            "avg": 9.75
+          },
+          {
+            "hour": 22,
+            "n": 46,
+            "avg": 11.5
+          },
+          {
+            "hour": 23,
+            "n": 39,
+            "avg": 9.75
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "occurrences": 4,
+        "hours": [
+          {
+            "hour": 0,
+            "n": 33,
+            "avg": 8.25
+          },
+          {
+            "hour": 1,
+            "n": 19,
+            "avg": 4.75
+          },
+          {
+            "hour": 2,
+            "n": 21,
+            "avg": 5.25
+          },
+          {
+            "hour": 3,
+            "n": 13,
+            "avg": 3.25
+          },
+          {
+            "hour": 4,
+            "n": 19,
+            "avg": 4.75
+          },
+          {
+            "hour": 5,
+            "n": 20,
+            "avg": 5
+          },
+          {
+            "hour": 6,
+            "n": 20,
+            "avg": 5
+          },
+          {
+            "hour": 7,
+            "n": 23,
+            "avg": 5.75
+          },
+          {
+            "hour": 8,
+            "n": 20,
+            "avg": 5
+          },
+          {
+            "hour": 9,
+            "n": 52,
+            "avg": 13
+          },
+          {
+            "hour": 10,
+            "n": 50,
+            "avg": 12.5
+          },
+          {
+            "hour": 11,
+            "n": 57,
+            "avg": 14.25
+          },
+          {
+            "hour": 12,
+            "n": 52,
+            "avg": 13
+          },
+          {
+            "hour": 13,
+            "n": 68,
+            "avg": 17
+          },
+          {
+            "hour": 14,
+            "n": 53,
+            "avg": 13.25
+          },
+          {
+            "hour": 15,
+            "n": 58,
+            "avg": 14.5
+          },
+          {
+            "hour": 16,
+            "n": 54,
+            "avg": 13.5
+          },
+          {
+            "hour": 17,
+            "n": 59,
+            "avg": 14.75
+          },
+          {
+            "hour": 18,
+            "n": 54,
+            "avg": 13.5
+          },
+          {
+            "hour": 19,
+            "n": 52,
+            "avg": 13
+          },
+          {
+            "hour": 20,
+            "n": 39,
+            "avg": 9.75
+          },
+          {
+            "hour": 21,
+            "n": 50,
+            "avg": 12.5
+          },
+          {
+            "hour": 22,
+            "n": 32,
+            "avg": 8
+          },
+          {
+            "hour": 23,
+            "n": 38,
+            "avg": 9.5
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "occurrences": 4,
+        "hours": [
+          {
+            "hour": 0,
+            "n": 27,
+            "avg": 6.75
+          },
+          {
+            "hour": 1,
+            "n": 32,
+            "avg": 8
+          },
+          {
+            "hour": 2,
+            "n": 18,
+            "avg": 4.5
+          },
+          {
+            "hour": 3,
+            "n": 20,
+            "avg": 5
+          },
+          {
+            "hour": 4,
+            "n": 11,
+            "avg": 2.75
+          },
+          {
+            "hour": 5,
+            "n": 19,
+            "avg": 4.75
+          },
+          {
+            "hour": 6,
+            "n": 15,
+            "avg": 3.75
+          },
+          {
+            "hour": 7,
+            "n": 15,
+            "avg": 3.75
+          },
+          {
+            "hour": 8,
+            "n": 26,
+            "avg": 6.5
+          },
+          {
+            "hour": 9,
+            "n": 40,
+            "avg": 10
+          },
+          {
+            "hour": 10,
+            "n": 50,
+            "avg": 12.5
+          },
+          {
+            "hour": 11,
+            "n": 71,
+            "avg": 17.75
+          },
+          {
+            "hour": 12,
+            "n": 59,
+            "avg": 14.75
+          },
+          {
+            "hour": 13,
+            "n": 57,
+            "avg": 14.25
+          },
+          {
+            "hour": 14,
+            "n": 58,
+            "avg": 14.5
+          },
+          {
+            "hour": 15,
+            "n": 43,
+            "avg": 10.75
+          },
+          {
+            "hour": 16,
+            "n": 64,
+            "avg": 16
+          },
+          {
+            "hour": 17,
+            "n": 47,
+            "avg": 11.75
+          },
+          {
+            "hour": 18,
+            "n": 50,
+            "avg": 12.5
+          },
+          {
+            "hour": 19,
+            "n": 56,
+            "avg": 14
+          },
+          {
+            "hour": 20,
+            "n": 48,
+            "avg": 12
+          },
+          {
+            "hour": 21,
+            "n": 56,
+            "avg": 14
+          },
+          {
+            "hour": 22,
+            "n": 42,
+            "avg": 10.5
+          },
+          {
+            "hour": 23,
+            "n": 39,
+            "avg": 9.75
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "occurrences": 4,
+        "hours": [
+          {
+            "hour": 0,
+            "n": 38,
+            "avg": 9.5
+          },
+          {
+            "hour": 1,
+            "n": 27,
+            "avg": 6.75
+          },
+          {
+            "hour": 2,
+            "n": 31,
+            "avg": 7.75
+          },
+          {
+            "hour": 3,
+            "n": 21,
+            "avg": 5.25
+          },
+          {
+            "hour": 4,
+            "n": 24,
+            "avg": 6
+          },
+          {
+            "hour": 5,
+            "n": 19,
+            "avg": 4.75
+          },
+          {
+            "hour": 6,
+            "n": 18,
+            "avg": 4.5
+          },
+          {
+            "hour": 7,
+            "n": 21,
+            "avg": 5.25
+          },
+          {
+            "hour": 8,
+            "n": 32,
+            "avg": 8
+          },
+          {
+            "hour": 9,
+            "n": 46,
+            "avg": 11.5
+          },
+          {
+            "hour": 10,
+            "n": 44,
+            "avg": 11
+          },
+          {
+            "hour": 11,
+            "n": 54,
+            "avg": 13.5
+          },
+          {
+            "hour": 12,
+            "n": 47,
+            "avg": 11.75
+          },
+          {
+            "hour": 13,
+            "n": 55,
+            "avg": 13.75
+          },
+          {
+            "hour": 14,
+            "n": 54,
+            "avg": 13.5
+          },
+          {
+            "hour": 15,
+            "n": 51,
+            "avg": 12.75
+          },
+          {
+            "hour": 16,
+            "n": 39,
+            "avg": 9.75
+          },
+          {
+            "hour": 17,
+            "n": 60,
+            "avg": 15
+          },
+          {
+            "hour": 18,
+            "n": 42,
+            "avg": 10.5
+          },
+          {
+            "hour": 19,
+            "n": 40,
+            "avg": 10
+          },
+          {
+            "hour": 20,
+            "n": 39,
+            "avg": 9.75
+          },
+          {
+            "hour": 21,
+            "n": 57,
+            "avg": 14.25
+          },
+          {
+            "hour": 22,
+            "n": 35,
+            "avg": 8.75
+          },
+          {
+            "hour": 23,
+            "n": 27,
+            "avg": 6.75
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "occurrences": 4,
+        "hours": [
+          {
+            "hour": 0,
+            "n": 24,
+            "avg": 6
+          },
+          {
+            "hour": 1,
+            "n": 23,
+            "avg": 5.75
+          },
+          {
+            "hour": 2,
+            "n": 28,
+            "avg": 7
+          },
+          {
+            "hour": 3,
+            "n": 16,
+            "avg": 4
+          },
+          {
+            "hour": 4,
+            "n": 17,
+            "avg": 4.25
+          },
+          {
+            "hour": 5,
+            "n": 27,
+            "avg": 6.75
+          },
+          {
+            "hour": 6,
+            "n": 12,
+            "avg": 3
+          },
+          {
+            "hour": 7,
+            "n": 16,
+            "avg": 4
+          },
+          {
+            "hour": 8,
+            "n": 34,
+            "avg": 8.5
+          },
+          {
+            "hour": 9,
+            "n": 49,
+            "avg": 12.25
+          },
+          {
+            "hour": 10,
+            "n": 41,
+            "avg": 10.25
+          },
+          {
+            "hour": 11,
+            "n": 44,
+            "avg": 11
+          },
+          {
+            "hour": 12,
+            "n": 49,
+            "avg": 12.25
+          },
+          {
+            "hour": 13,
+            "n": 71,
+            "avg": 17.75
+          },
+          {
+            "hour": 14,
+            "n": 50,
+            "avg": 12.5
+          },
+          {
+            "hour": 15,
+            "n": 52,
+            "avg": 13
+          },
+          {
+            "hour": 16,
+            "n": 54,
+            "avg": 13.5
+          },
+          {
+            "hour": 17,
+            "n": 63,
+            "avg": 15.75
+          },
+          {
+            "hour": 18,
+            "n": 48,
+            "avg": 12
+          },
+          {
+            "hour": 19,
+            "n": 40,
+            "avg": 10
+          },
+          {
+            "hour": 20,
+            "n": 44,
+            "avg": 11
+          },
+          {
+            "hour": 21,
+            "n": 52,
+            "avg": 13
+          },
+          {
+            "hour": 22,
+            "n": 28,
+            "avg": 7
+          },
+          {
+            "hour": 23,
+            "n": 37,
+            "avg": 9.25
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -26,6 +26,7 @@
   }
   switchPanels("evidence",true);
   switchPanels("path",false);
+  switchPanels("demand-view",false);
   // Keep the temporal comparator fixed; only filter the cross-sectional snapshot.
   const hospitalFilters=all("[data-hospital-filter]");
   const childPoints=all('[data-hospital-point="child"]');
