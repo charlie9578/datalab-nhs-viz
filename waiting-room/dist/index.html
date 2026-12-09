@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="experience.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="three-acts.css">
+<link rel="stylesheet" href="attendance-profile.css">
 <script defer src="data.js"></script>
 <script defer src="duration.js"></script>
 <script defer src="app.js"></script>
@@ -19,6 +20,8 @@
 <script defer src="ward-glimpses.js"></script>
 <script defer src="ward.js"></script>
 <script defer src="three-acts.js"></script>
+<script defer src="attendance-profile.js"></script>
+<script defer src="attendance-profile-view.js"></script>
 </head>
 <body class="article-page article-replay unified-article">
 <a class="skip-link" href="#article-start">Skip to article</a>
@@ -84,6 +87,32 @@
     <details class="act-detail"><summary>See the hospital values</summary><div class="act-table-wrap"><table><thead><tr><th scope="col">Hospital</th><th scope="col">Attendances</th><th scope="col">Over 4h</th></tr></thead><tbody><tr><th scope="row">Western Isles Hospital</th><td>6,416</td><td>6.7%</td></tr><tr><th scope="row">Gilbert Bain Hospital</th><td>8,626</td><td>15.8%</td></tr><tr><th scope="row">Galloway Community Hospital</th><td>15,001</td><td>13.9%</td></tr><tr><th scope="row">Royal Aberdeen Children's Hospital</th><td>18,781</td><td>16.5%</td></tr><tr><th scope="row">Perth Royal Infirmary</th><td>25,569</td><td>11.5%</td></tr><tr><th scope="row">Dr Gray's Hospital</th><td>28,246</td><td>37.0%</td></tr><tr><th scope="row">Inverclyde Royal Hospital</th><td>29,182</td><td>23.4%</td></tr><tr><th scope="row">University Hospital Ayr</th><td>34,329</td><td>38.8%</td></tr><tr><th scope="row">Borders General Hospital</th><td>34,954</td><td>36.9%</td></tr><tr><th scope="row">Dumfries &amp; Galloway Royal Infirmary</th><td>39,402</td><td>27.1%</td></tr><tr><th scope="row">Raigmore Hospital</th><td>41,448</td><td>32.8%</td></tr><tr><th scope="row">Royal Hospital for Children and Young People (Edinburgh)</th><td>54,548</td><td>9.5%</td></tr><tr><th scope="row">Royal Alexandra Hospital</th><td>56,941</td><td>38.1%</td></tr><tr><th scope="row">Aberdeen Royal Infirmary</th><td>56,945</td><td>58.3%</td></tr><tr><th scope="row">University Hospital Hairmyres</th><td>63,203</td><td>48.8%</td></tr><tr><th scope="row">Ninewells Hospital</th><td>63,952</td><td>14.3%</td></tr><tr><th scope="row">University Hospital Crosshouse</th><td>64,173</td><td>33.6%</td></tr><tr><th scope="row">University Hospital Monklands</th><td>64,582</td><td>44.8%</td></tr><tr><th scope="row">St John's Hospital</th><td>65,459</td><td>33.7%</td></tr><tr><th scope="row">University Hospital Wishaw</th><td>70,274</td><td>44.6%</td></tr><tr><th scope="row">Victoria Hospital (NHS Fife)</th><td>71,642</td><td>36.7%</td></tr><tr><th scope="row">Royal Hospital for Children Glasgow</th><td>74,557</td><td>8.7%</td></tr><tr><th scope="row">Glasgow Royal Infirmary</th><td>84,947</td><td>46.0%</td></tr><tr><th scope="row">Queen Elizabeth University Hospital</th><td>103,266</td><td>49.6%</td></tr><tr><th scope="row">Royal Infirmary of Edinburgh</th><td>130,517</td><td>38.5%</td></tr></tbody></table></div></details>
   </figure>
   <div class="article-copy"><p>When the same site becomes busier than it was in the same month a year earlier, the relationship is far weaker in this comparison. A <a href="https://doi.org/10.1136/emermed-2024-214837">Scottish study of 27 emergency departments</a> likewise found no association between presentation rates relative to catchment populations and delays to admission or discharge. The analyses differ, but both caution against assuming volume alone explains the problem.</p><p>That is a good reason to look closer.</p></div>
+  <section class="article-copy" id="changing-profile">
+    <h2>Has the nature of demand changed?</h2>
+    <p>Attendance volume tells us how many visits there were, not how much care each required. Have the people arriving at A&amp;E, the routes they take into the department, or where they go afterwards changed alongside the rise in longer visits?</p>
+  </section>
+  <figure class="article-chart act-evidence" id="attendance-profile" aria-labelledby="profile-title">
+    <h3 id="profile-title">A changing mix of attendances</h3>
+    <p class="chart-subtitle">Scotland · Type 1 emergency departments · 2018 to 2025</p>
+    <div class="profile-summary" id="profile-summary" aria-label="Selected measures comparing 2018 with 2025"></div>
+    <p id="profile-observation"></p>
+    <details class="profile-detail">
+      <summary>Explore all categories and the annual trends</summary>
+      <div class="profile-controls" id="profile-controls" role="group" aria-label="Choose an attendance measure"></div>
+      <h4 id="profile-chart-title">Annual attendances</h4>
+      <svg id="profile-trend" viewBox="0 0 600 180" role="img" aria-label="Annual trend"></svg>
+      <p class="profile-note" id="profile-chart-caption"></p>
+      <div class="act-table-wrap"><table id="profile-breakdown"></table></div>
+      <details class="act-detail"><summary>Data coverage and denominators</summary><div id="profile-coverage" class="act-table-wrap"></div><p class="profile-note">Profiles are separate aggregate distributions, not linked records. Counts differ between sources because of episode-level coverage, missing fields and attendance definitions. A change in recorded referrals or discharge coding may reflect recording changes as well as real changes in service use.</p></details>
+    </details>
+    <p id="profile-status" class="profile-note" role="status">Loading historical profiles…</p>
+    <noscript><p>The historical profile comparison requires JavaScript. The underlying resources are linked below.</p></noscript>
+    <figcaption>Source: Public Health Scotland <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">monthly activity</a>, <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times/resource/6abbf8e4-e4e0-4a56-a7b9-f7c7b4171ff3">demographics</a>, <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times/resource/235407ca-1676-472e-9e4d-6e7230934a95">referrals</a> and <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times/resource/c4622324-f59c-4011-a67b-83b59c59ca94">discharge destinations</a>. Detailed profiles begin in 2018. Deprivation describes the area of residence, not an individual's circumstances. The figures count attendances, not unique people; the coverage differs from the matched-site 2008–2025 comparison above. Episode reporting and definitions have changed over time. October 2026 extracts; all four sources have the same counted annual totals in this comparison. <a href="https://github.com/charlie9578/datalab-nhs-viz/blob/main/waiting-room/build_attendance_profile.py">Reproduce the aggregation</a>.</figcaption>
+  </figure>
+  <section class="article-copy">
+    <p>The profile has changed, but not nearly as dramatically as the duration statistics. The share aged 75 or over rose by 1.5 percentage points. NHS 24 referrals rose from 4.6% to 9.4%, while the same-hospital admission share fell from 27.3% to 25.8%. Unknown deprivation increased from 2.9% to 5.4%, so the apparent fall in the most deprived fifth should be interpreted with caution.</p>
+    <p>These changes offer clues, not answers. Even if the age distribution barely moves, waits for older patients may have changed substantially. A higher proportion admitted could reflect more complex presentations, changes in clinical practice or a different route into care. We cannot connect any of these characteristics to a duration for the same individual from these tables alone. Nor do the profiles tell us how much staffed capacity was available.</p>
+  </section>
   <section class="article-copy" id="explore">
     <p class="feature-kicker">Explore / Monthly hospital data</p>
     <h2>Look closer. Choose a hospital.</h2>
