@@ -41,3 +41,34 @@
 .act-queue-example[hidden] { display:none; }
 .act-queue-example svg { display:block; width:100%; height:auto; font:11px system-ui,sans-serif; }
 .act-queue-example svg text { fill:var(--ink-muted); }
+
+/* Monthly editorial sequence: optional evidence, two illustrative allocations, and stories. */
+.hypothesis-list { margin-block:24px 32px; }
+.hypothesis { border-top:1px solid var(--rule); padding:14px 0; }
+.hypothesis:last-child { border-bottom:1px solid var(--rule); }
+.hypothesis > summary { cursor:pointer; color:var(--ink); font-weight:650; font-size:1.02rem; }
+.hypothesis > summary:focus-visible,.human-story > summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.hypothesis-content { padding-top:12px; }
+.hypothesis-content .article-copy,.hypothesis-content .article-chart { width:100%; max-width:100%; box-sizing:border-box; margin-inline:0; }
+.hypothesis-content .hypothesis-lead { font-weight:500; }
+.monthly-example { margin-block:16px; }
+.monthly-example h4 { font:650 .9rem/1.4 system-ui,sans-serif; margin:0 0 8px; }
+.monthly-example svg { width:100%; height:auto; display:block; font:11px system-ui,sans-serif; }
+.monthly-example svg text { fill:var(--ink-muted); }
+.human-stories { max-width:760px; width:100%; margin:0 auto 40px; box-sizing:border-box; }
+.human-story { border-top:1px solid var(--rule); padding:14px 0; }
+.human-story:last-child { border-bottom:1px solid var(--rule); }
+.human-story > summary { display:flex; align-items:center; gap:14px; cursor:pointer; color:var(--ink); list-style:none; }
+.human-story > summary::-webkit-details-marker { display:none; }
+.human-story > summary::after { content:"+"; margin-left:auto; font-size:1.4rem; color:var(--accent); }
+.human-story[open] > summary::after { content:"−"; }
+.human-story > summary img { width:clamp(90px,26%,180px); height:auto; border-radius:3px; }
+.human-story > summary span { display:grid; gap:4px; }
+.human-story > summary strong { font:400 clamp(1.15rem,3vw,1.65rem)/1.2 Georgia,serif; }
+.human-story > summary small { color:var(--ink-muted); font-size:.8rem; }
+.human-story-body { max-width:640px; margin:20px auto 24px; }
+.human-story-body section { margin-block:26px; }
+.human-story-body h3 { font:650 .85rem/1.4 system-ui,sans-serif; color:var(--accent); letter-spacing:.05em; }
+.human-story-body p { font:400 1.06rem/1.75 Georgia,serif; color:var(--ink); }
+.human-story-body .story-source-note { font:400 .8rem/1.5 system-ui,sans-serif; color:var(--ink-muted); }
+.human-story-body img { display:block; width:100%; height:auto; margin:8px 0 16px; }

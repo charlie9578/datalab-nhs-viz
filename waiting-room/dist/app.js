@@ -5,7 +5,7 @@ function nationalUnavailable() {
   if (nationalExplorer) nationalExplorer.hidden = true;
   if (nationalStatus) {
     nationalStatus.hidden = false;
-    nationalStatus.textContent = "The national data bundle is not available yet. You can still read the study, explore the Glasgow simulation, or visit the Public Health Scotland source linked below.";
+    nationalStatus.textContent = "The national data bundle is not available yet. You can still read the study, read the illustrated stories, or visit the Public Health Scotland source linked below.";
   }
 }
 if (!window.aeData?.months?.length || !window.aeData?.sites?.length) {
