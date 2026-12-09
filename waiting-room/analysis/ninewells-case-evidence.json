@@ -1,0 +1,323 @@
+{
+  "sourceReviewCommit": "ef287f9d84b9818d34e4c30682dfe275fbd48f73",
+  "source": {
+    "url": "https://www.opendata.nhs.scot/dataset/997acaa5-afe0-49d9-b333-dcf84584603d/resource/37ba17b1-c323-492c-87d5-e986aae9ab59/download/monthly_ae_activity_202610.csv",
+    "sha256": "c2edb7e144ef4d19da64092fac41c96f29b199e075bccdb838ad303769fc78af"
+  },
+  "month": "202610",
+  "rows": [
+    {
+      "name": "University Hospital Crosshouse",
+      "code": "A111H",
+      "child": false,
+      "n": 5367,
+      "p": 46.021986212036516,
+      "annualN": 64615,
+      "annualP": 39.883927880523096,
+      "annual12": 10.57803915499497
+    },
+    {
+      "name": "University Hospital Ayr",
+      "code": "A210H",
+      "child": false,
+      "n": 3069,
+      "p": 47.05115672857608,
+      "annualN": 35357,
+      "annualP": 42.526232429221935,
+      "annual12": 13.086517521282914
+    },
+    {
+      "name": "Borders General Hospital",
+      "code": "B120H",
+      "child": false,
+      "n": 3134,
+      "p": 35.70516911295469,
+      "annualN": 36433,
+      "annualP": 33.587681497543436,
+      "annual12": 9.993687041967448
+    },
+    {
+      "name": "Lorn & Islands Hospital",
+      "code": "C121H",
+      "child": false,
+      "n": 818,
+      "p": 14.425427872860636,
+      "annualN": 9772,
+      "annualP": 9.506753990994678,
+      "annual12": 0.09209987720016373
+    },
+    {
+      "name": "Inverclyde Royal Hospital",
+      "code": "C313H",
+      "child": false,
+      "n": 2574,
+      "p": 28.865578865578865,
+      "annualN": 30147,
+      "annualP": 25.634391481739478,
+      "annual12": 1.8376621222675555
+    },
+    {
+      "name": "Royal Alexandra Hospital",
+      "code": "C418H",
+      "child": false,
+      "n": 5358,
+      "p": 42.40388204553938,
+      "annualN": 60209,
+      "annualP": 35.8202262120281,
+      "annual12": 2.7603846601006494
+    },
+    {
+      "name": "Victoria Hospital (NHS Fife)",
+      "code": "F704H",
+      "child": false,
+      "n": 6478,
+      "p": 46.603890089533806,
+      "annualN": 75715,
+      "annualP": 38.28963877699267,
+      "annual12": 3.3216667767285215
+    },
+    {
+      "name": "Glasgow Royal Infirmary",
+      "code": "G107H",
+      "child": false,
+      "n": 8000,
+      "p": 54.9375,
+      "annualN": 86241,
+      "annualP": 48.888579677879434,
+      "annual12": 5.672475968506859
+    },
+    {
+      "name": "Queen Elizabeth University Hospital",
+      "code": "G405H",
+      "child": false,
+      "n": 8919,
+      "p": 57.405538737526626,
+      "annualN": 104192,
+      "annualP": 51.673832923832926,
+      "annual12": 6.811463452088452
+    },
+    {
+      "name": "Royal Hospital for Children Glasgow",
+      "code": "G513H",
+      "child": true,
+      "n": 6603,
+      "p": 10.934423746781766,
+      "annualN": 78473,
+      "annualP": 11.393727778981306,
+      "annual12": 0.024212149401705046
+    },
+    {
+      "name": "Caithness General Hospital",
+      "code": "H103H",
+      "child": false,
+      "n": 924,
+      "p": 29.97835497835498,
+      "annualN": 10590,
+      "annualP": 28.328611898016998,
+      "annual12": 11.624173748819642
+    },
+    {
+      "name": "Raigmore Hospital",
+      "code": "H202H",
+      "child": false,
+      "n": 3659,
+      "p": 38.64443837113966,
+      "annualN": 42538,
+      "annualP": 38.0248248624759,
+      "annual12": 5.413982791856693
+    },
+    {
+      "name": "Belford Hospital",
+      "code": "H212H",
+      "child": false,
+      "n": 886,
+      "p": 22.460496613995485,
+      "annualN": 10643,
+      "annualP": 18.227943249083904,
+      "annual12": 1.9167527952644932
+    },
+    {
+      "name": "University Hospital Monklands",
+      "code": "L106H",
+      "child": false,
+      "n": 5459,
+      "p": 50.2289796666056,
+      "annualN": 65145,
+      "annualP": 49.111980965538415,
+      "annual12": 8.201703891319365
+    },
+    {
+      "name": "University Hospital Hairmyres",
+      "code": "L302H",
+      "child": false,
+      "n": 5635,
+      "p": 58.31410825199645,
+      "annualN": 65575,
+      "annualP": 53.26725123903927,
+      "annual12": 12.257720167746855
+    },
+    {
+      "name": "University Hospital Wishaw",
+      "code": "L308H",
+      "child": false,
+      "n": 6184,
+      "p": 47.83311772315653,
+      "annualN": 72128,
+      "annualP": 44.83279724933452,
+      "annual12": 14.302351375332742
+    },
+    {
+      "name": "Aberdeen Royal Infirmary",
+      "code": "N101H",
+      "child": false,
+      "n": 6118,
+      "p": 54.23340961098398,
+      "annualN": 63256,
+      "annualP": 56.77248008094094,
+      "annual12": 10.340521057291008
+    },
+    {
+      "name": "Royal Aberdeen Children's Hospital",
+      "code": "N121H",
+      "child": true,
+      "n": 1601,
+      "p": 16.42723297938788,
+      "annualN": 19585,
+      "annualP": 16.538166964513657,
+      "annual12": 0.07658922644881287
+    },
+    {
+      "name": "Dr Gray's Hospital",
+      "code": "N411H",
+      "child": false,
+      "n": 2403,
+      "p": 36.28797336662505,
+      "annualN": 29565,
+      "annualP": 37.906308134618634,
+      "annual12": 7.1097581599864705
+    },
+    {
+      "name": "Balfour Hospital",
+      "code": "R103H",
+      "child": false,
+      "n": 672,
+      "p": 9.523809523809524,
+      "annualN": 8599,
+      "annualP": 6.942667752064193,
+      "annual12": 0.06977555529712758
+    },
+    {
+      "name": "St John's Hospital",
+      "code": "S308H",
+      "child": false,
+      "n": 6031,
+      "p": 36.97562593268115,
+      "annualN": 70222,
+      "annualP": 33.59203668366039,
+      "annual12": 6.112044658369172
+    },
+    {
+      "name": "Royal Infirmary of Edinburgh",
+      "code": "S314H",
+      "child": false,
+      "n": 11924,
+      "p": 52.7339818852734,
+      "annualN": 136829,
+      "annualP": 46.63265828150465,
+      "annual12": 6.97512954125222
+    },
+    {
+      "name": "Royal Hospital for Children and Young People (Edinburgh)",
+      "code": "S319H",
+      "child": true,
+      "n": 4729,
+      "p": 7.422288010150138,
+      "annualN": 57009,
+      "annualP": 10.350997210966689,
+      "annual12": 0.022803417004332648
+    },
+    {
+      "name": "Ninewells Hospital",
+      "code": "T101H",
+      "child": false,
+      "n": 5506,
+      "p": 15.310570286959681,
+      "annualN": 65002,
+      "annualP": 13.25189994154026,
+      "annual12": 0.07076705332143626
+    },
+    {
+      "name": "Perth Royal Infirmary",
+      "code": "T202H",
+      "child": false,
+      "n": 2041,
+      "p": 10.142087212150907,
+      "annualN": 25774,
+      "annualP": 12.372933964460309,
+      "annual12": 0.10863661053775123
+    },
+    {
+      "name": "Forth Valley Royal Hospital",
+      "code": "V217H",
+      "child": false,
+      "n": 5773,
+      "p": 54.65096137190369,
+      "annualN": 66625,
+      "annualP": 52.93808630393996,
+      "annual12": 10.497560975609757
+    },
+    {
+      "name": "Western Isles Hospital",
+      "code": "W107H",
+      "child": false,
+      "n": 545,
+      "p": 7.522935779816514,
+      "annualN": 6550,
+      "annualP": 7.694656488549619,
+      "annual12": 0.015267175572519083
+    },
+    {
+      "name": "Galloway Community Hospital",
+      "code": "Y144H",
+      "child": false,
+      "n": 1266,
+      "p": 12.164296998420221,
+      "annualN": 15128,
+      "annualP": 15.501057641459544,
+      "annual12": 0.8857747223691169
+    },
+    {
+      "name": "Dumfries & Galloway Royal Infirmary",
+      "code": "Y146H",
+      "child": false,
+      "n": 3484,
+      "p": 36.76808266360505,
+      "annualN": 41082,
+      "annualP": 31.339759505379487,
+      "annual12": 4.817194878535612
+    },
+    {
+      "name": "Gilbert Bain Hospital",
+      "code": "Z102H",
+      "child": false,
+      "n": 732,
+      "p": 11.748633879781421,
+      "annualN": 9060,
+      "annualP": 15.8719646799117,
+      "annual12": 0.16556291390728478
+    }
+  ],
+  "selected": [
+    "Ninewells Hospital",
+    "Perth Royal Infirmary",
+    "Forth Valley Royal Hospital",
+    "University Hospital Hairmyres"
+  ],
+  "selection": "Similar October attendance volume; NHS Tayside sites highlighted by treatment location code; specialist children's hospitals distinguished by site name.",
+  "references": [
+    "https://www.gov.scot/publications/report-visit-ninewells-hospital/pages/1/",
+    "https://www.gov.scot/publications/best-practice-guidance-professional-professional-decision-support/pages/13/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5668984/"
+  ],
+  "limitations": "Historical descriptions of care organization, not a current audit or evidence of the causal contribution of service pathways. No outcome or quality comparison."
+}
