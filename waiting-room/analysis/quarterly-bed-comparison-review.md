@@ -1,0 +1,7 @@
+# Quarterly bed occupancy vs A&E duration — review only
+
+Matched 27 Type 1 hospital series (three specialist children's hospitals excluded), each with all 21 quarters Q2 2021–Q2 2026. Source: existing monthly episode counts in data.js and PHS All Acute hospital bed-days. Hospital identity matched by normalized name and postcode to a unique complete non-duplicate bed series. Two ambiguous source bed keys outside the matched panel were excluded. Quarterly >4h percentage is sum of >4h episodes divided by sum of all episodes; occupancy is occupied/staffed bed-days. Final bed quarter provisional.
+
+22 of 27 hospitals increased on both measures from start to end. Of the 26 with varying occupancy (Caithness constant 100%), 24 had positive full-period Pearson correlations, median r=.70; 21/26 >=.5. Since Q1 2023, median r=.37, 8/26 >=.5. Median correlation of first differences is .34. Pooled demeaned hospital-quarter r=.404, falling to .100 after removing both hospital and common quarter means. Unweighted descriptive comparisons, not causal estimates; quarterly aggregation can hide short periods of congestion. 2021 pandemic baseline, service and coding differences, missing patient flow and staffing data. Forth Valley occupancy 78.7% to 76.4%, >4h 21.7% to 51.5%; Ninewells occupancy 70.8% to 85.0%, >4h 6.0% to 10.3%; GRI 86.1% to 92.9%, >4h 10.2% to 49.4%. All Acute occupancy differs from availability of suitable ward beds.
+
+Workflow https://github.com/charlie9578/datalab-nhs-viz/actions/runs/48412093021. Live article unchanged.
