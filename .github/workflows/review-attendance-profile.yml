@@ -1,0 +1,26 @@
+name: Build attendance profile for review
+on:
+  push:
+    branches: ['review/attendance-profile']
+    paths:
+      - 'waiting-room/build_attendance_profile.py'
+      - '.github/workflows/review-attendance-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    if: github.ref == 'refs/heads/review/attendance-profile'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python waiting-room/build_attendance_profile.py --out attendance-profile.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attendance-profile
+          path: attendance-profile.js
+          retention-days: 14
