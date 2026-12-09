@@ -1,0 +1,282 @@
+{
+  "sourceCommit": "323598ad578c82f4678878d71d0546b640be4b09",
+  "bedSource": "https://www.opendata.nhs.scot/dataset/554b0e7a-ccac-4bb6-82db-1a8b306fcb36/resource/f272bb7d-5320-4491-84c1-614a2c064007/download/beds_by_nhs_board_of_treatment_and_specialty.csv",
+  "bedSha256": "53da66fd2ebabab2e5dcb0a55d30b04ff8107aa752eac32096b43ef9207ad86e",
+  "scope": "Glasgow Royal Infirmary G107H All Acute beds; Type 1 episode counts",
+  "method": "100 times sum of monthly >4h episode counts divided by sum of monthly episode attendance counts, 3 months per quarter. Occupancy = 100 times occupied bed-days / staffed bed-days. Separate displayed axes.",
+  "rows": [
+    {
+      "quarter": "2021Q2",
+      "months": [
+        "202104",
+        "202105",
+        "202106"
+      ],
+      "occupancy": 86.1124694376528,
+      "attendances": 20685,
+      "over4": 2105,
+      "share": 10.17645636934977,
+      "provisional": false
+    },
+    {
+      "quarter": "2021Q3",
+      "months": [
+        "202107",
+        "202108",
+        "202109"
+      ],
+      "occupancy": 88.11783920523621,
+      "attendances": 22553,
+      "over4": 5466,
+      "share": 24.23624351527513,
+      "provisional": false
+    },
+    {
+      "quarter": "2021Q4",
+      "months": [
+        "202110",
+        "202111",
+        "202112"
+      ],
+      "occupancy": 87.8228649973107,
+      "attendances": 20097,
+      "over4": 5853,
+      "share": 29.123749813404984,
+      "provisional": false
+    },
+    {
+      "quarter": "2022Q1",
+      "months": [
+        "202201",
+        "202202",
+        "202203"
+      ],
+      "occupancy": 87.5876975837127,
+      "attendances": 19734,
+      "over4": 6336,
+      "share": 32.10702341137124,
+      "provisional": false
+    },
+    {
+      "quarter": "2022Q2",
+      "months": [
+        "202204",
+        "202205",
+        "202206"
+      ],
+      "occupancy": 89.26755136474051,
+      "attendances": 21242,
+      "over4": 7308,
+      "share": 34.403540156294135,
+      "provisional": false
+    },
+    {
+      "quarter": "2022Q3",
+      "months": [
+        "202207",
+        "202208",
+        "202209"
+      ],
+      "occupancy": 90.74881605476625,
+      "attendances": 21032,
+      "over4": 8780,
+      "share": 41.74591099277292,
+      "provisional": false
+    },
+    {
+      "quarter": "2022Q4",
+      "months": [
+        "202210",
+        "202211",
+        "202212"
+      ],
+      "occupancy": 91.05887316021375,
+      "attendances": 20398,
+      "over4": 9257,
+      "share": 45.381900186292775,
+      "provisional": false
+    },
+    {
+      "quarter": "2023Q1",
+      "months": [
+        "202301",
+        "202302",
+        "202303"
+      ],
+      "occupancy": 93.15313407906653,
+      "attendances": 18616,
+      "over4": 7981,
+      "share": 42.87172324881822,
+      "provisional": false
+    },
+    {
+      "quarter": "2023Q2",
+      "months": [
+        "202304",
+        "202305",
+        "202306"
+      ],
+      "occupancy": 93.29900568181819,
+      "attendances": 20784,
+      "over4": 10372,
+      "share": 49.90377213240954,
+      "provisional": false
+    },
+    {
+      "quarter": "2023Q3",
+      "months": [
+        "202307",
+        "202308",
+        "202309"
+      ],
+      "occupancy": 92.28081056259914,
+      "attendances": 21280,
+      "over4": 8834,
+      "share": 41.51315789473684,
+      "provisional": false
+    },
+    {
+      "quarter": "2023Q4",
+      "months": [
+        "202310",
+        "202311",
+        "202312"
+      ],
+      "occupancy": 93.60598054663713,
+      "attendances": 20323,
+      "over4": 10022,
+      "share": 49.313585592678244,
+      "provisional": false
+    },
+    {
+      "quarter": "2024Q1",
+      "months": [
+        "202401",
+        "202402",
+        "202403"
+      ],
+      "occupancy": 94.39169872586736,
+      "attendances": 20778,
+      "over4": 9244,
+      "share": 44.48936375012032,
+      "provisional": false
+    },
+    {
+      "quarter": "2024Q2",
+      "months": [
+        "202404",
+        "202405",
+        "202406"
+      ],
+      "occupancy": 93.5014362462892,
+      "attendances": 21627,
+      "over4": 9395,
+      "share": 43.44106903407777,
+      "provisional": false
+    },
+    {
+      "quarter": "2024Q3",
+      "months": [
+        "202407",
+        "202408",
+        "202409"
+      ],
+      "occupancy": 93.69567834356567,
+      "attendances": 21249,
+      "over4": 9676,
+      "share": 45.53626052990729,
+      "provisional": false
+    },
+    {
+      "quarter": "2024Q4",
+      "months": [
+        "202410",
+        "202411",
+        "202412"
+      ],
+      "occupancy": 93.75585501189018,
+      "attendances": 21404,
+      "over4": 10258,
+      "share": 47.925621379181464,
+      "provisional": false
+    },
+    {
+      "quarter": "2025Q1",
+      "months": [
+        "202501",
+        "202502",
+        "202503"
+      ],
+      "occupancy": 94.89822860160338,
+      "attendances": 20337,
+      "over4": 9545,
+      "share": 46.93415941387619,
+      "provisional": false
+    },
+    {
+      "quarter": "2025Q2",
+      "months": [
+        "202504",
+        "202505",
+        "202506"
+      ],
+      "occupancy": 93.5989779778562,
+      "attendances": 21600,
+      "over4": 8684,
+      "share": 40.2037037037037,
+      "provisional": false
+    },
+    {
+      "quarter": "2025Q3",
+      "months": [
+        "202507",
+        "202508",
+        "202509"
+      ],
+      "occupancy": 94.39324955988587,
+      "attendances": 22063,
+      "over4": 10341,
+      "share": 46.87032588496578,
+      "provisional": false
+    },
+    {
+      "quarter": "2025Q4",
+      "months": [
+        "202510",
+        "202511",
+        "202512"
+      ],
+      "occupancy": 93.66108278708424,
+      "attendances": 20947,
+      "over4": 10492,
+      "share": 50.088318136248624,
+      "provisional": false
+    },
+    {
+      "quarter": "2026Q1",
+      "months": [
+        "202601",
+        "202602",
+        "202603"
+      ],
+      "occupancy": 94.46557134945542,
+      "attendances": 20318,
+      "over4": 10058,
+      "share": 49.50290382911704,
+      "provisional": false
+    },
+    {
+      "quarter": "2026Q2",
+      "months": [
+        "202604",
+        "202605",
+        "202606"
+      ],
+      "occupancy": 92.88487684186029,
+      "attendances": 22022,
+      "over4": 10873,
+      "share": 49.37335391880846,
+      "provisional": true
+    }
+  ]
+}
