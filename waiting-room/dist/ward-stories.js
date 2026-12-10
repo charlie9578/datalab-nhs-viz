@@ -40,40 +40,40 @@ window.wardStories = {
     ]
   },
   "320": {
-    "name": "Davie Ross",
+    "name": "Callum Ross",
     "openingImage": {
       "file": "davie-van.webp",
-      "alt": "Davie photographs his sandwich in his parked van, with the keys on the dashboard."
+      "alt": "Callum photographs his sandwich in his parked van, with the keys on the dashboard."
     },
     "sceneImages": [
       {
         "file": "davie-reception.webp",
-        "alt": "Davie grips his van keys and holds his belly at the reception desk, with a paramedic beside him."
+        "alt": "Callum grips his van keys and holds his belly at the reception desk, with a paramedic beside him."
       },
       {
         "file": "davie-waiting.webp",
-        "alt": "Davie watches another visitor follow a staff member while his keys rest on his knee."
+        "alt": "Callum watches another visitor follow a staff member while his keys rest on his knee."
       },
       {
         "file": "davie-care.webp",
-        "alt": "Davie rests his head against Al’s shoulder. The crossword is open and Davie’s phone is charging."
+        "alt": "Callum rests his head against Alex’s shoulder. The crossword is open and Callum’s phone is charging."
       },
       {
         "file": "davie-departure.webp",
-        "alt": "Davie lowers the van keys into Al’s open hand as they head towards the ward."
+        "alt": "Callum lowers the van keys into Alex’s open hand as they head towards the ward."
       }
     ],
     "endingImage": {
       "file": "davie-after.webp",
-      "alt": "Al’s photo of his cheese-and-pickle sandwich, on a plate beside a rainbow-striped mug."
+      "alt": "Alex’s photo of his cheese-and-pickle sandwich, on a plate beside a rainbow-striped mug."
     },
-    "before": "I drive a van for a living. Most days I eat lunch wherever I can park, with my phone propped against the steering wheel. Al and I work different shifts, so I usually send him a picture of whatever I’ve got. It’s a way of checking in.\n\nToday my stomach’s been hurting since I woke up. I tell myself I’ll see how I feel after the first delivery. By the time I get home to pick up something I’ve forgotten, I’m struggling to stand straight. Al sees me and calls an ambulance. I’m still worried about the deliveries.",
-    "after": "Al gets home in the early hours. He’s going to be exhausted at work. My boss knows I’m in hospital, but I don’t know when I’ll be able to drive again, or what that means for our money.\n\nThe next day Al sends me a photo of his lunch from our kitchen. I ring him instead of replying with a picture. For the first time since yesterday, we have a conversation that isn’t about the hospital.",
+    "before": "I drive a van for a living. Most days I eat lunch wherever I can park, with my phone propped against the steering wheel. Alex and I work different shifts, so I usually send him a picture of whatever I’ve got. It’s a way of checking in.\n\nToday my stomach’s been hurting since I woke up. I tell myself I’ll see how I feel after the first delivery. By the time I get home to pick up something I’ve forgotten, I’m struggling to stand straight. Alex sees me and calls an ambulance. I’m still worried about the deliveries.",
+    "after": "Alex gets home in the early hours. He’s going to be exhausted at work. My boss knows I’m in hospital, but I don’t know when I’ll be able to drive again, or what that means for our money.\n\nThe next day Alex sends me a photo of his lunch from our kitchen. I ring him instead of replying with a picture. For the first time since yesterday, we have a conversation that isn’t about the hospital.",
     "scenes": [
-      "I keep saying I’ve left the van somewhere it’ll be in the way. The ambulance crew have brought me in and I’m trying to explain what the pain feels like, but every time it eases I think I might have made too much of it. Then it comes back. I ask Al to head home and tell him I’ll call as soon as I know anything.",
+      "I keep saying I’ve left the van somewhere it’ll be in the way. The ambulance crew have brought me in and I’m trying to explain what the pain feels like, but every time it eases I think I might have made too much of it. Then it comes back. I ask Alex to head home and tell him I’ll call as soon as I know anything.",
       "It’s been hours. My phone’s nearly dead. I’m sore and I haven’t a clue what’s happening. Someone who arrived after me gets called through. I know they might need help more urgently than I do, but I’m struggling not to get angry.\n\nI go to the desk and ask whether I’m still on the list. They check and explain that I am. I sit back down. I’d hoped they could tell me how much longer it would be.",
-      "They tell me I need to be admitted. I ring Al and ask him to come back. He arrives with a charger and something to read. I tell him I’m all right, but when he sits beside me I realise I don’t have to keep pretending. I’m exhausted. We’re waiting for a bed upstairs and neither of us knows when it’ll be ready.",
-      "It’s after two in the morning when they come for me. I’ve been here since yesterday morning. Al has to be up for work in a few hours. I give him the van keys and ask him to sort things out with my boss. We say goodbye at the ward. I feel awful about the state he’s in, but I’m so relieved to be somewhere I can lie down properly."
+      "They tell me I need to be admitted. I ring Alex and ask him to come back. He arrives with a charger and something to read. I tell him I’m all right, but when he sits beside me I realise I don’t have to keep pretending. I’m exhausted. We’re waiting for a bed upstairs and neither of us knows when it’ll be ready.",
+      "It’s after two in the morning when they come for me. I’ve been here since yesterday morning. Alex has to be up for work in a few hours. I give him the van keys and ask him to sort things out with my boss. We say goodbye at the ward. I feel awful about the state he’s in, but I’m so relieved to be somewhere I can lie down properly."
     ]
   },
   "850": {
